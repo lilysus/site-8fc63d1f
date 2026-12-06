@@ -136,6 +136,30 @@ export default function PortionCalculator({ text }: { text: UIText }) {
 
   const state = error ? "error" : result ? "success" : "idle";
 
+  const kcalField = (
+    <div className="field">
+      <label htmlFor="kcal">{text.caloriesOnBag}</label>
+      <div className="inline">
+        <input
+          id="kcal"
+          name="kcal"
+          data-tool-input="kcal"
+          ref={kcalRef}
+          type="number"
+          min="0"
+          defaultValue=""
+          placeholder={text.kcalExample}
+        />
+        <select id="kcal-mode" name="kcal-mode" data-tool-input="kcal-mode" aria-label={text.labelUnit} defaultValue="1000">
+          <option value="1000">{text.kcalPerKg}</option>
+          <option value="1">{text.kcalPerCup}</option>
+        </select>
+      </div>
+      <p className="hint">{text.bagHint}</p>
+    </div>
+  );
+
+
   return (
     <div
       ref={rootRef}
@@ -169,30 +193,43 @@ export default function PortionCalculator({ text }: { text: UIText }) {
       </div>
 
       {mode === "adult" && (
-        <div className="field">
-          <label htmlFor="weight">{text.idealWeight}</label>
-          <div className="inline">
-            <input
-              id="weight"
-              name="weight"
-              data-tool-input="weight"
-              ref={weightRef}
-              type="number"
-              min="0"
-              step="0.1"
-              defaultValue=""
-              placeholder={text.weightExample}
-            />
-            <select id="unit" name="unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
-              <option value="2.2046">{text.lb}</option>
-              <option value="1">{text.kg}</option>
+        <div className="field-grid">
+          <div className="field">
+            <label htmlFor="weight">{text.idealWeight}</label>
+            <div className="inline">
+              <input
+                id="weight"
+                name="weight"
+                data-tool-input="weight"
+                ref={weightRef}
+                type="number"
+                min="0"
+                step="0.1"
+                defaultValue=""
+                placeholder={text.weightExample}
+              />
+              <select id="unit" name="unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
+                <option value="2.2046">{text.lb}</option>
+                <option value="1">{text.kg}</option>
+              </select>
+            </div>
+          </div>
+          <div className="field">
+            <label htmlFor="activity">{text.activityLabel}</label>
+            <select id="activity" name="activity" data-tool-input="activity" defaultValue="1.6">
+              {ACTIVITY_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
             </select>
           </div>
+          {kcalField}
         </div>
       )}
 
       {mode === "puppy" && (
-        <>
+        <div className="field-grid">
           <div className="field">
             <label htmlFor="p-adult-weight">{text.puppyAdultWeight}</label>
             <div className="inline">
@@ -224,11 +261,12 @@ export default function PortionCalculator({ text }: { text: UIText }) {
             </select>
             <p className="hint">{text.growthHint.replace("{x}", GROWTH_FACTORS[hintMonths].toFixed(1))}</p>
           </div>
-        </>
+          {kcalField}
+        </div>
       )}
 
       {mode === "cat" && (
-        <>
+        <div className="field-grid">
           <div className="field">
             <label htmlFor="weight">{text.idealWeight}</label>
             <div className="inline">
@@ -269,24 +307,12 @@ export default function PortionCalculator({ text }: { text: UIText }) {
               ))}
             </select>
           </div>
-        </>
-      )}
-
-      {mode === "adult" && (
-        <div className="field">
-          <label htmlFor="activity">{text.activityLabel}</label>
-          <select id="activity" name="activity" data-tool-input="activity" defaultValue="1.6">
-            {ACTIVITY_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+          {kcalField}
         </div>
       )}
 
-      {mode === "raw" ? (
-        <>
+      {mode === "raw" && (
+        <div className="field-grid">
           <div className="field">
             <label htmlFor="r-kcal">{text.rawKcal}</label>
             <div className="inline">
@@ -310,27 +336,6 @@ export default function PortionCalculator({ text }: { text: UIText }) {
               <option value="0.7">{text.barfLabel}</option>
             </select>
           </div>
-        </>
-      ) : (
-        <div className="field">
-          <label htmlFor="kcal">{text.caloriesOnBag}</label>
-          <div className="inline">
-            <input
-              id="kcal"
-              name="kcal"
-              data-tool-input="kcal"
-              ref={kcalRef}
-              type="number"
-              min="0"
-              defaultValue=""
-              placeholder={text.kcalExample}
-            />
-            <select id="kcal-mode" name="kcal-mode" data-tool-input="kcal-mode" aria-label={text.labelUnit} defaultValue="1000">
-              <option value="1000">{text.kcalPerKg}</option>
-              <option value="1">{text.kcalPerCup}</option>
-            </select>
-          </div>
-          <p className="hint">{text.bagHint}</p>
         </div>
       )}
 
@@ -369,10 +374,29 @@ export default function PortionCalculator({ text }: { text: UIText }) {
       >
         {ready ? text.calculate : notReadyLabel}
       </button>
+      <button
+        type="button"
+        className="calculate secondary"
+        data-jtbd-action="reset"
+        onClick={() => {
+          setResult(null);
+          setError(null);
+          rootRef.current?.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select").forEach((el) => {
+            if (el instanceof HTMLSelectElement) {
+              const def = Array.from(el.options).find((o) => o.defaultSelected);
+              if (def) el.value = def.value;
+            } else el.value = el.defaultValue;
+          });
+        }}
+      >
+        {text.reset}
+      </button>
       </div>
 
       <p aria-live="polite" className="visually-hidden">
-        {result
+        {error
+          ? error
+          : result
           ? result.kind === "dog"
             ? `${fmt(result.portion.mer)} kcal per day`
             : `${fmt(result.shares[0].grams)} grams muscle meat`

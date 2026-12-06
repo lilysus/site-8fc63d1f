@@ -48,6 +48,7 @@ export const UI = {
   calculateNotReady: "Enter a weight and the bag calories",
   calculateNotReadyRaw: "Enter the day's kcal",
   calculating: "Calculating…",
+  reset: "Reset",
   errWeight: "Enter your dog's ideal weight above 0 to calculate.",
   errKcal: "Enter the calories from your bag (a number above 0).",
   errRawKcal: "Enter the day's kcal (a number above 0).",
