@@ -1,14 +1,14 @@
 {
-  "title": "Cookie Policy",
-  "description": "This site sets no advertising or analytics cookies. What it keeps, and why.",
-  "h1": "Cookies on Dog Food Calculator",
-  "heroText": "Short version: this site sets no advertising or analytics cookies, because it runs no ad network and tracks nobody.",
+  "title": "Cookie Policy — Dog Food Calculator",
+  "description": "Cookie Policy for Dog Food Calculator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Dog Food Calculator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-is-kept",
-      "title": "What is kept",
-      "body": "Nothing about your visit is recorded. Your calculator inputs stay on your own device, and the only data held on the site's side is a contact-form message you chose to send."
+      "id": "no-cookies-of-any-class-are-set-strictly-necessa",
+      "title": "No cookies of any class are set",
+      "body": "No cookies of any class — strictly necessary, functional, analytics or advertising — are set. Nothing about your visit is recorded. Your calculator inputs stay on your own device, and the only data held on the site's side is a contact-form message you chose to send."
     },
     {
       "id": "changes",
@@ -19,6 +19,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-06"
   }
 }

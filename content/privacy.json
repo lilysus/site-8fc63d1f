@@ -1,14 +1,14 @@
 {
-  "title": "Privacy Policy",
-  "description": "What Dog Food Calculator collects, what it never collects, and how to have a message deleted.",
+  "title": "Privacy Policy — Dog Food Calculator",
+  "description": "Privacy Policy for Dog Food Calculator: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "This site is a set of feeding calculators that run in your browser, and it collects as little as a working contact form allows.",
+  "heroText": "This page states the privacy policy for Dog Food Calculator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "The calculators run on your device: the weight, activity factor and label values you enter are never sent anywhere. The only data that reaches the site is a message you send through the contact form, which keeps what you typed and nothing else.",
+      "id": "no-tracking-cookies-of-any-class",
+      "title": "No tracking cookies of any class",
+      "body": "This site uses no non-essential cookies, so no consent banner is required and none is shown. The calculators run on your device: the weight, activity factor and label values you enter are never sent anywhere. The only data that reaches the site is a message you send through the contact form, which keeps what you typed and nothing else. No advertising identifiers, no analytics profile, no cross-site tracking.",
       "items": [
         {
           "title": "What is not collected",
@@ -30,6 +30,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy"
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-06"
   }
 }
