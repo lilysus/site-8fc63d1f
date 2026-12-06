@@ -1,4 +1,6 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { UI } from "@/lib/ui-strings";
 
@@ -12,22 +14,29 @@ function BrandMark() {
   );
 }
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
   const home = config.nav[0]?.href ?? "/";
+  const active = currentPath ?? pathname;
   return (
     <header className="site-header">
       <div className="container header-row">
         <Link className="brand" href={home}>
-          <BrandMark />
+          {config.brandLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={config.brandLogo} alt="" className="brand-logo" />
+          ) : (
+            <BrandMark />
+          )}
           {UI.brandName}
         </Link>
         <nav aria-label="Main">
           {config.nav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={item.href === home ? "page" : undefined}>
+            <Link key={item.href} href={item.href} aria-current={item.href === active ? "page" : undefined}>
               {item.label}
             </Link>
           ))}
-          <Link href="/contact/">{UI.contactNav}</Link>
+          <Link href="/contact/" aria-current={active === "/contact/" ? "page" : undefined}>{UI.contactNav}</Link>
         </nav>
       </div>
     </header>

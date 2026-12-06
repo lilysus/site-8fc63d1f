@@ -128,7 +128,7 @@ p { text-wrap: pretty; }
 .hero-slim { padding: 40px 0 32px; }
 
 /* Main grid */
-.row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 40px; align-items: start; margin: var(--space-section) auto; }
+.row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 40px; align-items: start; margin: var(--space-section) 0; }
 main.container { padding-top: 8px; }
 aside h2 { font-size: 1.1rem; }
 .formula {
