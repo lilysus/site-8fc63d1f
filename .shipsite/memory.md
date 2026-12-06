@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-06 · QA alignment probe flagged div.row "starts at x=239" on /: it measured the first text inside the tool card, not the block. div.row itself sits at the shared x=210 edge; do not "fix" the card padding over this note. — why: Measured with Playwright at 1440: container 190, main.container 190, div.row and all sections 210; 239 = 210 + tool-card 18px padding + control inset. (from run_23de409d-f09)

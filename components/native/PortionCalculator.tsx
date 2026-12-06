@@ -112,7 +112,10 @@ export function AdultCalculator({ text }: { text: UIText }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [result, setResult] = useState<DogResultData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  // The surface mounts with a worked example (22 lb dog, 3800 kcal/kg bag),
+  // so the opening Calculate press runs; refresh() keeps this in step with
+  // the fields after any edit or reset.
+  const [ready, setReady] = useState(true);
 
   function refresh() {
     setReady(Number(val(rootRef.current, "ad-weight")) > 0 && Number(val(rootRef.current, "ad-kcal")) > 0);
@@ -167,7 +170,7 @@ export function AdultCalculator({ text }: { text: UIText }) {
               type="number"
               min="0"
               step="0.1"
-              defaultValue=""
+              defaultValue="22"
               placeholder={text.weightExample}
             />
             <select id="ad-unit" name="ad-unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
@@ -193,7 +196,7 @@ export function AdultCalculator({ text }: { text: UIText }) {
               data-tool-input="kcal"
               type="number"
               min="0"
-              defaultValue=""
+              defaultValue="3800"
               placeholder={text.kcalExample}
             />
             <select id="ad-kcal-mode" name="ad-kcal-mode" data-tool-input="kcal-mode" aria-label={text.labelUnit} defaultValue="1000">
@@ -242,7 +245,8 @@ export function PuppyCalculator({ text }: { text: UIText }) {
   const [months, setMonths] = useState("3");
   const [result, setResult] = useState<DogResultData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  // Mounted with a worked example (22 lb expected adult, 3800 kcal/kg bag).
+  const [ready, setReady] = useState(true);
 
   function refresh() {
     setMonths(val(rootRef.current, "pu-months") || "3");
@@ -297,7 +301,7 @@ export function PuppyCalculator({ text }: { text: UIText }) {
               type="number"
               min="0"
               step="0.1"
-              defaultValue=""
+              defaultValue="22"
               placeholder={text.weightExample}
             />
             <select id="pu-unit" name="pu-unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
@@ -323,7 +327,7 @@ export function PuppyCalculator({ text }: { text: UIText }) {
               data-tool-input="kcal"
               type="number"
               min="0"
-              defaultValue=""
+              defaultValue="3800"
               placeholder={text.kcalExample}
             />
             <select id="pu-kcal-mode" name="pu-kcal-mode" data-tool-input="kcal-mode" aria-label={text.labelUnit} defaultValue="1000">
@@ -368,7 +372,8 @@ export function CatCalculator({ text }: { text: UIText }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [result, setResult] = useState<DogResultData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  // Mounted with a worked example (10 lb cat, 3800 kcal/kg bag).
+  const [ready, setReady] = useState(true);
 
   function refresh() {
     setReady(Number(val(rootRef.current, "ca-weight")) > 0 && Number(val(rootRef.current, "ca-kcal")) > 0);
@@ -423,7 +428,7 @@ export function CatCalculator({ text }: { text: UIText }) {
               type="number"
               min="0"
               step="0.1"
-              defaultValue=""
+              defaultValue="10"
               placeholder={text.weightExample}
             />
             <select id="ca-unit" name="ca-unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
@@ -458,7 +463,7 @@ export function CatCalculator({ text }: { text: UIText }) {
               data-tool-input="kcal"
               type="number"
               min="0"
-              defaultValue=""
+              defaultValue="3800"
               placeholder={text.kcalExample}
             />
             <select id="ca-kcal-mode" name="ca-kcal-mode" data-tool-input="kcal-mode" aria-label={text.labelUnit} defaultValue="1000">
@@ -503,7 +508,8 @@ export function RawCalculator({ text }: { text: UIText }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [result, setResult] = useState<RawResultData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  // Mounted with a worked example (1000 kcal day).
+  const [ready, setReady] = useState(true);
 
   function refresh() {
     setReady(Number(val(rootRef.current, "ra-kcal")) > 0);
@@ -543,7 +549,7 @@ export function RawCalculator({ text }: { text: UIText }) {
               data-tool-input="r-kcal"
               type="number"
               min="0"
-              defaultValue=""
+              defaultValue="1000"
               placeholder={text.rawKcalPlaceholder}
             />
           </div>
