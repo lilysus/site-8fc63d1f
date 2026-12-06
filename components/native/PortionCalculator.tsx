@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+// Four independently mounted calculators (adult dog, puppy, cat, raw ratio).
+// Each surface owns its state, its element ids (a per-surface prefix keeps
+// ids unique in the document) and its data-capability; the plan's spec input
+// ids stay on data-tool-input so tests and keyboards reach them.
+
+import { useRef, useState } from "react";
 import {
   ACTIVITY_OPTIONS,
   CAT_ACTIVITY_OPTIONS,
@@ -15,151 +20,132 @@ import {
   rawShares,
 } from "@/lib/feedmath";
 import type { UIText } from "@/lib/ui-strings";
-import type { Mode, Portion } from "@/lib/feedmath";
+import type { Portion } from "@/lib/feedmath";
 
-type Result =
-  | { kind: "dog"; portion: Portion; perKg: boolean }
-  | { kind: "raw"; shares: ReturnType<typeof rawShares>; kcal: number };
+type DogResultData = { portion: Portion; perKg: boolean };
+type RawResultData = { shares: ReturnType<typeof rawShares>; kcal: number };
 
-export default function PortionCalculator({ text }: { text: UIText }) {
-  const [mode, setMode] = useState<Mode>("adult");
-  const [ready, setReady] = useState(false);
-  const [hintMonths, setHintMonths] = useState("3");
-  const [result, setResult] = useState<Result | null>(null);
-  const [error, setError] = useState<string | null>(null);
+function val(root: HTMLElement | null, id: string): string {
+  const el = root?.querySelector(`#${id}`) as HTMLInputElement | HTMLSelectElement | undefined;
+  return el ? el.value : "";
+}
+
+function resetFields(root: HTMLElement | null) {
+  root?.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select").forEach((el) => {
+    if (el instanceof HTMLSelectElement) {
+      const def = Array.from(el.options).find((o) => o.defaultSelected);
+      if (def) el.value = def.value;
+    } else el.value = el.defaultValue;
+  });
+}
+
+function CalcActions({
+  ready,
+  notReadyLabel,
+  text,
+  onCalc,
+  onReset,
+}: {
+  ready: boolean;
+  notReadyLabel: string;
+  text: UIText;
+  onCalc: () => void;
+  onReset: () => void;
+}) {
+  return (
+    <div className="capability-actions">
+      <button
+        type="button"
+        className="calculate primary"
+        data-jtbd-action="calculate"
+        data-operation="calculate"
+        aria-disabled={!ready}
+        data-ready={ready}
+        onClick={onCalc}
+      >
+        {ready ? text.calculate : notReadyLabel}
+      </button>
+      <button type="button" className="calculate secondary" data-jtbd-action="reset" onClick={onReset}>
+        {text.reset}
+      </button>
+    </div>
+  );
+}
+
+function LiveLine({ text, error, result }: { text: UIText; error: string | null; result: DogResultData | RawResultData | null }) {
+  return (
+    <p aria-live="polite" className="visually-hidden">
+      {error
+        ? error
+        : result
+          ? "portion" in result
+            ? `${fmt(result.portion.mer)} kcal per day`
+            : `${fmt(result.shares[0].grams)} grams muscle meat`
+          : ""}
+    </p>
+  );
+}
+
+function Field({
+  id,
+  label,
+  hint,
+  children,
+}: {
+  id: string;
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {children}
+      {hint ? <p className="hint">{hint}</p> : null}
+    </div>
+  );
+}
+
+/* ---------------- Adult dog ---------------- */
+
+export function AdultCalculator({ text }: { text: UIText }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const weightRef = useRef<HTMLInputElement>(null);
-  const kcalRef = useRef<HTMLInputElement>(null);
-  const rawRef = useRef<HTMLInputElement>(null);
+  const [result, setResult] = useState<DogResultData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
 
-  function val(id: string): string {
-    const el = rootRef.current?.querySelector(`#${id}`) as
-      | HTMLInputElement
-      | HTMLSelectElement
-      | undefined;
-    return el ? el.value : "";
+  function refresh() {
+    setReady(Number(val(rootRef.current, "ad-weight")) > 0 && Number(val(rootRef.current, "ad-kcal")) > 0);
   }
-
-  function refreshReady() {
-    const isDog = mode !== "raw";
-    const w = Number(isDog ? (mode === "puppy" ? val("p-adult-weight") : val("weight")) : val("r-kcal"));
-    const k = Number(isDog ? val("kcal") : 0);
-    setReady(isDog ? w > 0 && k > 0 : w > 0);
-  }
-
-  // Mode switches remount the fields; re-read readiness once they are in the DOM.
-  useEffect(() => {
-    setHintMonths(val("p-months") || "3");
-    refreshReady();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode]);
-
-  const isDog = mode !== "raw";
-  const mealsNum = Math.max(1, Math.round(Number(val("meals")) || 2));
-  const daysNum = Math.max(1, Math.round(Number(val("days")) || 30));
-
-  const notReadyLabel = isDog ? text.calculateNotReady : text.calculateNotReadyRaw;
 
   function compute() {
     setError(null);
-    if (mode === "raw") {
-      const k = Number(val("r-kcal"));
-      if (!(k > 0)) {
-        setError(text.errRawKcal);
-        rawRef.current?.focus();
-        return;
-      }
-      setResult({
-        kind: "raw",
-        shares: rawShares({ kcal: k, pmr: val("r-model") === "0.8" }),
-        kcal: k,
-      });
-      return;
-    }
-    const w = Number(mode === "puppy" ? val("p-adult-weight") : val("weight"));
-    const k = Number(val("kcal"));
+    const w = Number(val(rootRef.current, "ad-weight"));
+    const k = Number(val(rootRef.current, "ad-kcal"));
     if (!(w > 0)) {
       setError(text.errWeight);
-      weightRef.current?.focus();
       return;
     }
     if (!(k > 0)) {
       setError(text.errKcal);
-      kcalRef.current?.focus();
       return;
     }
-    const lb = val("unit") !== "1";
-    const perKgBool = val("kcal-mode") === "1000";
-    if (mode === "adult") {
-      setResult({
-        kind: "dog",
+    const perKgBool = val(rootRef.current, "ad-kcal-mode") === "1000";
+    setResult({
+      perKg: perKgBool,
+      portion: adultPortions({
+        weight: w,
+        lb: val(rootRef.current, "ad-unit") !== "1",
+        activity: Number(val(rootRef.current, "ad-activity")),
+        kcal: k,
         perKg: perKgBool,
-        portion: adultPortions({
-          weight: w,
-          lb,
-          activity: Number(val("activity")),
-          kcal: k,
-          perKg: perKgBool,
-          meals: mealsNum,
-          days: daysNum,
-        }),
-      });
-    } else if (mode === "puppy") {
-      setResult({
-        kind: "dog",
-        perKg: perKgBool,
-        portion: puppyPortions({
-          adultWeight: w,
-          lb,
-          months: Number(val("p-months")),
-          kcal: k,
-          perKg: perKgBool,
-          meals: mealsNum,
-        }),
-      });
-    } else {
-      setResult({
-        kind: "dog",
-        perKg: perKgBool,
-        portion: catPortions({
-          weight: w,
-          lb,
-          stage: Number(val("c-stage")),
-          activity: Number(val("c-activity")),
-          kcal: k,
-          perKg: perKgBool,
-          meals: mealsNum,
-        }),
-      });
-    }
+        meals: Math.max(1, Math.round(Number(val(rootRef.current, "ad-meals")) || 2)),
+        days: Math.max(1, Math.round(Number(val(rootRef.current, "ad-days")) || 30)),
+      }),
+    });
   }
 
   const state = error ? "error" : result ? "success" : "idle";
-
-  const kcalField = (
-    <div className="field">
-      <label htmlFor="kcal">{text.caloriesOnBag}</label>
-      <div className="inline">
-        <input
-          id="kcal"
-          name="kcal"
-          data-tool-input="kcal"
-          ref={kcalRef}
-          type="number"
-          min="0"
-          defaultValue=""
-          placeholder={text.kcalExample}
-        />
-        <select id="kcal-mode" name="kcal-mode" data-tool-input="kcal-mode" aria-label={text.labelUnit} defaultValue="1000">
-          <option value="1000">{text.kcalPerKg}</option>
-          <option value="1">{text.kcalPerCup}</option>
-        </select>
-      </div>
-      <p className="hint">{text.bagHint}</p>
-    </div>
-  );
-
-
   return (
     <div
       ref={rootRef}
@@ -169,245 +155,431 @@ export default function PortionCalculator({ text }: { text: UIText }) {
       data-state={state}
       data-capability="adult-dog-portions"
       data-operation="calculate"
-      onChange={() => {
-        setHintMonths(val("p-months") || "3");
-        refreshReady();
-      }}
+      onChange={refresh}
     >
-      <div className="modes" role="group" aria-label={text.modeLabel}>
-        {(["adult", "puppy", "cat", "raw"] as Mode[]).map((m) => (
-          <button
-            key={m}
-            type="button"
-            className="chip"
-            aria-pressed={mode === m}
-            onClick={() => {
-              setMode(m);
-              setResult(null);
-              setError(null);
-            }}
-          >
-            {text.modes[m]}
-          </button>
-        ))}
+      <div className="field-grid">
+        <Field id="ad-weight" label={text.idealWeight}>
+          <div className="inline">
+            <input
+              id="ad-weight"
+              name="ad-weight"
+              data-tool-input="weight"
+              type="number"
+              min="0"
+              step="0.1"
+              defaultValue=""
+              placeholder={text.weightExample}
+            />
+            <select id="ad-unit" name="ad-unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
+              <option value="2.2046">{text.lb}</option>
+              <option value="1">{text.kg}</option>
+            </select>
+          </div>
+        </Field>
+        <Field id="ad-activity" label={text.activityLabel}>
+          <select id="ad-activity" name="ad-activity" data-tool-input="activity" defaultValue="1.6">
+            {ACTIVITY_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field id="ad-kcal" label={text.caloriesOnBag} hint={text.bagHint}>
+          <div className="inline">
+            <input
+              id="ad-kcal"
+              name="ad-kcal"
+              data-tool-input="kcal"
+              type="number"
+              min="0"
+              defaultValue=""
+              placeholder={text.kcalExample}
+            />
+            <select id="ad-kcal-mode" name="ad-kcal-mode" data-tool-input="kcal-mode" aria-label={text.labelUnit} defaultValue="1000">
+              <option value="1000">{text.kcalPerKg}</option>
+              <option value="1">{text.kcalPerCup}</option>
+            </select>
+          </div>
+        </Field>
       </div>
-
-      {mode === "adult" && (
-        <div className="field-grid">
-          <div className="field">
-            <label htmlFor="weight">{text.idealWeight}</label>
-            <div className="inline">
-              <input
-                id="weight"
-                name="weight"
-                data-tool-input="weight"
-                ref={weightRef}
-                type="number"
-                min="0"
-                step="0.1"
-                defaultValue=""
-                placeholder={text.weightExample}
-              />
-              <select id="unit" name="unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
-                <option value="2.2046">{text.lb}</option>
-                <option value="1">{text.kg}</option>
-              </select>
-            </div>
-          </div>
-          <div className="field">
-            <label htmlFor="activity">{text.activityLabel}</label>
-            <select id="activity" name="activity" data-tool-input="activity" defaultValue="1.6">
-              {ACTIVITY_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          {kcalField}
-        </div>
-      )}
-
-      {mode === "puppy" && (
-        <div className="field-grid">
-          <div className="field">
-            <label htmlFor="p-adult-weight">{text.puppyAdultWeight}</label>
-            <div className="inline">
-              <input
-                id="p-adult-weight"
-                name="p-adult-weight"
-                data-tool-input="p-adult-weight"
-                ref={weightRef}
-                type="number"
-                min="0"
-                step="0.1"
-                defaultValue=""
-                placeholder={text.weightExample}
-              />
-              <select id="unit" name="unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
-                <option value="2.2046">{text.lb}</option>
-                <option value="1">{text.kg}</option>
-              </select>
-            </div>
-          </div>
-          <div className="field">
-            <label htmlFor="p-months">{text.puppyMonths}</label>
-            <select id="p-months" data-tool-input="p-months" defaultValue="3">
-              {MONTH_OPTIONS.map((m) => (
-                <option key={m} value={m}>
-                  {`${m}${text.monthsLabelSuffix}`}
-                </option>
-              ))}
-            </select>
-            <p className="hint">{text.growthHint.replace("{x}", GROWTH_FACTORS[hintMonths].toFixed(1))}</p>
-          </div>
-          {kcalField}
-        </div>
-      )}
-
-      {mode === "cat" && (
-        <div className="field-grid">
-          <div className="field">
-            <label htmlFor="weight">{text.idealWeight}</label>
-            <div className="inline">
-              <input
-                id="weight"
-                name="weight"
-                data-tool-input="weight"
-                ref={weightRef}
-                type="number"
-                min="0"
-                step="0.1"
-                defaultValue=""
-                placeholder={text.weightExample}
-              />
-              <select id="unit" name="unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
-                <option value="2.2046">{text.lb}</option>
-                <option value="1">{text.kg}</option>
-              </select>
-            </div>
-          </div>
-          <div className="field">
-            <label htmlFor="c-stage">{text.catStage}</label>
-            <select id="c-stage" data-tool-input="c-stage" defaultValue="1.2">
-              {CAT_STAGE_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="c-activity">{text.catActivity}</label>
-            <select id="c-activity" name="c-activity" data-tool-input="c-activity" defaultValue="1">
-              {CAT_ACTIVITY_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          {kcalField}
-        </div>
-      )}
-
-      {mode === "raw" && (
-        <div className="field-grid">
-          <div className="field">
-            <label htmlFor="r-kcal">{text.rawKcal}</label>
-            <div className="inline">
-              <input
-                id="r-kcal"
-                name="r-kcal"
-                data-tool-input="r-kcal"
-                ref={rawRef}
-                type="number"
-                min="0"
-                defaultValue=""
-                placeholder={text.rawKcalPlaceholder}
-              />
-            </div>
-            <p className="hint">{text.rawKcalHint}</p>
-          </div>
-          <div className="field">
-            <label htmlFor="r-model">{text.rawModel}</label>
-            <select id="r-model" data-tool-input="r-model" defaultValue="0.8">
-              <option value="0.8">{text.pmrLabel}</option>
-              <option value="0.7">{text.barfLabel}</option>
-            </select>
-          </div>
-        </div>
-      )}
-
-      {(mode === "adult" || mode === "puppy" || mode === "cat") && (
-        <div className="field-row">
-          <div className="field">
-            <label htmlFor="meals">{text.mealsPerDay}</label>
-            <input id="meals" name="meals" data-tool-input="meals" type="number" min="1" defaultValue="2" />
-          </div>
-          {mode === "adult" && (
-            <div className="field">
-              <label htmlFor="days">{text.daysOfFood}</label>
-              <input id="days" name="days" data-tool-input="days" type="number" min="1" defaultValue="30" />
-            </div>
-          )}
-        </div>
-      )}
+      <div className="field-row">
+        <Field id="ad-meals" label={text.mealsPerDay}>
+          <input id="ad-meals" name="ad-meals" data-tool-input="meals" type="number" min="1" defaultValue="2" />
+        </Field>
+        <Field id="ad-days" label={text.daysOfFood}>
+          <input id="ad-days" name="ad-days" data-tool-input="days" type="number" min="1" defaultValue="30" />
+        </Field>
+      </div>
 
       {error && (
         <p className="field-error" role="alert">
           {error}
         </p>
       )}
-
-      <div className="capability-actions">
-      <button
-        type="button"
-        className="calculate primary"
-        data-jtbd-action="calculate"
-        data-operation="calculate"
-        aria-disabled={!ready}
-        data-ready={ready}
-        onClick={() => {
-          compute();
-        }}
-      >
-        {ready ? text.calculate : notReadyLabel}
-      </button>
-      <button
-        type="button"
-        className="calculate secondary"
-        data-jtbd-action="reset"
-        onClick={() => {
+      <CalcActions
+        ready={ready}
+        notReadyLabel={text.calculateNotReady}
+        text={text}
+        onCalc={compute}
+        onReset={() => {
           setResult(null);
           setError(null);
-          rootRef.current?.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select").forEach((el) => {
-            if (el instanceof HTMLSelectElement) {
-              const def = Array.from(el.options).find((o) => o.defaultSelected);
-              if (def) el.value = def.value;
-            } else el.value = el.defaultValue;
-          });
+          resetFields(rootRef.current);
+          refresh();
         }}
-      >
-        {text.reset}
-      </button>
-      </div>
-
-      <p aria-live="polite" className="visually-hidden">
-        {error
-          ? error
-          : result
-          ? result.kind === "dog"
-            ? `${fmt(result.portion.mer)} kcal per day`
-            : `${fmt(result.shares[0].grams)} grams muscle meat`
-          : ""}
-      </p>
-
-      {result && result.kind === "dog" && <DogResult result={result} text={text} cat={mode === "cat"} />}
-      {result && result.kind === "raw" && <RawResult result={result} text={text} />}
+      />
+      <LiveLine text={text} error={error} result={result} />
+      {result && <DogResult result={result} text={text} cat={false} />}
     </div>
   );
 }
+
+/* ---------------- Puppy ---------------- */
+
+export function PuppyCalculator({ text }: { text: UIText }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [months, setMonths] = useState("3");
+  const [result, setResult] = useState<DogResultData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+
+  function refresh() {
+    setMonths(val(rootRef.current, "pu-months") || "3");
+    setReady(Number(val(rootRef.current, "pu-adult-weight")) > 0 && Number(val(rootRef.current, "pu-kcal")) > 0);
+  }
+
+  function compute() {
+    setError(null);
+    const w = Number(val(rootRef.current, "pu-adult-weight"));
+    const k = Number(val(rootRef.current, "pu-kcal"));
+    if (!(w > 0)) {
+      setError(text.errWeight);
+      return;
+    }
+    if (!(k > 0)) {
+      setError(text.errKcal);
+      return;
+    }
+    const perKgBool = val(rootRef.current, "pu-kcal-mode") === "1000";
+    setResult({
+      perKg: perKgBool,
+      portion: puppyPortions({
+        adultWeight: w,
+        lb: val(rootRef.current, "pu-unit") !== "1",
+        months: Number(val(rootRef.current, "pu-months")),
+        kcal: k,
+        perKg: perKgBool,
+        meals: Math.max(1, Math.round(Number(val(rootRef.current, "pu-meals")) || 2)),
+      }),
+    });
+  }
+
+  const state = error ? "error" : result ? "success" : "idle";
+  return (
+    <div
+      ref={rootRef}
+      className="tool-card"
+      role="group"
+      aria-label={text.puppyTitle}
+      data-state={state}
+      data-capability="puppy-portions"
+      data-operation="calculate"
+      onChange={refresh}
+    >
+      <div className="field-grid">
+        <Field id="pu-adult-weight" label={text.puppyAdultWeight}>
+          <div className="inline">
+            <input
+              id="pu-adult-weight"
+              name="pu-adult-weight"
+              data-tool-input="p-adult-weight"
+              type="number"
+              min="0"
+              step="0.1"
+              defaultValue=""
+              placeholder={text.weightExample}
+            />
+            <select id="pu-unit" name="pu-unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
+              <option value="2.2046">{text.lb}</option>
+              <option value="1">{text.kg}</option>
+            </select>
+          </div>
+        </Field>
+        <Field id="pu-months" label={text.puppyMonths} hint={text.growthHint.replace("{x}", GROWTH_FACTORS[months].toFixed(1))}>
+          <select id="pu-months" data-tool-input="p-months" defaultValue="3">
+            {MONTH_OPTIONS.map((m) => (
+              <option key={m} value={m}>
+                {`${m}${text.monthsLabelSuffix}`}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field id="pu-kcal" label={text.caloriesOnBag} hint={text.bagHint}>
+          <div className="inline">
+            <input
+              id="pu-kcal"
+              name="pu-kcal"
+              data-tool-input="kcal"
+              type="number"
+              min="0"
+              defaultValue=""
+              placeholder={text.kcalExample}
+            />
+            <select id="pu-kcal-mode" name="pu-kcal-mode" data-tool-input="kcal-mode" aria-label={text.labelUnit} defaultValue="1000">
+              <option value="1000">{text.kcalPerKg}</option>
+              <option value="1">{text.kcalPerCup}</option>
+            </select>
+          </div>
+        </Field>
+      </div>
+      <div className="field-row">
+        <Field id="pu-meals" label={text.mealsPerDay}>
+          <input id="pu-meals" name="pu-meals" data-tool-input="meals" type="number" min="1" defaultValue="2" />
+        </Field>
+      </div>
+
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
+      <CalcActions
+        ready={ready}
+        notReadyLabel={text.calculateNotReady}
+        text={text}
+        onCalc={compute}
+        onReset={() => {
+          setResult(null);
+          setError(null);
+          resetFields(rootRef.current);
+          refresh();
+        }}
+      />
+      <LiveLine text={text} error={error} result={result} />
+      {result && <DogResult result={result} text={text} cat={false} puppy />}
+    </div>
+  );
+}
+
+/* ---------------- Cat ---------------- */
+
+export function CatCalculator({ text }: { text: UIText }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [result, setResult] = useState<DogResultData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+
+  function refresh() {
+    setReady(Number(val(rootRef.current, "ca-weight")) > 0 && Number(val(rootRef.current, "ca-kcal")) > 0);
+  }
+
+  function compute() {
+    setError(null);
+    const w = Number(val(rootRef.current, "ca-weight"));
+    const k = Number(val(rootRef.current, "ca-kcal"));
+    if (!(w > 0)) {
+      setError(text.errWeightCat);
+      return;
+    }
+    if (!(k > 0)) {
+      setError(text.errKcal);
+      return;
+    }
+    const perKgBool = val(rootRef.current, "ca-kcal-mode") === "1000";
+    setResult({
+      perKg: perKgBool,
+      portion: catPortions({
+        weight: w,
+        lb: val(rootRef.current, "ca-unit") !== "1",
+        stage: Number(val(rootRef.current, "ca-stage")),
+        activity: Number(val(rootRef.current, "ca-activity")),
+        kcal: k,
+        perKg: perKgBool,
+        meals: Math.max(1, Math.round(Number(val(rootRef.current, "ca-meals")) || 2)),
+      }),
+    });
+  }
+
+  const state = error ? "error" : result ? "success" : "idle";
+  return (
+    <div
+      ref={rootRef}
+      className="tool-card"
+      role="group"
+      aria-label={text.catTitle}
+      data-state={state}
+      data-capability="cat-portions"
+      data-operation="calculate"
+      onChange={refresh}
+    >
+      <div className="field-grid">
+        <Field id="ca-weight" label={text.idealWeight}>
+          <div className="inline">
+            <input
+              id="ca-weight"
+              name="ca-weight"
+              data-tool-input="weight"
+              type="number"
+              min="0"
+              step="0.1"
+              defaultValue=""
+              placeholder={text.weightExample}
+            />
+            <select id="ca-unit" name="ca-unit" data-tool-input="unit" aria-label={text.weightUnit} defaultValue="2.2046">
+              <option value="2.2046">{text.lb}</option>
+              <option value="1">{text.kg}</option>
+            </select>
+          </div>
+        </Field>
+        <Field id="ca-stage" label={text.catStage}>
+          <select id="ca-stage" data-tool-input="c-stage" defaultValue="1.2">
+            {CAT_STAGE_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field id="ca-activity" label={text.catActivity}>
+          <select id="ca-activity" name="ca-activity" data-tool-input="c-activity" defaultValue="1">
+            {CAT_ACTIVITY_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field id="ca-kcal" label={text.caloriesOnBag} hint={text.bagHint}>
+          <div className="inline">
+            <input
+              id="ca-kcal"
+              name="ca-kcal"
+              data-tool-input="kcal"
+              type="number"
+              min="0"
+              defaultValue=""
+              placeholder={text.kcalExample}
+            />
+            <select id="ca-kcal-mode" name="ca-kcal-mode" data-tool-input="kcal-mode" aria-label={text.labelUnit} defaultValue="1000">
+              <option value="1000">{text.kcalPerKg}</option>
+              <option value="1">{text.kcalPerCup}</option>
+            </select>
+          </div>
+        </Field>
+      </div>
+      <div className="field-row">
+        <Field id="ca-meals" label={text.mealsPerDay}>
+          <input id="ca-meals" name="ca-meals" data-tool-input="meals" type="number" min="1" defaultValue="2" />
+        </Field>
+      </div>
+
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
+      <CalcActions
+        ready={ready}
+        notReadyLabel={text.calculateNotReady}
+        text={text}
+        onCalc={compute}
+        onReset={() => {
+          setResult(null);
+          setError(null);
+          resetFields(rootRef.current);
+          refresh();
+        }}
+      />
+      <LiveLine text={text} error={error} result={result} />
+      {result && <DogResult result={result} text={text} cat />}
+    </div>
+  );
+}
+
+/* ---------------- Raw ratio ---------------- */
+
+export function RawCalculator({ text }: { text: UIText }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [result, setResult] = useState<RawResultData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+
+  function refresh() {
+    setReady(Number(val(rootRef.current, "ra-kcal")) > 0);
+  }
+
+  function compute() {
+    setError(null);
+    const k = Number(val(rootRef.current, "ra-kcal"));
+    if (!(k > 0)) {
+      setError(text.errRawKcal);
+      return;
+    }
+    setResult({
+      shares: rawShares({ kcal: k, pmr: val(rootRef.current, "ra-model") === "0.8" }),
+      kcal: k,
+    });
+  }
+
+  const state = error ? "error" : result ? "success" : "idle";
+  return (
+    <div
+      ref={rootRef}
+      className="tool-card"
+      role="group"
+      aria-label={text.rawTitle}
+      data-state={state}
+      data-capability="raw-portions"
+      data-operation="calculate"
+      onChange={refresh}
+    >
+      <div className="field-grid">
+        <Field id="ra-kcal" label={text.rawKcal} hint={text.rawKcalHint}>
+          <div className="inline">
+            <input
+              id="ra-kcal"
+              name="ra-kcal"
+              data-tool-input="r-kcal"
+              type="number"
+              min="0"
+              defaultValue=""
+              placeholder={text.rawKcalPlaceholder}
+            />
+          </div>
+        </Field>
+        <Field id="ra-model" label={text.rawModel}>
+          <select id="ra-model" data-tool-input="r-model" defaultValue="0.8">
+            <option value="0.8">{text.pmrLabel}</option>
+            <option value="0.7">{text.barfLabel}</option>
+          </select>
+        </Field>
+      </div>
+
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
+      <CalcActions
+        ready={ready}
+        notReadyLabel={text.calculateNotReadyRaw}
+        text={text}
+        onCalc={compute}
+        onReset={() => {
+          setResult(null);
+          setError(null);
+          resetFields(rootRef.current);
+          refresh();
+        }}
+      />
+      <LiveLine text={text} error={error} result={result} />
+      {result && <RawResult result={result} text={text} />}
+    </div>
+  );
+}
+
+/* ---------------- Shared result cards ---------------- */
 
 function shareLabel(key: string, text: UIText): string {
   switch (key) {
@@ -428,13 +600,15 @@ function DogResult({
   result,
   text,
   cat,
+  puppy,
 }: {
-  result: { kind: "dog"; portion: Portion; perKg: boolean };
+  result: DogResultData;
   text: UIText;
   cat: boolean;
+  puppy?: boolean;
 }) {
   const p = result.portion;
-  const disclaimer = cat ? text.disclaimerCat : text.disclaimerDog;
+  const disclaimer = cat ? text.disclaimerCat : puppy ? text.disclaimerPuppy : text.disclaimerDog;
   return (
     <div className="result" data-tool-output>
       <h3>
@@ -448,12 +622,8 @@ function DogResult({
         role="img"
         aria-label={
           result.perKg
-            ? text.portionBarTemplate
-                .replace("{n}", String(p.meals))
-                .replace("{unit}", `${fmt(p.gramsMeal!)} g`)
-            : text.portionBarTemplate
-                .replace("{n}", String(p.meals))
-                .replace("{unit}", `${fmtCups(p.cupsMeal!)} cups`)
+            ? text.portionBarTemplate.replace("{n}", String(p.meals)).replace("{unit}", `${fmt(p.gramsMeal!)} g`)
+            : text.portionBarTemplate.replace("{n}", String(p.meals)).replace("{unit}", `${fmtCups(p.cupsMeal!)} cups`)
         }
       >
         {Array.from({ length: p.meals }, (_, i) => (
@@ -500,13 +670,7 @@ function DogResult({
   );
 }
 
-function RawResult({
-  result,
-  text,
-}: {
-  result: { kind: "raw"; shares: ReturnType<typeof rawShares>; kcal: number };
-  text: UIText;
-}) {
+function RawResult({ result, text }: { result: RawResultData; text: UIText }) {
   const muscle = result.shares[0];
   const total = result.shares.reduce((sum, s) => sum + s.grams, 0);
   return (

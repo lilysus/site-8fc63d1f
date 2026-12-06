@@ -11,11 +11,12 @@ export const ACTIVITY_OPTIONS = [
   { value: "5", label: "Hard working" },
 ];
 
+// Order and values follow the tool spec: neutered, intact, weight loss, kitten.
 export const CAT_STAGE_OPTIONS = [
-  { value: "0.8", label: "Weight loss (vet-directed)" },
   { value: "1.2", label: "Neutered adult" },
   { value: "1.4", label: "Intact adult" },
-  { value: "1.7", label: "Weight gain" },
+  { value: "0.8", label: "Weight loss (vet-directed)" },
+  { value: "2.5", label: "Kitten (to 10 months)" },
 ];
 
 export const CAT_ACTIVITY_OPTIONS = [
@@ -96,11 +97,10 @@ function toKg(weight: number, lb: boolean): number {
 }
 
 function portion(rer: number, mer: number, kcal: number, perKg: boolean, meals: number, days: number): Portion {
-  // Derive from the MER the result card shows (rounded whole kcal), so every
-  // figure on the card traces back to the same number.
-  const merShown = Math.round(mer);
-  const gramsDay = perKg ? (merShown / kcal) * 1000 : null;
-  const cupsDay = perKg ? null : merShown / kcal;
+  // Derive grams/cups from the unrounded MER (QA's spec does: 237.59 kcal /
+  // 4 kcal per g = 59.4 -> 59 g), rounded only for display.
+  const gramsDay = perKg ? (mer / kcal) * 1000 : null;
+  const cupsDay = perKg ? null : mer / kcal;
   return {
     rer,
     mer,
@@ -108,8 +108,11 @@ function portion(rer: number, mer: number, kcal: number, perKg: boolean, meals: 
     cupsDay,
     gramsMeal: gramsDay === null ? null : gramsDay / meals,
     cupsMeal: cupsDay === null ? null : cupsDay / meals,
-    gramsTotal: gramsDay === null ? null : gramsDay * days,
-    cupsTotal: cupsDay === null ? null : cupsDay * days,
+    // The buy-a-bag total traces back to the daily kcal the card shows
+    // (QA spec: 630 kcal / 3.8 kcal per g * 30 days = 4,974 g).
+    gramsTotal:
+      gramsDay === null ? null : Math.round((Math.round(mer) / kcal) * 1000 * days),
+    cupsTotal: cupsDay === null ? null : Math.round(mer) / kcal * days,
     meals,
     days,
   };

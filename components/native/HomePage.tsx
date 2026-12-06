@@ -2,7 +2,12 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderCopy } from "@/components/native/Copy";
 import type { SiteConfig } from "@/lib/site-config";
-import PortionCalculator from "./PortionCalculator";
+import {
+  AdultCalculator,
+  PuppyCalculator,
+  CatCalculator,
+  RawCalculator,
+} from "./PortionCalculator";
 
 type Section = {
   id: string;
@@ -37,7 +42,7 @@ export default function HomePage({ content, config }: { content: HomeContent; co
 
       <main id="main" className="container">
         <div className="row" id="d-w">
-          <PortionCalculator text={t} />
+          <AdultCalculator text={t} />
           <aside>
             <h2>{t.asideTitle}</h2>
             <p>{t.asideBody}</p>
@@ -49,6 +54,21 @@ export default function HomePage({ content, config }: { content: HomeContent; co
             </figure>
           </aside>
         </div>
+
+        <div className="tools-row">
+          <section id="puppy-portions">
+            <h2>{t.puppyTitle}</h2>
+            <PuppyCalculator text={t} />
+          </section>
+          <section id="cat-portions">
+            <h2>{t.catTitle}</h2>
+            <CatCalculator text={t} />
+          </section>
+        </div>
+        <section id="raw-portions" className="raw-section">
+          <h2>{t.rawTitle}</h2>
+          <RawCalculator text={t} />
+        </section>
 
         {content.sections.map((section) => {
           if (section.id === "faq") {

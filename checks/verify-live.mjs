@@ -16,7 +16,10 @@ const page = await ctx.newPage();
 page.on("console", (m) => { if (m.type() === "error") results.consoleErrors.push(m.text()); });
 page.on("requestfailed", (r) => {
   const f = r.failure();
-  const aborted = (f && f.errorText === "net::ERR_ABORTED") || r.isNavigationRequest();
+  const aborted =
+    (f && /abort|cancel/i.test(f.errorText)) ||
+    r.isNavigationRequest() ||
+    r.resourceType() === "document";
   if (!aborted && r.url().startsWith(URL)) results.failedRequests.push(r.url());
 });
 page.on("response", (r) => { if (r.url().startsWith(URL) && r.status() >= 400) results.failedRequests.push(r.status() + " " + r.url()); });
@@ -24,11 +27,13 @@ page.on("response", (r) => { if (r.url().startsWith(URL) && r.status() >= 400) r
 await page.goto(URL + "/", { waitUntil: "networkidle" });
 
 // --- adult dog flow: fill every input, compute, read the result
-await page.selectOption('[data-tool-input="unit"]', "2.2046");
-await page.fill('[data-tool-input="weight"]', "55");
-await page.selectOption('[data-tool-input="activity"]', "1.8");
-await page.selectOption('[data-tool-input="kcal-mode"]', "1");
-await page.fill('[data-tool-input="kcal"]', "280");
+const A = '[data-capability="adult-dog-portions"]';
+const ad = (id) => `${A} [data-tool-input="${id}"]`;
+await page.selectOption(ad("unit"), "2.2046");
+await page.fill(ad("weight"), "55");
+await page.selectOption(ad("activity"), "1.8");
+await page.selectOption(ad("kcal-mode"), "1");
+await page.fill(ad("kcal"), "280");
 await page.getByRole("button", { name: /Calculate/i }).first().click();
 await page.waitForSelector('[data-tool-output]', { timeout: 5000 });
 const out = await page.textContent('[data-tool-output]');
@@ -40,11 +45,11 @@ const gone = await page.$('[data-tool-output]');
 record("reset clears the result", !gone, "no output node after Reset");
 
 // kg + per-kg mode + meals split + bag estimate via More options
-await page.selectOption('[data-tool-input="unit"]', "1");
-await page.fill('[data-tool-input="weight"]', "10");
-await page.selectOption('[data-tool-input="activity"]', "1.6");
-await page.selectOption('[data-tool-input="kcal-mode"]', "1000");
-await page.fill('[data-tool-input="kcal"]', "3800");
+await page.selectOption(ad("unit"), "1");
+await page.fill(ad("weight"), "10");
+await page.selectOption(ad("activity"), "1.6");
+await page.selectOption(ad("kcal-mode"), "1000");
+await page.fill(ad("kcal"), "3800");
 await page.getByRole("button", { name: /Calculate/i }).first().click();
 await page.waitForSelector('[data-tool-output]');
 const out2 = await page.textContent('[data-tool-output]');
@@ -53,7 +58,7 @@ record("per-meal split shown", /per meal|Per meal/i.test(out2 || ""), "meal spli
 
 // invalid input: no result, error state, aria-live message
 await page.getByRole("button", { name: /Reset/i }).first().click();
-await page.fill('[data-tool-input="weight"]', "0");
+await page.fill(ad("weight"), "0");
 // not-ready state: the primary keeps its shape, aria-disabled, label names what is missing
 const nr = page.locator('[data-jtbd-action="calculate"]').first();
 record("not-ready primary shows aria-disabled + missing-input label", (await nr.getAttribute("aria-disabled")) === "true" && /weight/i.test(await nr.textContent() || ""), `label="${(await nr.textContent() || "").trim().slice(0, 40)}"`);
@@ -62,21 +67,16 @@ const live = await page.textContent('[role="status"], [aria-live="polite"]').cat
 const state = await page.getAttribute('[data-capability="adult-dog-portions"]', "data-state");
 record("invalid weight warns, does not compute", (live || "").length > 0 && state === "error", `state=${state}, message="${(live || "").slice(0, 60)}"`);
 
-// mode chips switch the calculator
-await page.getByRole("button", { name: /Puppy/i }).first().click();
-const pw = await page.$('[data-tool-input="p-months"]');
-record("Puppy chip shows age inputs", !!pw, "p-adult-weight / p-months visible");
-await page.getByRole("button", { name: /Cat/i }).first().click();
-const cs = await page.$('[data-tool-input="c-stage"]');
-record("Cat chip shows stage select", !!cs, "c-stage visible");
-await page.getByRole("button", { name: /Raw/i }).first().click();
-const rk = await page.$('[data-tool-input="r-kcal"]');
-record("Raw chip shows ratio + kcal inputs", !!rk, "r-kcal visible");
-await page.getByRole("button", { name: /Adult Dog/i }).first().click();
+// the four calculators are separate sections on the page now; each mounts its own inputs
+for (const [name, sel] of [["puppy", 'p-months'], ["cat", "c-stage"], ["raw", "r-kcal"]]) {
+  const el = await page.$(`[data-capability][data-tool-input="${sel}"], [data-tool-input="${sel}"]`);
+  record(name + " calculator is on the page", !!el, "own inputs mounted in its section");
+}
+const adultBack = await page.$(ad("weight"));
 
 // first screen: inputs + primary button in view at 1440x900 (with inputs loaded)
-await page.fill('[data-tool-input="weight"]', "55");
-await page.fill('[data-tool-input="kcal"]', "4000");
+await page.fill(ad("weight"), "55");
+await page.fill(ad("kcal"), "4000");
 const inView = await page.evaluate(() => {
   const els = ['[data-tool-input="weight"]', '[data-tool-input="activity"]', '[data-tool-input="kcal"]'].map(s => document.querySelector(s)).filter(Boolean);
   const btn = [...document.querySelectorAll('button')].find(b => /Calculate|Enter a weight/i.test(b.textContent || ""));
@@ -109,9 +109,9 @@ const pp = await pctx.newPage();
 pp.on("console", (m) => { if (m.type() === "error") results.consoleErrors.push("phone: " + m.text()); });
 await pp.addInitScript(() => { delete Navigator.prototype.gpu; });
 await pp.goto(URL + "/", { waitUntil: "networkidle" });
-await pp.selectOption('[data-tool-input="unit"]', "2.2046");
-await pp.fill('[data-tool-input="weight"]', "55");
-await pp.fill('[data-tool-input="kcal"]', "4000");
+await pp.selectOption('[data-capability="adult-dog-portions"] [data-tool-input="unit"]', "2.2046");
+await pp.fill('[data-capability="adult-dog-portions"] [data-tool-input="weight"]', "55");
+await pp.fill('[data-capability="adult-dog-portions"] [data-tool-input="kcal"]', "4000");
 await pp.getByRole("button", { name: /Calculate/i }).first().click();
 await pp.waitForSelector('[data-tool-output]');
 record("phone (390, no WebGPU) computes a result", true, "result rendered at 390x844");

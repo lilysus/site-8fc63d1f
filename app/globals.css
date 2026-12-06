@@ -296,3 +296,12 @@ section { margin-top: var(--space-section); }
 @media (max-width: 360px) {
   .field-grid, .field-row { grid-template-columns: 1fr; }
 }
+
+/* Puppy / cat surfaces sit side by side on desktop; raw below them. */
+.tools-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin: 40px 0; align-items: start; }
+.tools-row h2, .raw-section h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.raw-section { margin: 0 0 40px; }
+.raw-section .tool-card, .tools-row .tool-card { max-width: 640px; }
+@media (max-width: 899px) {
+  .tools-row { grid-template-columns: 1fr; gap: 32px; margin: 32px 0; }
+}
