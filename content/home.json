@@ -1,0 +1,139 @@
+{
+  "title": "Dog Food Calculator – Grams, Cups & Calories Per Day",
+  "description": "Enter your dog's ideal weight and activity level, add the kcal per kg or kcal per cup from the bag, and get grams, cups and calories per day. Free, no sign-up.",
+  "h1": "Dog Food Calculator",
+  "heroText": "Find out how much to feed your dog in under a minute. Enter an ideal weight and an activity level, add the calorie density printed on your bag, and the calculator returns daily calories, grams, cups, the split between meals, and how much food to buy for the days ahead. Everything runs in your browser, nothing is uploaded, and no sign-up is needed.",
+  "ctas": [
+    {
+      "label": "Calculate my dog's portions",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "calculator",
+      "title": "Your portions, in four answers",
+      "body": "The calculator sits here on this page. Give it your dog's details and the numbers from your food label, and it hands back the whole feeding plan at once.",
+      "steps": [
+        {
+          "title": "Enter your dog's details",
+          "body": "Pick the ideal weight in pounds or kilograms and the activity level that matches a normal week, from a mostly couch-bound companion to a working or sporting dog."
+        },
+        {
+          "title": "Add the label numbers",
+          "body": "Find the calorie statement on the bag and type in kcal per cup, kcal per kg, or both. Cups and grams measure different things, so the label number decides how exact your portion can be."
+        },
+        {
+          "title": "Read the full result",
+          "body": "You get daily calorie needs in kcal, the portion size in grams and in cups, the amount per meal for however many times your dog eats each day, and the total needed to feed your dog for the coming days."
+        },
+        {
+          "title": "Use it for the whole household",
+          "body": "The same page covers adult dogs, puppies (by age and expected adult weight), cats (by life stage and indoor or outdoor activity), and raw feeders who want the muscle meat, bone and organ amounts behind a chosen ratio."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the estimate works",
+      "body": "Two published formulas do the work, and the only numbers you supply are the ones already on your food label. Here is the arithmetic, so you can check any result against it.",
+      "steps": [
+        {
+          "title": "Start from the ideal weight",
+          "body": "Energy needs follow the weight the dog should carry, not the weight it carries today. A beagle whose ideal weight is 24 lb but who now weighs 32 lb gets overfed if you calculate from 32, which is how extra weight settles in and stays."
+        },
+        {
+          "title": "Resting energy requirement",
+          "body": "The resting energy requirement (RER) is what a body burns simply staying alive: RER = 70 × body weight in kg^0.75. A 20 kg dog needs about 70 × 20^0.75, or roughly 663 kcal, before any activity is counted."
+        },
+        {
+          "title": "The activity factor",
+          "body": "One multiplier turns the resting number into daily calorie needs for real life: the maintenance energy requirement. It depends on whether your dog is neutered or intact, how much exercise a week actually brings, and for puppies, how far along the growth curve they are. The calculator picks the factor from what you enter."
+        },
+        {
+          "title": "Divide by the label",
+          "body": "The calorie statement on an AAFCO label tells you the food's energy density in kcal per kg or kcal per cup. Daily kcal divided by kcal per kg gives grams; divided by kcal per cup gives cups. The per-meal split and the multi-day total are the same number, divided again. [AAFCO explains what pet food labels must carry](https://www.aafco.org/consumers/understanding-pet-food/reading-labels/)."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this estimate can and cannot do",
+      "body": "The result is a starting portion, not a prescription. Real dogs vary around any formula, so treat the first number as a trial and adjust to what your dog actually does with it.",
+      "items": [
+        {
+          "title": "Watch the waistline, not just the bowl",
+          "body": "Dog obesity creeps up a few kibble at a time. Recheck your dog's weight and body shape monthly, and if the ribs have disappeared under fat, recalculate with a lower ideal weight. If your veterinarian has called your dog overweight, their target number belongs in the calculator."
+        },
+        {
+          "title": "Treats and table scraps come off the top",
+          "body": "The calculation assumes the daily kcal all come from the food you measured. Cookies, chews and dinner scraps are calories too, so shrink the measured portion by roughly what they add."
+        },
+        {
+          "title": "Recompute when something changes",
+          "body": "A new food with a different kcal per kg, a weight change, a spay or neuter, or a switch from pet to athlete all change the answer. Recalculate rather than estimating the difference."
+        },
+        {
+          "title": "Some dogs need a veterinarian, not a formula",
+          "body": "Pregnant or nursing dogs, dogs on a prescription or therapeutic diet, and dogs with kidney, heart or hormonal disease have needs this estimate does not cover. [The full terms of use](/terms/) say the same: these numbers are an estimate and not veterinary advice. Ask your vet for a feeding plan you can measure."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Questions dog owners actually raise about feeding amounts, answered briefly."
+    }
+  ],
+  "faq": [
+    {
+      "question": "My bag lists kcal per kg but I feed by the cup. Can I still get a portion in cups?",
+      "answer": "Yes. The calculator works from either number on the calorie statement. Enter kcal per kg and you get grams; enter kcal per cup and you get cups; enter both and you can compare the two. If your label shows neither, the food may be a treat or a mixer, which is not meant to carry a full day's calories."
+    },
+    {
+      "question": "Should I split the daily amount across meals?",
+      "answer": "The result shows your dog's total for the day and the amount per meal for the feeding schedule you choose. Most adult dogs do well on two meals a day, puppies usually need three or four smaller ones, and the per-meal split adjusts to whichever you pick."
+    },
+    {
+      "question": "Can I use this for a puppy, or for my cat?",
+      "answer": "Yes. Puppies are calculated from their age and their expected adult weight, because a growing dog's needs run far above an adult's. Cats are calculated from ideal weight, life stage and whether they stay indoors. The same label numbers and the same grams-and-cups result apply to all of them."
+    },
+    {
+      "question": "The portion looks wrong for my dog. What should I check?",
+      "answer": "First check that the weight is the ideal weight, not today's, and that the kcal per cup or kcal per kg matches your exact product, not a flavour next to it on the shelf. If the result still looks off, write to us through the form on [the contact page](/contact/) with the numbers you entered and what you expected, and we will look at it."
+    },
+    {
+      "question": "Do you keep the details I enter?",
+      "answer": "No. The weight, activity level and label numbers you type exist only in your browser for the moment of the calculation; they are never uploaded or stored, and no account is created. What that means in practice is spelled out in [the privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Dog Food Calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free calculator that turns a dog's ideal weight, activity level and the calorie statement on the food label into daily kcal, grams, cups and per-meal portions."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Dog Food Calculator",
+            "item": "https://site.example/"
+          }
+        ]
+      }
+    ]
+  }
+}

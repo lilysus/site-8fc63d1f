@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T20:23:23.351Z",
+  "assets": {
+    "/images/contact-owner.png": {
+      "path": "/images/contact-owner.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#acb5ab",
+        "#b7bdb6",
+        "#8b9184",
+        "#a5ada1",
+        "#848673"
+      ],
+      "contentDescription": "A person writing in a notebook with a pen while sitting on a couch, with a dalmatian dog beside them looking at the notebook.",
+      "subjectTags": [
+        "dog",
+        "dalmatian",
+        "person",
+        "notebook",
+        "writing",
+        "couch"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T20:22:02.457Z",
+      "sourceEtag": "b3f6dc7351198b938b075c3c427794cf"
+    },
+    "/images/faq-puppy.png": {
+      "path": "/images/faq-puppy.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a38367",
+        "#dde1e2",
+        "#d5dadb",
+        "#8a6f56",
+        "#a48b74"
+      ],
+      "contentDescription": "A white ceramic bowl filled with bone-shaped kibble sits on a light wooden floor, with a blurred table and part of a light-colored dog visible in the background.",
+      "subjectTags": [
+        "dog",
+        "food-bowl",
+        "kibble",
+        "floor",
+        "close-up"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T20:23:23.351Z",
+      "sourceEtag": "ed06c75a415722ec72e644ce0b552222"
+    },
+    "/images/hero-dog-bowl.png": {
+      "path": "/images/hero-dog-bowl.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#141a17",
+        "#0b1313",
+        "#25231d",
+        "#584839",
+        "#4a4339"
+      ],
+      "contentDescription": "A small white and brown dog eats kibble from a gray bowl on a tiled floor while a person's hand holds a small white cup nearby; a second empty gray bowl sits beside it.",
+      "subjectTags": [
+        "dog",
+        "eating",
+        "kibble",
+        "bowl",
+        "hand",
+        "tiled-floor"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T20:23:23.351Z",
+      "sourceEtag": "3c1c86a3028796a1bee1eee77557675d"
+    },
+    "/images/how-it-works-scale.png": {
+      "path": "/images/how-it-works-scale.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#978b78",
+        "#9c917b",
+        "#48372d",
+        "#ada28d",
+        "#837763"
+      ],
+      "contentDescription": "A person in a brown shirt standing in a kitchen adjusts an analog kitchen scale with a metal bowl of ground food on it; metal bowls and a jar sit on the white counter.",
+      "subjectTags": [
+        "kitchen",
+        "scale",
+        "measuring",
+        "hands",
+        "pet-food",
+        "analog-scale"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T20:23:23.351Z",
+      "sourceEtag": "00ca7cbb660985fffa690bf8061c57b1"
+    },
+    "/images/limitations-vet.png": {
+      "path": "/images/limitations-vet.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#fdfdfc",
+        "#f3eeea",
+        "#eae3db",
+        "#796a55",
+        "#e4d9c8"
+      ],
+      "contentDescription": "A fluffy brown Pomeranian lies on a stainless steel veterinary examination table with green and white tiled walls, a stethoscope and clippers hanging in the background.",
+      "subjectTags": [
+        "dog",
+        "pomeranian",
+        "veterinary",
+        "exam-table",
+        "clinic"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T20:23:23.351Z",
+      "sourceEtag": "c001704c12888247531d0164ffc23577"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-06T20:23:23.351Z"
+  }
+}

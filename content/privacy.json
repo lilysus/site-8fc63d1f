@@ -1,0 +1,35 @@
+{
+  "title": "Privacy Policy",
+  "description": "What Dog Food Calculator collects, what it never collects, and how to have a message deleted.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is a set of feeding calculators that run in your browser, and it collects as little as a working contact form allows.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "The calculators run on your device: the weight, activity factor and label values you enter are never sent anywhere. The only data that reaches the site is a message you send through the contact form, which keeps what you typed and nothing else.",
+      "items": [
+        {
+          "title": "What is not collected",
+          "body": "No account, no sign-in, no advertising identifiers, no analytics profile. The site does not know who you are unless you tell it in a message."
+        }
+      ]
+    },
+    {
+      "id": "how-messages-are-used",
+      "title": "How form messages are used",
+      "body": "Messages are read to answer the question in them. They are not added to a mailing list, not shared, and not used for anything else."
+    },
+    {
+      "id": "deletion",
+      "title": "Asking for deletion",
+      "body": "Send a message through the contact form asking that your earlier message be deleted, with enough detail to identify it, and it is removed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy"
+  }
+}

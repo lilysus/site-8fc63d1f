@@ -1,0 +1,38 @@
+{
+  "title": "Contact Dog Food Calculator",
+  "description": "Report a feeding result that looks wrong, suggest a missing feature, or ask how the site works. The form goes straight to the owner.",
+  "h1": "Contact Dog Food Calculator",
+  "heroText": "Questions about a feeding result, a feature that is missing, or how this site works: the form below goes straight to the owner, who reads every message.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "This is an independent site run by its owner, and every message in the form goes to that owner. Pick the kind of message that fits yours and include what it needs so it can be acted on. The exact inputs matter more than a long description.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us the dog's ideal weight, the activity factor you picked, and the kcal per cup from your food's label. Say the grams or cups you expected, so the calculation can be checked line by line."
+        },
+        {
+          "title": "A missing feature",
+          "body": "If the calculators miss something your feeding routine needs, describe the task in your own words. For example: a body condition score adjustment, a raw feeding ratio the tools do not model, or a puppy feeding chart for a breed the table lacks."
+        },
+        {
+          "title": "A question about how the site works",
+          "body": "Ask anything about how the maintenance energy requirement is computed or why grams and cups differ from what your bag's label suggests. Straight answers come back the same way."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Dog Food Calculator computes feeding amounts from the numbers you enter. It is not a veterinary service: for a dog who is losing weight, refusing food, or showing any change in appetite or digestion, talk to your vet. Questions about a prescription or therapeutic diet belong with the clinic that prescribed it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Dog Food Calculator"
+  }
+}

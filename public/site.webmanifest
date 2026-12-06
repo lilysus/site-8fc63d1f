@@ -1,0 +1,16 @@
+{
+  "name": "Dog Food Calculator",
+  "short_name": "Dog Food Calculator",
+  "description": "Free calculator: enter your dog's weight, activity level and food calories to get daily kcal, portions in grams and cups, per-meal amounts and how much to buy.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f1e4",
+  "theme_color": "#f7f1e4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
