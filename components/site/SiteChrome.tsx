@@ -1,9 +1,12 @@
 // The site's shared chrome: the ochre bar with the brand mark and the nav, and
 // the footer with its groups and the smallprint. Every top-level page the site
 // publishes is reachable from one of them; the look is the approved comp's.
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 
-export type ChromeProps = { config: SiteConfig; path?: string };
+export type ChromeProps = { config: SiteConfig; currentPath?: string };
 
 const FALLBACK_GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -33,7 +36,9 @@ function BrandMark() {
   );
 }
 
-export function SiteHeader({ config, path = "/" }: ChromeProps) {
+export function SiteHeader({ config, currentPath }: ChromeProps) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname;
   const nav = config.nav?.length
     ? config.nav
     : [
@@ -49,7 +54,11 @@ export function SiteHeader({ config, path = "/" }: ChromeProps) {
         <div className="wrap">
           <nav className="bar" aria-label="Main">
             <a className="brand" href="/">
-              <BrandMark />
+              {config.brandLogo ? (
+                <img className="brand-logo" src={config.brandLogo} alt="" />
+              ) : (
+                <BrandMark />
+              )}
               {config.brandName}
             </a>
             <div className="links">
