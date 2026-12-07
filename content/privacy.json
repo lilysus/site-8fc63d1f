@@ -44,7 +44,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name. To see what the site is and how its calculator works, read [about this dog food calculator](/about/)."
     }
   ],
   "schema": {

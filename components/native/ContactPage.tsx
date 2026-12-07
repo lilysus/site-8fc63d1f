@@ -111,6 +111,12 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             <ProseSections sections={content.sections.slice(1)} />
           </div>
         ) : null}
+        <div className="wrap">
+          <p className="closing quiet">
+            <a href="/about/">About this dog food calculator</a> ·{" "}
+            <a href="/">Back to the dog food calculator</a>
+          </p>
+        </div>
         </article>
       </main>
       <SiteFooter config={config} />

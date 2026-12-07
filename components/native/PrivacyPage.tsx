@@ -17,7 +17,8 @@ export default function PrivacyPage({ content, config }: NativeRouteProps) {
         <div className="wrap">
           <ProseSections sections={content.sections ?? []} faq={content.faq} />
           <p className="closing quiet">
-            <a href="/">Back to the dog food calculator</a>
+            <a href="/">Back to the dog food calculator</a> ·{" "}
+            <a href="/about/">About this dog food calculator</a>
           </p>
         </div>
         </article>

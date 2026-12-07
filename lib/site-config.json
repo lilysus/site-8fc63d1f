@@ -155,12 +155,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About the Dog Food Calculator — Free & Browser-Based",
+      "description": "What this dog food calculator is, how the RER and MER formulas behind it work, and how to get your dog's daily cups and grams in three steps.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-07",
+      "canonical": "/about/"
     }
   ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -1528,6 +1543,10 @@
         {
           "label": "Dog food calculator",
           "href": "/"
+        },
+        {
+          "label": "About this calculator",
+          "href": "/about/"
         }
       ]
     },

@@ -92,6 +92,10 @@ figure.plain figcaption{font-size:13px;color:rgba(33,54,43,.8);padding-top:8px;}
 .page-lead{padding:40px 0 0;}
 .page-lead h1{font-size:40px;line-height:1.1;margin:0 0 10px;letter-spacing:-0.01em;}
 .page-lead .lede{font-size:18px;margin:0;max-width:60ch;}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:20px 0 0;}
+.cta-row .btn-primary{width:auto;margin-top:0;min-height:44px;display:inline-flex;align-items:center;color:#fff;}
+.cta-row .cta-secondary{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;}
+.cta-row .cta-secondary:hover{color:#0f2a1d;}
 .terms-list{list-style:none;counter-reset:clause;margin:36px 0 0;padding:0;max-width:72ch;}
 .terms-list li{counter-increment:clause;margin:0;}
 .terms-list li h2::before{content:counter(clause) ".\00a0";color:var(--accent);}
