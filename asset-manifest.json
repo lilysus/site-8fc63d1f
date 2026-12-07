@@ -5,7 +5,12 @@
     "/images/hero-dog-bowl.png",
     "/images/how-it-works-scale.png",
     "/images/limitations-vet.png",
-    "/images/vision-manifest.json"
+    "/images/vision-manifest.json",
+    "/images/entities/rer-5kg.svg",
+    "/images/entities/rer-10kg.svg",
+    "/images/entities/rer-20kg.svg",
+    "/images/entities/rer-30kg.svg",
+    "/images/entities/rer-40kg.svg"
   ],
   "missing": []
 }

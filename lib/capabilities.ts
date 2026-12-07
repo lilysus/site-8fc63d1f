@@ -5,8 +5,8 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "Send a message to the site",
-    "summary": "The /contact/ form surface: the visitor writes a message and it reaches the owner through the site's contact route.",
+    "title": "Contact form",
+    "summary": "Validates the visitor's message and hands it to the site's contact handler, which sends it to the owner's inbox; the status line reports sent or failed.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
@@ -16,44 +16,43 @@ export const capabilityContracts: CapabilityContract[] = [
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The message goes only to the owner's inbox and is kept no longer than the privacy page states.",
+    "privacyNote": "The message goes only to the site owner's contact inbox and is kept only long enough to answer.",
     "inputs": [
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
-      },
       {
         "id": "message",
         "kind": "text",
         "label": "Your message",
         "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email (if you want a reply)"
       }
     ],
     "outputs": [
       {
-        "kind": "text",
-        "label": "Sent confirmation"
+        "kind": "value",
+        "label": "Send status"
       }
     ],
     "states": {
-      "idle": "Empty fields with the form's helper line",
-      "working": "Status line says the message is being sent",
-      "success": "Status line confirms the message was sent",
-      "error": "Status line names what is missing or wrong",
-      "empty": "Fields empty"
+      "idle": "The form waits with labelled fields.",
+      "working": "Working…",
+      "success": "Message sent — expect a reply within a few days.",
+      "error": "The message could not be sent — try again or write to us later.",
+      "empty": "Write your message to send it."
     },
     "validation": [
       {
-        "id": "email-shape",
-        "rule": "email must contain @",
-        "message": "Enter a valid email so we can reply."
+        "id": "message-required",
+        "rule": "message must not be empty",
+        "message": "Write your message first."
       }
     ],
     "limits": {
       "maxInputBytes": 20000,
-      "notes": "Plain message only, no attachments."
+      "notes": "Plain text only."
     },
     "telemetry": [
       "contact-message-run"

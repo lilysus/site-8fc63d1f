@@ -1,34 +1,61 @@
 {
-  "title": "Terms of Use",
-  "description": "The terms for using the Dog Food Calculator site: free to use, estimates only, not veterinary advice.",
-  "h1": "Terms of Use",
-  "heroText": "Plain terms for a free site: use the calculators, check the numbers against your food's label, and ask your vet before you change a feeding plan.",
-  "ctas": [],
+  "title": "Terms of Use | Dog Food Calculator",
+  "description": "Terms for using the Dog Food Calculator: what the resting energy requirement and maintenance formulas estimate, and what this free feeding tool does not replace.",
+  "h1": "Terms of use",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "using-the-site",
+      "id": "what-the-tool-does",
+      "title": "What the tool does",
+      "body": "This site is a free feeding calculator. You enter your dog's or cat's ideal body weight, life stage and activity level, and it applies the standard formulas: resting energy requirement (RER = 70 × body weight in kg^0.75) multiplied by a maintenance or growth factor, then converted from the kcal per cup or kcal per kilogram on your pet food label into daily grams and cups, a per-meal split, and food for N days.",
+      "items": [
+        {
+          "title": "Estimates, not prescriptions",
+          "body": "The output is an estimate based on published formula factors. Real needs vary with breed, health, pregnancy and climate. Treat the numbers as a starting point and adjust to what your pet's body actually does."
+        },
+        {
+          "title": "Not veterinary advice",
+          "body": "Nothing on this site is veterinary advice, diagnosis or a treatment plan. For a pet who is underweight, overweight, sick or on a prescribed weight loss plan, ask your veterinarian before changing how much you feed."
+        },
+        {
+          "title": "You stay responsible",
+          "body": "You decide what to feed your pet and check your own pet food label for accuracy. We are not liable for decisions made from the calculator's estimates."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
       "title": "Using the site",
-      "body": "The calculators are free and need no account. They compute feeding amounts from the numbers you enter: an ideal weight, a life stage, an activity level, and the kcal per cup or kcal per kg printed on your food's label. The results are estimates based on standard energy formulas; a real dog's needs vary with health, neuter status and body condition, so treat the output as a starting point, weigh your dog now and then, and adjust with your vet."
+      "body": "The calculator is free for personal use. Please do not misuse the site: no attempts to disrupt it, no automated abuse of the contact form, and no copying the site's pages wholesale into another product."
     },
     {
-      "id": "no-veterinary-advice",
-      "title": "Not veterinary advice",
-      "body": "Nothing on this site is veterinary advice, and the site does not examine any dog. For a dog who is underweight, overweight, sick, or on a prescription diet, the decisions belong to you and your veterinarian."
+      "id": "no-warranty",
+      "title": "No warranty and limitation of liability",
+      "body": "The site and its results are provided as is, without warranty of any kind. To the fullest extent permitted by law, the site's owner is not liable for any loss arising from use of the calculator, your pet's diet or health outcomes.",
+      "items": [
+        {
+          "title": "Changes",
+          "body": "The site, its features and these terms may change at any time. Continued use after a change means you accept the changed terms."
+        }
+      ]
     },
     {
-      "id": "liability",
-      "title": "No warranty",
-      "body": "The site is provided as is, without a warranty of any kind. To the extent the law allows, the owner is not liable for decisions made from the results the calculators show."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to these terms",
-      "body": "These terms can change as the site changes; the calculators keep working afterwards. Questions go through the contact form."
+      "id": "contact-and-law",
+      "title": "Questions and governing law",
+      "body": "Questions about these terms can be sent through the form on the contact page. These terms are governed by the laws applicable at the site owner's place of residence, and nothing in them takes away rights you have under consumer law that cannot be waived."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use"
+    "name": "Terms of Use",
+    "url": "https://site.example/terms/"
   }
 }

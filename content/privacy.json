@@ -1,36 +1,51 @@
 {
-  "title": "Privacy Policy — Dog Food Calculator",
-  "description": "Privacy Policy for Dog Food Calculator: data practices, commitments, and how to reach the operator.",
-  "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Dog Food Calculator. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Privacy Policy | Dog Food Calculator",
+  "description": "How the Dog Food Calculator handles your dog's weight, activity level and food label numbers: the math runs in your browser and the results stay there.",
+  "h1": "Privacy policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "no-tracking-cookies-of-any-class",
-      "title": "No tracking cookies of any class",
-      "body": "This site uses no non-essential cookies, so no consent banner is required and none is shown. The calculators run on your device: the weight, activity factor and label values you enter are never sent anywhere. The only data that reaches the site is a message you send through the contact form, which keeps what you typed and nothing else. No advertising identifiers, no analytics profile, no cross-site tracking.",
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Short answer: nothing about your dog leaves your browser. The calculator takes your dog's ideal body weight, activity level and the kcal per cup or kcal per kilogram printed on your pet food label, and it computes everything on your device.",
       "items": [
         {
-          "title": "What is not collected",
-          "body": "No account, no sign-in, no advertising identifiers, no analytics profile. The site does not know who you are unless you tell it in a message."
+          "title": "Your inputs stay local",
+          "body": "Ideal weight, life stage and label values are entered into the page and used by code running in your own browser. They are not transmitted to a server, not stored by us, and not shared with anyone."
+        },
+        {
+          "title": "No accounts, no sign-up",
+          "body": "The site has no login and no member database, so there is no profile to create and nothing to delete later."
+        },
+        {
+          "title": "Contact messages",
+          "body": "If you write to us through the form on the contact page, we receive what you typed: your message and, if you give it, your email address so we can reply. We use it only to answer you."
         }
       ]
     },
     {
-      "id": "how-messages-are-used",
-      "title": "How form messages are used",
-      "body": "Messages are read to answer the question in them. They are not added to a mailing list, not shared, and not used for anything else."
-    },
-    {
-      "id": "deletion",
-      "title": "Asking for deletion",
-      "body": "Send a message through the contact form asking that your earlier message be deleted, with enough detail to identify it, and it is removed."
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "We keep the site lean, so the list is short.",
+      "items": [
+        {
+          "title": "Site infrastructure",
+          "body": "The pages are served and the contact form is stored by standard web hosting services. They process technical request data (IP address, browser type) as needed to deliver the page."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "dateModified": "2026-12-06"
+    "url": "https://site.example/privacy/"
   }
 }
