@@ -292,7 +292,10 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
         </div>
 
         <div className="capability-actions">
-          <button type="submit" className={`btn-primary${ready ? " not-ready" : ""}`} aria-disabled={ready ? "true" : undefined}>
+          {/* P17: never refuse or grey out an input the tool can read —
+              weight 0 or empty stays a normal pressable button and run()
+              shows the warning itself. */}
+          <button type="submit" className="btn-primary">
             {result ? strings.recalculate : strings.calculate}
           </button>
         </div>

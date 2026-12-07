@@ -107,9 +107,9 @@ async function driveTool(page, { mobile = false } = {}) {
   // invalid weight shows the error line, not a result
   await adult.card.locator('[data-tool-input="dog-weight"]').fill("0");
   await page.waitForTimeout(300);
-  // the not-ready button keeps aria-disabled (not the disabled attribute), so a
-  // press still answers; force skips Playwright's enabled check on purpose
-  await adult.card.locator('button[type="submit"]').click({ force: true });
+  // P17: the button is never disabled or aria-disabled on an input the tool
+  // can read — a plain (unforced) click proves it is pressable and answers
+  await adult.card.locator('button[type="submit"]').click();
   rec("invalid weight error", await adult.card.locator('[data-tool-output="feeding-error"]').isVisible().catch(() => false), "error line shows for weight 0");
 
   // puppy card: 6-month puppy, 20 kg adult weight → factor 2.0
