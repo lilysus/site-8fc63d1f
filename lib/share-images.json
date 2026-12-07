@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-dog-bowl.png": {
+    "src": "/images/derived/share/hero-dog-bowl.54188f6a.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "54188f6a713429eacbdedc7f2fa56fa7668598d7ebc169ac8918466abc6faef6"
+  }
+}

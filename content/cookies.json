@@ -1,43 +1,25 @@
 {
-  "title": "Cookie Policy | Dog Food Calculator",
-  "description": "The Dog Food Calculator sets no advertising or tracking cookies: the feeding math runs in your browser, in grams and cups, with nothing to opt out of.",
-  "h1": "Cookie policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Back to the calculator",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Dog Food Calculator",
+  "description": "Cookie Policy for Dog Food Calculator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Dog Food Calculator. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cookies-we-use",
-      "title": "Cookies we use",
-      "body": "None for tracking. The site carries no advertising network and no analytics that follow you across other websites, so there is no third-party advertising cookie to refuse.",
-      "items": [
-        {
-          "title": "What may be stored locally",
-          "body": "The page may keep your last inputs (weight, life stage, kcal per cup) in your own browser's local storage so you do not have to retype them. That stays on your device and never reaches us; clearing your browser data removes it."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "hosting-and-forms",
-      "title": "Hosting and the contact form",
-      "body": "Our hosting provider records standard technical logs, which can include small functional cookies or identifiers needed to serve pages securely and to pass the contact form through without spam. These are set by the infrastructure, not used to profile you.",
-      "items": [
-        {
-          "title": "Your choices",
-          "body": "Because the site sets no tracking cookies, there is nothing to opt out of here. Any cookie banner you may see comes from your browser or from required infrastructure, not from us."
-        }
-      ]
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "url": "https://site.example/cookies/"
+    "dateModified": "2026-12-07"
   }
 }
