@@ -110,6 +110,11 @@
       }
     },
     {
+      "id": "raw-dog-food",
+      "title": "Raw dog food: how the calculator handles it",
+      "body": "Raw feeding runs on the same calorie math — resting calories, an activity factor, and the calories in the food you actually buy — so the calculator handles a raw diet with no special mode. What changes is the label: raw blends list energy per pound or per kilogram rather than per cup. To enter one, convert with your kitchen scale: weigh a level cup of the blend, then multiply — a raw mix at 600 kcal per pound that fills a cup at 5 ounces works out to about 190 kcal per cup (600 ÷ 16 × 5). Enter that number and the result gives the same daily calories, grams and cups as for kibble. Raw blends are roughly a third to half the calorie density of dry kibble, so expect a visibly larger volume by weight for the same energy — and as with any raw diet, confirm portions and food handling with your veterinarian, especially for puppies."
+    },
+    {
       "id": "limitations",
       "title": "What this estimate can and cannot do",
       "body": "The formula behind this tool is the standard estimate for healthy adult dogs. It has honest edges. Read them before you change a bowl.",

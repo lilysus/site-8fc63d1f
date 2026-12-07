@@ -6,567 +6,248 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Dog Food Calculator — Cups & Grams Per Day",
-    "description": "Free dog food calculator: enter your dog's ideal weight, activity level and the calories on the bag to get daily calories, grams and cups, split into two meals a day.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "671d5e320ae5433826c1f8365392a304ff97a2042b4d4dbb07289dd02461a2f1",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:f40d027a4ab89ea23df81a1657e74a3ab9b9ba96f13ccb525177ded280086082",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Dog Food Calculator",
-    "description": "Write to Dog Food Calculator about a result that looks wrong, a missing feature, or a privacy question. Every message reaches the site's owner.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "607075a5e9f0ebb45d58362c1fe4b254680c85552f26d250e0930de50058c063",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c09c9b618ce495eecf826d07ee259cfcfaa6b793e6650d23db1792d3a62fef6b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | Dog Food Calculator",
-    "description": "How the Dog Food Calculator handles your dog's weight, activity level and food label numbers: the math runs in your browser and the results stay there.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "12acf848fd3afd873955aa11458c5ef8d6d50e4add0f39067db7efea2c4cd93d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:6653b3bc2d6fd1d2a15de82dd4aa42daac394a0f2db992df0012172b4990cd88",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use | Dog Food Calculator",
-    "description": "Terms for using the Dog Food Calculator: what the resting energy requirement and maintenance formulas estimate, and what this free feeding tool does not replace.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f41802469a64a6a37c9dbdee24b045c700ded09a3de1bfc640f04f08590ed62c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:41f4faa519c5307fb949e2ee0e8ebe5b28730b8a99f28afdb92850f2847af5cf",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy | Dog Food Calculator",
-    "description": "The Dog Food Calculator sets no advertising or tracking cookies: the feeding math runs in your browser, in grams and cups, with nothing to opt out of.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a8ff0f95f8af6bec84f25fa45ae1c1d9ce5d6b195eb0dc1c9b6c60a90357a53a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:0df54f9c2dcf5281ccf974614c05e2d2fe355fc1d7b73c23564ed8d0209f64a3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-07"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Dog Food Calculator — Cups & Grams Per Day",
+      "description": "Free dog food calculator: enter your dog's ideal weight, activity level and the calories on the bag to get daily calories, grams and cups, split into two meals a day.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "671d5e320ae5433826c1f8365392a304ff97a2042b4d4dbb07289dd02461a2f1",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:f40d027a4ab89ea23df81a1657e74a3ab9b9ba96f13ccb525177ded280086082",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Dog Food Calculator",
+      "description": "Write to Dog Food Calculator about a result that looks wrong, a missing feature, or a privacy question. Every message reaches the site's owner.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "607075a5e9f0ebb45d58362c1fe4b254680c85552f26d250e0930de50058c063",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c09c9b618ce495eecf826d07ee259cfcfaa6b793e6650d23db1792d3a62fef6b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | Dog Food Calculator",
+      "description": "How the Dog Food Calculator handles your dog's weight, activity level and food label numbers: the math runs in your browser and the results stay there.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "12acf848fd3afd873955aa11458c5ef8d6d50e4add0f39067db7efea2c4cd93d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6653b3bc2d6fd1d2a15de82dd4aa42daac394a0f2db992df0012172b4990cd88",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use | Dog Food Calculator",
+      "description": "Terms for using the Dog Food Calculator: what the resting energy requirement and maintenance formulas estimate, and what this free feeding tool does not replace.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f41802469a64a6a37c9dbdee24b045c700ded09a3de1bfc640f04f08590ed62c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:41f4faa519c5307fb949e2ee0e8ebe5b28730b8a99f28afdb92850f2847af5cf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | Dog Food Calculator",
+      "description": "The Dog Food Calculator sets no advertising or tracking cookies: the feeding math runs in your browser, in grams and cups, with nothing to opt out of.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a8ff0f95f8af6bec84f25fa45ae1c1d9ce5d6b195eb0dc1c9b6c60a90357a53a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0df54f9c2dcf5281ccf974614c05e2d2fe355fc1d7b73c23564ed8d0209f64a3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#faf6ed",
-  "surface": "#ffffff",
-  "text": "#21362b",
-  "accent": "#2f6b4f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A single content edge for header, sections and footer; the f",
-  "navigationModel": "Header carries the brand mark and two grouped links (Home, C",
-  "heroComposition": "Ochre field; two-line dark-green headline and one sentence t",
-  "radiusFamily": "Cards 16px, the portion card 20px, inputs and buttons 10px;",
-  "buttonGeometry": "48px tall, 10px radius; the primary is a flat bottle-green f",
-  "surfaceTreatment": "Panels are fill-only, one tone step from their ground: white",
-  "backgroundTexture": "None: the ochre field is flat and confident; the warmth come",
-  "dataDisplay": "Tabular numerals everywhere figures appear; the RER table is",
-  "iconLanguage": "No icon system: this site marks things with the portion bars",
-  "sectionSequence": [
-    "tool-on-the-ochre-field",
-    "how-the-feeding-math-works",
-    "daily-calorie-needs-worked-out-rer-table",
-    "what-this-estimate-can-and-cannot-do",
-    "feeding-questions-answered-once",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the readout band's figures count in over 300ms when a calcul",
-    "mode chips take their selected fill in 150ms ease",
-    "portion bars grow to width in 250ms ease-out; all rest insta"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#faf6ed",
     "surface": "#ffffff",
     "text": "#21362b",
     "accent": "#2f6b4f",
-    "secondary": "#e4a73f",
-    "gradient": {
-      "angle": 150,
-      "from": "#e2e5da",
-      "to": "#bdccbe"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A single content edge for header, sections and footer; the f",
+    "navigationModel": "Header carries the brand mark and two grouped links (Home, C",
+    "heroComposition": "Ochre field; two-line dark-green headline and one sentence t",
+    "radiusFamily": "Cards 16px, the portion card 20px, inputs and buttons 10px;",
+    "buttonGeometry": "48px tall, 10px radius; the primary is a flat bottle-green f",
+    "surfaceTreatment": "Panels are fill-only, one tone step from their ground: white",
+    "backgroundTexture": "None: the ochre field is flat and confident; the warmth come",
+    "dataDisplay": "Tabular numerals everywhere figures appear; the RER table is",
+    "iconLanguage": "No icon system: this site marks things with the portion bars",
+    "sectionSequence": [
+      "tool-on-the-ochre-field",
+      "how-the-feeding-math-works",
+      "daily-calorie-needs-worked-out-rer-table",
+      "what-this-estimate-can-and-cannot-do",
+      "feeding-questions-answered-once",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the readout band's figures count in over 300ms when a calcul",
+      "mode chips take their selected fill in 150ms ease",
+      "portion bars grow to width in 250ms ease-out; all rest insta"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#faf6ed",
+      "surface": "#ffffff",
+      "text": "#21362b",
+      "accent": "#2f6b4f",
+      "secondary": "#e4a73f",
+      "gradient": {
+        "angle": 150,
+        "from": "#e2e5da",
+        "to": "#bdccbe"
+      },
+      "font": "'Hanken Grotesk', 'Segoe UI', sans-serif",
+      "headingFont": "'Hanken Grotesk', 'Segoe UI', sans-serif"
     },
-    "font": "'Hanken Grotesk', 'Segoe UI', sans-serif",
-    "headingFont": "'Hanken Grotesk', 'Segoe UI', sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "Two-line dark-green headline, one sentence, no badge row, no",
-    "tool": "One white portion card on the ochre field; before any input",
-    "cards": "Row-cards: title above, body below, separated by space, no i",
-    "faq": "Bold body-size questions, two-line answers, space between, n",
-    "media": "Photographs at a fixed aspect with a soft 12px radius and a"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.3,
-      "section": 1.5
+    "variantDefaults": {
+      "hero": "Two-line dark-green headline, one sentence, no badge row, no",
+      "tool": "One white portion card on the ochre field; before any input",
+      "cards": "Row-cards: title above, body below, separated by space, no i",
+      "faq": "Bold body-size questions, two-line answers, space between, n",
+      "media": "Photographs at a fixed aspect with a soft 12px radius and a"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Dinner in grams, not guesses.",
-    "lede": "Enter your dog's ideal weight, life stage and your bag's calories to get daily grams and cups, split per meal."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.3,
+        "section": 1.5
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "two-line dark-green headline and one-sentence lede on the oc",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "portion-card: white card on the ochre field; mode chips (Adu",
-                "capability": "dog-food-calculator"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "full-height feeding photograph cropped to the right edge of",
-                "source": "get-started",
-                "collapse": "hide",
-                "motion": "none"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "steps",
-                "source": "how-it-works"
-              },
-              {
-                "type": "media",
-                "variant": "kitchen-scale photograph as a wide figure under the steps",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "prose",
-                "source": "daily-calorie-needs"
-              },
-              {
-                "type": "table",
-                "variant": "ruled data table with tabular numerals",
-                "source": "daily-calorie-needs",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "one limitation per row-card, no icons",
-                "source": "limitations"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "media",
-                "variant": "grooming-table photograph as a mid-height figure",
-                "source": "limitations"
-              },
-              {
-                "type": "faq",
-                "variant": "single-column questions in bold body size, answers two lines",
-                "source": "faq"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "prose",
-                "source": "get-started"
-              },
-              {
-                "type": "actions",
-                "variant": "one bottle-green in-page link back to #tool",
-                "label": "Calculate tonight's portions"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "hero",
-                  "label": "Contact us",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "cards",
-                  "variant": "one row-card per reason to write, no icons",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "prose",
-                  "source": "cannot-help"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "owner-at-home photograph as a portrait figure above the form",
-                  "source": "what-to-write"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "form-note"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Dinner in grams, not guesses.",
+      "lede": "Enter your dog's ideal weight, life stage and your bag's calories to get daily grams and cups, split per meal."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "hero",
-                  "label": "Privacy policy",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-we-collect"
-                },
-                {
-                  "type": "prose",
-                  "source": "third-parties"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "hero",
-                  "label": "Terms of use",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-the-tool-does"
-                },
-                {
-                  "type": "prose",
-                  "source": "acceptable-use"
-                },
-                {
-                  "type": "prose",
-                  "source": "no-warranty"
-                },
-                {
-                  "type": "prose",
-                  "source": "contact-and-law"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "hero",
-                  "label": "Cookie policy",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "cookies-we-use"
-                },
-                {
-                  "type": "prose",
-                  "source": "hosting-and-forms"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -700,843 +381,1177 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "label": "Contact us",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "one row-card per reason to write, no icons",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "cannot-help"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "owner-at-home photograph as a portrait figure above the form",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "form-note"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "label": "Privacy policy",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-collect"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "third-parties"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "label": "Terms of use",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-the-tool-does"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "acceptable-use"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "no-warranty"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "contact-and-law"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "label": "Cookie policy",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "cookies-we-use"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "hosting-and-forms"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "two-line dark-green headline and one-sentence lede on the oc",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "portion-card: white card on the ochre field; mode chips (Adu",
+                    "capability": "dog-food-calculator"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "full-height feeding photograph cropped to the right edge of",
+                    "source": "get-started",
+                    "collapse": "hide",
+                    "motion": "none"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "kitchen-scale photograph as a wide figure under the steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "daily-calorie-needs"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "ruled data table with tabular numerals",
+                    "source": "daily-calorie-needs",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "one limitation per row-card, no icons",
+                    "source": "limitations"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "grooming-table photograph as a mid-height figure",
+                    "source": "limitations"
+                  },
+                  {
+                    "type": "faq",
+                    "variant": "single-column questions in bold body size, answers two lines",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "get-started"
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "one bottle-green in-page link back to #tool",
+                    "label": "Calculate tonight's portions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Contact form",
-    "summary": "Validates the visitor's message and hands it to the site's contact handler, which sends it to the owner's inbox; the status line reports sent or failed.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "count"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message goes only to the site owner's contact inbox and is kept only long enough to answer.",
-    "inputs": [
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email (if you want a reply)"
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "value",
-        "label": "Send status"
-      }
-    ],
-    "states": {
-      "idle": "The form waits with labelled fields.",
-      "working": "Working…",
-      "success": "Message sent — expect a reply within a few days.",
-      "error": "The message could not be sent — try again or write to us later.",
-      "empty": "Write your message to send it."
-    },
-    "validation": [
-      {
-        "id": "message-required",
-        "rule": "message must not be empty",
-        "message": "Write your message first."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "Plain text only."
-    },
-    "telemetry": [
-      "contact-message-run"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "dog-food-calculator",
-    "title": "Dog food calculator",
-    "jtbd": "From the dog's ideal weight (lb/kg) and activity level compute RER = 70 x kg^0.75, MER = RER x factor; from the label kcal/cup or kcal/kg output daily kcal, grams, cups, per-meal split, and food for N days.",
-    "inputs": [
-      {
-        "id": "dog-weight",
-        "kind": "number",
-        "label": "Ideal body weight",
-        "placeholder": "e.g. 10",
-        "required": true
-      },
-      {
-        "id": "dog-unit",
-        "kind": "select",
-        "label": "Unit",
-        "required": true,
-        "options": [
-          {
-            "value": "kg",
-            "label": "kg"
-          },
-          {
-            "value": "lb",
-            "label": "lb"
-          }
-        ]
-      },
-      {
-        "id": "dog-activity",
-        "kind": "select",
-        "label": "Activity level",
-        "required": true,
-        "options": [
-          {
-            "value": "0.8",
-            "label": "Weight loss (vet-supervised)"
-          },
-          {
-            "value": "1.6",
-            "label": "Neutered adult"
-          },
-          {
-            "value": "1.8",
-            "label": "Intact adult"
-          },
-          {
-            "value": "2",
-            "label": "Active"
-          },
-          {
-            "value": "3",
-            "label": "Working"
-          }
-        ]
-      },
-      {
-        "id": "dog-energy",
-        "kind": "number",
-        "label": "Food energy (from the bag label)",
-        "placeholder": "e.g. 350",
-        "required": true
-      },
-      {
-        "id": "dog-energy-unit",
-        "kind": "select",
-        "label": "Energy unit",
-        "required": true,
-        "options": [
-          {
-            "value": "kcal/kg",
-            "label": "kcal per kg"
-          },
-          {
-            "value": "kcal/cup",
-            "label": "kcal per cup"
-          }
-        ]
-      },
-      {
-        "id": "dog-cup-size",
-        "kind": "number",
-        "label": "One cup weighs (g)",
-        "placeholder": "e.g. 100"
-      },
-      {
-        "id": "dog-meals",
-        "kind": "number",
-        "label": "Meals per day",
-        "placeholder": "2",
-        "required": true
-      },
-      {
-        "id": "dog-days",
-        "kind": "number",
-        "label": "Days to feed",
-        "placeholder": "7",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Today's feeding amount",
-      "description": "A readout band: RER kcal, daily MER kcal, grams per day, cups per day, the per-meal portion bars (grams and cups each meal), food needed for N days, a cups/grams/oz toggle, and the 10% treat allowance"
-    },
-    "acceptance": [
-      {
-        "id": "dog-basic",
-        "given": {
-          "dog-activity": "1.6",
-          "dog-cup-size": "100",
-          "dog-days": "7",
-          "dog-energy": "3800",
-          "dog-energy-unit": "kcal/kg",
-          "dog-meals": "2",
-          "dog-unit": "kg",
-          "dog-weight": "10"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "394"
-          },
-          {
-            "kind": "contains",
-            "value": "630"
-          },
-          {
-            "kind": "contains",
-            "value": "166"
-          },
-          {
-            "kind": "contains",
-            "value": "83"
-          }
-        ]
-      },
-      {
-        "id": "dog-cups-lb",
-        "given": {
-          "dog-activity": "1.6",
-          "dog-days": "7",
-          "dog-energy": "350",
-          "dog-energy-unit": "kcal/cup",
-          "dog-meals": "2",
-          "dog-unit": "lb",
-          "dog-weight": "22"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "393"
-          },
-          {
-            "kind": "contains",
-            "value": "629"
-          },
-          {
-            "kind": "contains",
-            "value": "1.8"
-          }
-        ]
-      },
-      {
-        "id": "dog-invalid",
-        "given": {
-          "dog-weight": "0"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Enter an ideal weight above zero"
-          }
+    {
+      "id": "contact-message",
+      "title": "Contact form",
+      "summary": "Validates the visitor's message and hands it to the site's contact handler, which sends it to the owner's inbox; the status line reports sent or failed.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "count"
         ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "All math runs in the visitor's browser; nothing is uploaded or stored."
-  },
-  {
-    "id": "puppy-growth-calculator",
-    "title": "Puppy feeding calculator",
-    "jtbd": "From a puppy's age and expected adult weight (lb/kg), select a growth factor from a built-in month table and output daily kcal, grams and cups per day and per meal from the label's kcal/cup or kcal/kg.",
-    "inputs": [
-      {
-        "id": "puppy-age",
-        "kind": "number",
-        "label": "Age (months)",
-        "placeholder": "e.g. 6",
-        "required": true
+        "sourceInput": "message"
       },
-      {
-        "id": "puppy-adult-weight",
-        "kind": "number",
-        "label": "Expected adult weight",
-        "placeholder": "e.g. 20",
-        "required": true
-      },
-      {
-        "id": "puppy-unit",
-        "kind": "select",
-        "label": "Unit",
-        "required": true,
-        "options": [
-          {
-            "value": "kg",
-            "label": "kg"
-          },
-          {
-            "value": "lb",
-            "label": "lb"
-          }
-        ]
-      },
-      {
-        "id": "puppy-energy",
-        "kind": "number",
-        "label": "Food energy (from the bag label)",
-        "placeholder": "e.g. 3800",
-        "required": true
-      },
-      {
-        "id": "puppy-energy-unit",
-        "kind": "select",
-        "label": "Energy unit",
-        "required": true,
-        "options": [
-          {
-            "value": "kcal/kg",
-            "label": "kcal per kg"
-          },
-          {
-            "value": "kcal/cup",
-            "label": "kcal per cup"
-          }
-        ]
-      },
-      {
-        "id": "puppy-meals",
-        "kind": "number",
-        "label": "Meals per day",
-        "placeholder": "3",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Puppy's daily portions",
-      "description": "RER at expected adult weight, the growth factor the month table selected, daily kcal, grams and cups per day and per meal, with a re-run-as-they-grow note."
-    },
-    "acceptance": [
-      {
-        "id": "puppy-6mo",
-        "given": {
-          "puppy-adult-weight": "20",
-          "puppy-age": "6",
-          "puppy-energy": "3800",
-          "puppy-energy-unit": "kcal/kg",
-          "puppy-meals": "2",
-          "puppy-unit": "kg"
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes only to the site owner's contact inbox and is kept only long enough to answer.",
+      "inputs": [
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "662"
-          },
-          {
-            "kind": "contains",
-            "value": "1324"
-          },
-          {
-            "kind": "contains",
-            "value": "348"
-          },
-          {
-            "kind": "contains",
-            "value": "174"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Month-table growth factors are fixed constants compiled into the page; no network calls."
-  },
-  {
-    "id": "cat-food-calculator",
-    "title": "Cat food calculator",
-    "jtbd": "From a cat's ideal weight (lb/kg), life stage and indoor/outdoor activity level, compute RER = 70 x kg^0.75 and MER = RER x factor, and from the label's kcal/cup or kcal/kg output daily kcal, grams and cups per day and per meal.",
-    "inputs": [
-      {
-        "id": "cat-weight",
-        "kind": "number",
-        "label": "Ideal body weight",
-        "placeholder": "e.g. 4",
-        "required": true
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email (if you want a reply)"
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "value",
+          "label": "Send status"
+        }
+      ],
+      "states": {
+        "idle": "The form waits with labelled fields.",
+        "working": "Working…",
+        "success": "Message sent — expect a reply within a few days.",
+        "error": "The message could not be sent — try again or write to us later.",
+        "empty": "Write your message to send it."
       },
-      {
-        "id": "cat-unit",
-        "kind": "select",
-        "label": "Unit",
-        "required": true,
-        "options": [
-          {
-            "value": "kg",
-            "label": "kg"
-          },
-          {
-            "value": "lb",
-            "label": "lb"
-          }
-        ]
+      "validation": [
+        {
+          "id": "message-required",
+          "rule": "message must not be empty",
+          "message": "Write your message first."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "Plain text only."
       },
-      {
-        "id": "cat-stage",
-        "kind": "select",
-        "label": "Life stage",
-        "required": true,
-        "options": [
-          {
-            "value": "1.2",
-            "label": "Neutered adult"
-          },
-          {
-            "value": "1.4",
-            "label": "Intact adult"
-          },
-          {
-            "value": "0.8",
-            "label": "Weight loss (vet-supervised)"
-          }
-        ]
-      },
-      {
-        "id": "cat-space",
-        "kind": "select",
-        "label": "Lifestyle",
-        "required": true,
-        "options": [
-          {
-            "value": "1",
-            "label": "Indoor"
-          },
-          {
-            "value": "1.2",
-            "label": "Outdoor access"
-          }
-        ]
-      },
-      {
-        "id": "cat-energy",
-        "kind": "number",
-        "label": "Food energy (from the label)",
-        "placeholder": "e.g. 4000",
-        "required": true
-      },
-      {
-        "id": "cat-energy-unit",
-        "kind": "select",
-        "label": "Energy unit",
-        "required": true,
-        "options": [
-          {
-            "value": "kcal/kg",
-            "label": "kcal per kg"
-          },
-          {
-            "value": "kcal/cup",
-            "label": "kcal per cup"
-          }
-        ]
-      },
-      {
-        "id": "cat-meals",
-        "kind": "number",
-        "label": "Meals per day",
-        "placeholder": "2",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Cat's daily portions",
-      "description": "RER, daily MER kcal, grams and cups per day, per-meal split, treat allowance note and disclaimer."
-    },
-    "acceptance": [
-      {
-        "id": "cat-indoor",
-        "given": {
-          "cat-energy": "4000",
-          "cat-energy-unit": "kcal/kg",
-          "cat-meals": "2",
-          "cat-space": "1",
-          "cat-stage": "1.2",
-          "cat-unit": "kg",
-          "cat-weight": "4"
+      "telemetry": [
+        "contact-message-run"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "dog-food-calculator",
+      "title": "Dog food calculator",
+      "jtbd": "From the dog's ideal weight (lb/kg) and activity level compute RER = 70 x kg^0.75, MER = RER x factor; from the label kcal/cup or kcal/kg output daily kcal, grams, cups, per-meal split, and food for N days.",
+      "inputs": [
+        {
+          "id": "dog-weight",
+          "kind": "number",
+          "label": "Ideal body weight",
+          "placeholder": "e.g. 10",
+          "required": true
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "198"
-          },
-          {
-            "kind": "contains",
-            "value": "238"
-          },
-          {
-            "kind": "contains",
-            "value": "59"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Runs entirely in the browser; no uploads."
-  },
-  {
-    "id": "raw-ratio-calculator",
-    "title": "Raw ratio calculator",
-    "jtbd": "From the daily kcal computed for a dog and a chosen raw ratio model (PMR 80/10/10 or BARF 70/10/10/5/5), output daily grams of muscle meat, raw meaty bone, liver and other organs, plus weekly totals.",
-    "inputs": [
-      {
-        "id": "raw-weight",
-        "kind": "number",
-        "label": "Ideal body weight",
-        "placeholder": "e.g. 10",
-        "required": true
-      },
-      {
-        "id": "raw-unit",
-        "kind": "select",
-        "label": "Unit",
-        "required": true,
-        "options": [
-          {
-            "value": "kg",
-            "label": "kg"
-          },
-          {
-            "value": "lb",
-            "label": "lb"
-          }
-        ]
-      },
-      {
-        "id": "raw-activity",
-        "kind": "select",
-        "label": "Activity level",
-        "required": true,
-        "options": [
-          {
-            "value": "0.8",
-            "label": "Weight loss (vet-supervised)"
-          },
-          {
-            "value": "1.6",
-            "label": "Neutered adult"
-          },
-          {
-            "value": "1.8",
-            "label": "Intact adult"
-          },
-          {
-            "value": "2",
-            "label": "Active"
-          }
-        ]
-      },
-      {
-        "id": "raw-model",
-        "kind": "select",
-        "label": "Raw ratio model",
-        "required": true,
-        "options": [
-          {
-            "value": "pmr",
-            "label": "PMR 80/10/10"
-          },
-          {
-            "value": "barf",
-            "label": "BARF 70/10/10/5/5"
-          }
-        ]
-      },
-      {
-        "id": "raw-density",
-        "kind": "number",
-        "label": "Raw food energy (kcal per kg)",
-        "placeholder": "e.g. 1500",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Daily raw portions",
-      "description": "Daily kcal, total grams per day, grams of muscle meat, raw meaty bone, liver and other organs per day and per week, plus the bone-safety note and disclaimer."
-    },
-    "acceptance": [
-      {
-        "id": "raw-pmr",
-        "given": {
-          "raw-activity": "1.6",
-          "raw-density": "1500",
-          "raw-model": "pmr",
-          "raw-unit": "kg",
-          "raw-weight": "10"
+        {
+          "id": "dog-unit",
+          "kind": "select",
+          "label": "Unit",
+          "required": true,
+          "options": [
+            {
+              "value": "kg",
+              "label": "kg"
+            },
+            {
+              "value": "lb",
+              "label": "lb"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "420"
+        {
+          "id": "dog-activity",
+          "kind": "select",
+          "label": "Activity level",
+          "required": true,
+          "options": [
+            {
+              "value": "0.8",
+              "label": "Weight loss (vet-supervised)"
+            },
+            {
+              "value": "1.6",
+              "label": "Neutered adult"
+            },
+            {
+              "value": "1.8",
+              "label": "Intact adult"
+            },
+            {
+              "value": "2",
+              "label": "Active"
+            },
+            {
+              "value": "3",
+              "label": "Working"
+            }
+          ]
+        },
+        {
+          "id": "dog-energy",
+          "kind": "number",
+          "label": "Food energy (from the bag label)",
+          "placeholder": "e.g. 350",
+          "required": true
+        },
+        {
+          "id": "dog-energy-unit",
+          "kind": "select",
+          "label": "Energy unit",
+          "required": true,
+          "options": [
+            {
+              "value": "kcal/kg",
+              "label": "kcal per kg"
+            },
+            {
+              "value": "kcal/cup",
+              "label": "kcal per cup"
+            }
+          ]
+        },
+        {
+          "id": "dog-cup-size",
+          "kind": "number",
+          "label": "One cup weighs (g)",
+          "placeholder": "e.g. 100"
+        },
+        {
+          "id": "dog-meals",
+          "kind": "number",
+          "label": "Meals per day",
+          "placeholder": "2",
+          "required": true
+        },
+        {
+          "id": "dog-days",
+          "kind": "number",
+          "label": "Days to feed",
+          "placeholder": "7",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Today's feeding amount",
+        "description": "A readout band: RER kcal, daily MER kcal, grams per day, cups per day, the per-meal portion bars (grams and cups each meal), food needed for N days, a cups/grams/oz toggle, and the 10% treat allowance"
+      },
+      "acceptance": [
+        {
+          "id": "dog-basic",
+          "given": {
+            "dog-activity": "1.6",
+            "dog-cup-size": "100",
+            "dog-days": "7",
+            "dog-energy": "3800",
+            "dog-energy-unit": "kcal/kg",
+            "dog-meals": "2",
+            "dog-unit": "kg",
+            "dog-weight": "10"
           },
-          {
-            "kind": "contains",
-            "value": "336"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "394"
+            },
+            {
+              "kind": "contains",
+              "value": "630"
+            },
+            {
+              "kind": "contains",
+              "value": "166"
+            },
+            {
+              "kind": "contains",
+              "value": "83"
+            }
+          ]
+        },
+        {
+          "id": "dog-cups-lb",
+          "given": {
+            "dog-activity": "1.6",
+            "dog-days": "7",
+            "dog-energy": "350",
+            "dog-energy-unit": "kcal/cup",
+            "dog-meals": "2",
+            "dog-unit": "lb",
+            "dog-weight": "22"
           },
-          {
-            "kind": "contains",
-            "value": "42"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "393"
+            },
+            {
+              "kind": "contains",
+              "value": "629"
+            },
+            {
+              "kind": "contains",
+              "value": "1.8"
+            }
+          ]
+        },
+        {
+          "id": "dog-invalid",
+          "given": {
+            "dog-weight": "0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Enter an ideal weight above zero"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "All math runs in the visitor's browser; nothing is uploaded or stored."
+    },
+    {
+      "id": "puppy-growth-calculator",
+      "title": "Puppy feeding calculator",
+      "jtbd": "From a puppy's age and expected adult weight (lb/kg), select a growth factor from a built-in month table and output daily kcal, grams and cups per day and per meal from the label's kcal/cup or kcal/kg.",
+      "inputs": [
+        {
+          "id": "puppy-age",
+          "kind": "number",
+          "label": "Age (months)",
+          "placeholder": "e.g. 6",
+          "required": true
+        },
+        {
+          "id": "puppy-adult-weight",
+          "kind": "number",
+          "label": "Expected adult weight",
+          "placeholder": "e.g. 20",
+          "required": true
+        },
+        {
+          "id": "puppy-unit",
+          "kind": "select",
+          "label": "Unit",
+          "required": true,
+          "options": [
+            {
+              "value": "kg",
+              "label": "kg"
+            },
+            {
+              "value": "lb",
+              "label": "lb"
+            }
+          ]
+        },
+        {
+          "id": "puppy-energy",
+          "kind": "number",
+          "label": "Food energy (from the bag label)",
+          "placeholder": "e.g. 3800",
+          "required": true
+        },
+        {
+          "id": "puppy-energy-unit",
+          "kind": "select",
+          "label": "Energy unit",
+          "required": true,
+          "options": [
+            {
+              "value": "kcal/kg",
+              "label": "kcal per kg"
+            },
+            {
+              "value": "kcal/cup",
+              "label": "kcal per cup"
+            }
+          ]
+        },
+        {
+          "id": "puppy-meals",
+          "kind": "number",
+          "label": "Meals per day",
+          "placeholder": "3",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Puppy's daily portions",
+        "description": "RER at expected adult weight, the growth factor the month table selected, daily kcal, grams and cups per day and per meal, with a re-run-as-they-grow note."
+      },
+      "acceptance": [
+        {
+          "id": "puppy-6mo",
+          "given": {
+            "puppy-adult-weight": "20",
+            "puppy-age": "6",
+            "puppy-energy": "3800",
+            "puppy-energy-unit": "kcal/kg",
+            "puppy-meals": "2",
+            "puppy-unit": "kg"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "662"
+            },
+            {
+              "kind": "contains",
+              "value": "1324"
+            },
+            {
+              "kind": "contains",
+              "value": "348"
+            },
+            {
+              "kind": "contains",
+              "value": "174"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Month-table growth factors are fixed constants compiled into the page; no network calls."
+    },
+    {
+      "id": "cat-food-calculator",
+      "title": "Cat food calculator",
+      "jtbd": "From a cat's ideal weight (lb/kg), life stage and indoor/outdoor activity level, compute RER = 70 x kg^0.75 and MER = RER x factor, and from the label's kcal/cup or kcal/kg output daily kcal, grams and cups per day and per meal.",
+      "inputs": [
+        {
+          "id": "cat-weight",
+          "kind": "number",
+          "label": "Ideal body weight",
+          "placeholder": "e.g. 4",
+          "required": true
+        },
+        {
+          "id": "cat-unit",
+          "kind": "select",
+          "label": "Unit",
+          "required": true,
+          "options": [
+            {
+              "value": "kg",
+              "label": "kg"
+            },
+            {
+              "value": "lb",
+              "label": "lb"
+            }
+          ]
+        },
+        {
+          "id": "cat-stage",
+          "kind": "select",
+          "label": "Life stage",
+          "required": true,
+          "options": [
+            {
+              "value": "1.2",
+              "label": "Neutered adult"
+            },
+            {
+              "value": "1.4",
+              "label": "Intact adult"
+            },
+            {
+              "value": "0.8",
+              "label": "Weight loss (vet-supervised)"
+            }
+          ]
+        },
+        {
+          "id": "cat-space",
+          "kind": "select",
+          "label": "Lifestyle",
+          "required": true,
+          "options": [
+            {
+              "value": "1",
+              "label": "Indoor"
+            },
+            {
+              "value": "1.2",
+              "label": "Outdoor access"
+            }
+          ]
+        },
+        {
+          "id": "cat-energy",
+          "kind": "number",
+          "label": "Food energy (from the label)",
+          "placeholder": "e.g. 4000",
+          "required": true
+        },
+        {
+          "id": "cat-energy-unit",
+          "kind": "select",
+          "label": "Energy unit",
+          "required": true,
+          "options": [
+            {
+              "value": "kcal/kg",
+              "label": "kcal per kg"
+            },
+            {
+              "value": "kcal/cup",
+              "label": "kcal per cup"
+            }
+          ]
+        },
+        {
+          "id": "cat-meals",
+          "kind": "number",
+          "label": "Meals per day",
+          "placeholder": "2",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Cat's daily portions",
+        "description": "RER, daily MER kcal, grams and cups per day, per-meal split, treat allowance note and disclaimer."
+      },
+      "acceptance": [
+        {
+          "id": "cat-indoor",
+          "given": {
+            "cat-energy": "4000",
+            "cat-energy-unit": "kcal/kg",
+            "cat-meals": "2",
+            "cat-space": "1",
+            "cat-stage": "1.2",
+            "cat-unit": "kg",
+            "cat-weight": "4"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "198"
+            },
+            {
+              "kind": "contains",
+              "value": "238"
+            },
+            {
+              "kind": "contains",
+              "value": "59"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Runs entirely in the browser; no uploads."
+    },
+    {
+      "id": "raw-ratio-calculator",
+      "title": "Raw ratio calculator",
+      "jtbd": "From the daily kcal computed for a dog and a chosen raw ratio model (PMR 80/10/10 or BARF 70/10/10/5/5), output daily grams of muscle meat, raw meaty bone, liver and other organs, plus weekly totals.",
+      "inputs": [
+        {
+          "id": "raw-weight",
+          "kind": "number",
+          "label": "Ideal body weight",
+          "placeholder": "e.g. 10",
+          "required": true
+        },
+        {
+          "id": "raw-unit",
+          "kind": "select",
+          "label": "Unit",
+          "required": true,
+          "options": [
+            {
+              "value": "kg",
+              "label": "kg"
+            },
+            {
+              "value": "lb",
+              "label": "lb"
+            }
+          ]
+        },
+        {
+          "id": "raw-activity",
+          "kind": "select",
+          "label": "Activity level",
+          "required": true,
+          "options": [
+            {
+              "value": "0.8",
+              "label": "Weight loss (vet-supervised)"
+            },
+            {
+              "value": "1.6",
+              "label": "Neutered adult"
+            },
+            {
+              "value": "1.8",
+              "label": "Intact adult"
+            },
+            {
+              "value": "2",
+              "label": "Active"
+            }
+          ]
+        },
+        {
+          "id": "raw-model",
+          "kind": "select",
+          "label": "Raw ratio model",
+          "required": true,
+          "options": [
+            {
+              "value": "pmr",
+              "label": "PMR 80/10/10"
+            },
+            {
+              "value": "barf",
+              "label": "BARF 70/10/10/5/5"
+            }
+          ]
+        },
+        {
+          "id": "raw-density",
+          "kind": "number",
+          "label": "Raw food energy (kcal per kg)",
+          "placeholder": "e.g. 1500",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Daily raw portions",
+        "description": "Daily kcal, total grams per day, grams of muscle meat, raw meaty bone, liver and other organs per day and per week, plus the bone-safety note and disclaimer."
+      },
+      "acceptance": [
+        {
+          "id": "raw-pmr",
+          "given": {
+            "raw-activity": "1.6",
+            "raw-density": "1500",
+            "raw-model": "pmr",
+            "raw-unit": "kg",
+            "raw-weight": "10"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "420"
+            },
+            {
+              "kind": "contains",
+              "value": "336"
+            },
+            {
+              "kind": "contains",
+              "value": "42"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Ratio models are fixed constants in the page; no network calls."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "From the dog's ideal weight (lb/kg) and activity level compute RER = 70 x kg^0.75, MER = RER x factor; from the label kcal/cup or kcal/kg output daily kcal, grams, cups, per-meal split, and food for N days.",
+      "From a puppy's age and expected adult weight (lb/kg), select a growth factor from a built-in month table and output daily kcal, grams and cups per day and per meal from the label's kcal/cup or kcal/kg.",
+      "From a cat's ideal weight (lb/kg), life stage and indoor/outdoor activity level, compute RER = 70 x kg^0.75 and MER = RER x factor, and from the label's kcal/cup or kcal/kg output daily kcal, grams and cups per day and per meal.",
+      "From the daily kcal computed for a dog and a chosen raw ratio model (PMR 80/10/10 or BARF 70/10/10/5/5), output daily grams of muscle meat, raw meaty bone, liver and other organs, plus weekly totals."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Ratio models are fixed constants in the page; no network calls."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From the dog's ideal weight (lb/kg) and activity level compute RER = 70 x kg^0.75, MER = RER x factor; from the label kcal/cup or kcal/kg output daily kcal, grams, cups, per-meal split, and food for N days.","From a puppy's age and expected adult weight (lb/kg), select a growth factor from a built-in month table and output daily kcal, grams and cups per day and per meal from the label's kcal/cup or kcal/kg.","From a cat's ideal weight (lb/kg), life stage and indoor/outdoor activity level, compute RER = 70 x kg^0.75 and MER = RER x factor, and from the label's kcal/cup or kcal/kg output daily kcal, grams and cups per day and per meal.","From the daily kcal computed for a dog and a chosen raw ratio model (PMR 80/10/10 or BARF 70/10/10/5/5), output daily grams of muscle meat, raw meaty bone, liver and other organs, plus weekly totals."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "37cd259b76e125a565d80a6299308d1bd61339d0dd2ba7ff3c73930cc55cb304",
   "assetPlan": [
-  {
-    "path": "/images/hero-dog-bowl.png",
-    "subject": "A small dog eating kibble from a bowl while a person's hand steadies it — the visitor in the moment of the job",
-    "purpose": "",
-    "alt": "A person feeding a dog kibble from a bowl",
-    "source": "https://images.pexels.com/photos/27175967/pexels-photo-27175967.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-hand-feeding-dog-27175967/",
-    "license": "pexels-license",
-    "attribution": "Helena Lopes via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Cropped to a tall right-edge panel of the ochre field with a 12px inner radius, slightly darkened so the white card stays dominant",
-    "shape": "tall right-edge panel",
-    "caption": "Weigh the food, not just the dog — grams beat guessing."
-  },
-  {
-    "path": "/images/how-it-works-scale.png",
-    "subject": "A kitchen scale being set with a metal bowl — the instrument the site's advice turns on",
-    "purpose": "",
-    "alt": "A person setting an analog kitchen scale with a metal bowl",
-    "source": "https://images.pexels.com/photos/8175357/pexels-photo-8175357.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-using-kitchen-scales-for-weighing-flour-8175357/",
-    "license": "pexels-license",
-    "attribution": "Ron Lach via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Wide 3:2 figure under the steps, 12px radius, small caption line",
-    "shape": "wide 3:2 figure",
-    "caption": "A kitchen scale turns cups into grams."
-  },
-  {
-    "path": "/images/limitations-vet.png",
-    "subject": "A calm dog on a grooming table — the veterinary boundary the section describes",
-    "purpose": "",
-    "alt": "A dog sitting calmly on a grooming table",
-    "source": "https://images.pexels.com/photos/13085581/pexels-photo-13085581.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/happy-dog-sitting-on-grooming-table-13085581/",
-    "license": "pexels-license",
-    "attribution": "Nicolas Bertapelle via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "limitations",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Mid-height figure above the FAQ, 12px radius, caption line",
-    "shape": "4:3 figure",
-    "caption": "When in doubt, the vet weighs in."
-  },
-  {
-    "path": "/images/faq-puppy.png",
-    "subject": "A white bowl of bone-shaped kibble on a wooden floor — the bag-and-bowl question the FAQ answers",
-    "purpose": "",
-    "alt": "A bowl of bone-shaped dog kibble on a wooden floor",
-    "source": "https://images.pexels.com/photos/8434633/pexels-photo-8434633.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/bowl-of-dog-food-8434633/",
-    "license": "pexels-license",
-    "attribution": "MART PRODUCTION via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "faq",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small square figure, 12px radius, kept subordinate to the questions",
-    "shape": "square figure",
-    "caption": "The bag's number decides the cup, not a printed chart."
-  },
-  {
-    "path": "/images/contact-owner.png",
-    "subject": "A person writing at home with a dalmatian beside them — the owner who reads every message",
-    "purpose": "",
-    "alt": "A person writing in a notebook on a couch with a dalmatian beside them",
-    "source": "https://images.pexels.com/photos/5482625/pexels-photo-5482625.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/man-with-dalmatian-dog-on-sofa-5482625/",
-    "license": "pexels-license",
-    "attribution": "Bethany Ferr via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "what-to-write",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Portrait figure above the form card, same 12px radius and caption treatment",
-    "shape": "portrait figure",
-    "caption": "Messages go straight to the owner's inbox."
-  },
-  {
-    "path": "/images/entities/rer-5kg.svg",
-    "subject": "5 kg / 11 lb",
-    "purpose": "",
-    "alt": "5 kg / 11 lb",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rer-5kg",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rer-10kg.svg",
-    "subject": "10 kg / 22 lb",
-    "purpose": "",
-    "alt": "10 kg / 22 lb",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rer-10kg",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rer-20kg.svg",
-    "subject": "20 kg / 44 lb",
-    "purpose": "",
-    "alt": "20 kg / 44 lb",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rer-20kg",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rer-30kg.svg",
-    "subject": "30 kg / 66 lb",
-    "purpose": "",
-    "alt": "30 kg / 66 lb",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rer-30kg",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rer-40kg.svg",
-    "subject": "40 kg / 88 lb",
-    "purpose": "",
-    "alt": "40 kg / 88 lb",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rer-40kg",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-dog-bowl.png",
+      "subject": "A small dog eating kibble from a bowl while a person's hand steadies it — the visitor in the moment of the job",
+      "purpose": "",
+      "alt": "A person feeding a dog kibble from a bowl",
+      "source": "https://images.pexels.com/photos/27175967/pexels-photo-27175967.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-hand-feeding-dog-27175967/",
+      "license": "pexels-license",
+      "attribution": "Helena Lopes via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Cropped to a tall right-edge panel of the ochre field with a 12px inner radius, slightly darkened so the white card stays dominant",
+      "shape": "tall right-edge panel",
+      "caption": "Weigh the food, not just the dog — grams beat guessing."
+    },
+    {
+      "path": "/images/how-it-works-scale.png",
+      "subject": "A kitchen scale being set with a metal bowl — the instrument the site's advice turns on",
+      "purpose": "",
+      "alt": "A person setting an analog kitchen scale with a metal bowl",
+      "source": "https://images.pexels.com/photos/8175357/pexels-photo-8175357.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-using-kitchen-scales-for-weighing-flour-8175357/",
+      "license": "pexels-license",
+      "attribution": "Ron Lach via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide 3:2 figure under the steps, 12px radius, small caption line",
+      "shape": "wide 3:2 figure",
+      "caption": "A kitchen scale turns cups into grams."
+    },
+    {
+      "path": "/images/limitations-vet.png",
+      "subject": "A calm dog on a grooming table — the veterinary boundary the section describes",
+      "purpose": "",
+      "alt": "A dog sitting calmly on a grooming table",
+      "source": "https://images.pexels.com/photos/13085581/pexels-photo-13085581.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/happy-dog-sitting-on-grooming-table-13085581/",
+      "license": "pexels-license",
+      "attribution": "Nicolas Bertapelle via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "limitations",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Mid-height figure above the FAQ, 12px radius, caption line",
+      "shape": "4:3 figure",
+      "caption": "When in doubt, the vet weighs in."
+    },
+    {
+      "path": "/images/faq-puppy.png",
+      "subject": "A white bowl of bone-shaped kibble on a wooden floor — the bag-and-bowl question the FAQ answers",
+      "purpose": "",
+      "alt": "A bowl of bone-shaped dog kibble on a wooden floor",
+      "source": "https://images.pexels.com/photos/8434633/pexels-photo-8434633.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/bowl-of-dog-food-8434633/",
+      "license": "pexels-license",
+      "attribution": "MART PRODUCTION via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "faq",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small square figure, 12px radius, kept subordinate to the questions",
+      "shape": "square figure",
+      "caption": "The bag's number decides the cup, not a printed chart."
+    },
+    {
+      "path": "/images/contact-owner.png",
+      "subject": "A person writing at home with a dalmatian beside them — the owner who reads every message",
+      "purpose": "",
+      "alt": "A person writing in a notebook on a couch with a dalmatian beside them",
+      "source": "https://images.pexels.com/photos/5482625/pexels-photo-5482625.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-with-dalmatian-dog-on-sofa-5482625/",
+      "license": "pexels-license",
+      "attribution": "Bethany Ferr via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Portrait figure above the form card, same 12px radius and caption treatment",
+      "shape": "portrait figure",
+      "caption": "Messages go straight to the owner's inbox."
+    },
+    {
+      "path": "/images/entities/rer-5kg.svg",
+      "subject": "5 kg / 11 lb",
+      "purpose": "",
+      "alt": "5 kg / 11 lb",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rer-5kg",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rer-10kg.svg",
+      "subject": "10 kg / 22 lb",
+      "purpose": "",
+      "alt": "10 kg / 22 lb",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rer-10kg",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rer-20kg.svg",
+      "subject": "20 kg / 44 lb",
+      "purpose": "",
+      "alt": "20 kg / 44 lb",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rer-20kg",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rer-30kg.svg",
+      "subject": "30 kg / 66 lb",
+      "purpose": "",
+      "alt": "30 kg / 66 lb",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rer-30kg",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rer-40kg.svg",
+      "subject": "40 kg / 88 lb",
+      "purpose": "",
+      "alt": "40 kg / 88 lb",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rer-40kg",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#FAF6ED;--surface:#FFFFFF;--text:#21362B;--accent:#2F6B4F;--secondary:#E4A73F;--ink-on-accent:#FFFFFF;--ink-on-secondary:#21362B;--field:#E4A73F;--edge:#63756B;--error:#8F2D21;--error-edge:#A33B2E;--radius-card:20px;--radius-panel:16px;--radius-control:10px;--font:'Hanken Grotesk','Segoe UI',sans-serif;} html{font-family:var(--font);color:var(--text);background:var(--background);} body{font-size:17px;line-height:1.6;margin:0;} h1,h2,h3{font-weight:700;letter-spacing:-0.01em;text-wrap:balance;} p,li,figcaption{text-wrap:pretty;} .prose{max-width:72ch;} table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;} th,td{padding:10px 14px;border-bottom:1px solid rgba(33,54,43,.18);text-align:left;} input,select,textarea{font:inherit;color:var(--text);background:var(--surface);border:1.5px solid var(--edge);border-radius:var(--radius-control);padding:10px 12px;min-height:44px;} input:hover,select:hover,textarea:hover{border-color:#21362B;} input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;} .field--select{position:relative;} .field--select select{appearance:none;padding-right:36px;} .field--select::after{content:'';position:absolute;right:15px;top:calc(50% + 10px);width:9px;height:9px;border-right:2.5px solid #21362B;border-bottom:2.5px solid #21362B;transform:translateY(-70%) rotate(45deg);pointer-events:none;} .field.error input,.field.error select,.field.error textarea{border-color:var(--error-edge);border-width:2px;} .field-msg{font-size:14px;color:var(--error);margin-top:5px;} .btn-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-control);min-height:48px;padding:12px 24px;font-weight:700;cursor:pointer;transition:filter .15s ease;} .btn-primary:hover{filter:brightness(1.08);} .btn-primary:active{filter:brightness(.92);} .btn-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed;} .chip{border:2px solid var(--edge);border-radius:999px;background:var(--surface);padding:7px 17px;min-height:44px;font-weight:400;cursor:pointer;transition:border-color .15s ease,color .15s ease;} .chip:hover{border-color:var(--accent);color:#0F2A1D;} .chip:active{background:#256045;color:#fff;} .chip[aria-pressed='true']{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;} .chip[aria-pressed='true']:hover{border-color:#1C5238;} .readout{background:var(--accent);color:#fff;border-radius:var(--radius-panel);padding:20px 24px;font-variant-numeric:tabular-nums;} .portion-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;} .portion-bar>span{background:var(--secondary);color:var(--ink-on-secondary);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;} .portion-bar>span+span{border-left:2px solid var(--accent);} .quiet-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-block;} .small,.hint,.disclaimer,caption,figcaption{font-size:14px;} @media (max-width:900px){.tool-card .btn-primary{position:sticky;bottom:10px;z-index:4;box-shadow:0 4px 16px rgba(33,54,43,.25);} .grid{grid-template-columns:1fr;}} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "dog-food-calculator",
-    "puppy-growth-calculator",
-    "cat-food-calculator",
-    "raw-ratio-calculator"
+    "executableCapabilityIds": [
+      "contact-message",
+      "dog-food-calculator",
+      "puppy-growth-calculator",
+      "cat-food-calculator",
+      "raw-ratio-calculator"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"],
   "ogImage": "/images/hero-dog-bowl.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Calculator",
-    "links": [
-      {
-        "label": "Dog food calculator",
-        "href": "/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Privacy policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Calculator",
+      "links": [
+        {
+          "label": "Dog food calculator",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ],
   "footerNote": "Portions are estimates for healthy dogs and cats, not veterinary advice — confirm any diet change with your veterinarian. This site is independent of any pet food brand."
 }
