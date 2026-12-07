@@ -113,6 +113,11 @@ figure.plain figcaption{font-size:13px;color:rgba(33,54,43,.8);padding-top:8px;}
 .contact-form textarea{font:inherit;color:var(--text);background:var(--surface);border:1.5px solid rgba(33,54,43,.35);border-radius:var(--rk);padding:10px 12px;width:100%;min-height:140px;}
 .contact-form textarea:hover{border-color:rgba(33,54,43,.6);}
 .contact-form textarea:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;}
+/* the sibling calculators band on home */
+.tool-band{padding:36px 0 8px;}
+.tool-band > h2{margin:0 0 20px;}
+.tool-block{margin:0 0 40px;}
+.tool-block > h3{margin:0 0 10px;font-size:22px;font-weight:600;color:var(--text);}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
 @media (max-width:900px){
  .hero .wrap{grid-template-columns:1fr;gap:24px;}

@@ -38,6 +38,10 @@ export type FeedingStrings = {
   rawModel: string;
   pmr: string;
   barf: string;
+  rawDensity: string;
+  toolPuppy: string;
+  toolCat: string;
+  toolRaw: string;
   // action
   calculate: string;
   recalculate: string;
@@ -95,6 +99,10 @@ const en: FeedingStrings = {
   rawModel: "Ratio model",
   pmr: "PMR (80/10/10)",
   barf: "BARF (70/10/10/5/5)",
+  rawDensity: "Raw food energy (kcal per kg)",
+  toolPuppy: "Puppy growth calculator",
+  toolCat: "Cat food calculator",
+  toolRaw: "Raw ratio calculator",
   calculate: "Calculate daily portions",
   recalculate: "Recalculate portions",
   errorWeight: "Enter an ideal weight above zero",
@@ -110,7 +118,7 @@ const en: FeedingStrings = {
   forDays: "{days} days of food",
   mealNames: ["Breakfast", "Lunch", "Dinner", "Meal 4", "Meal 5", "Meal 6"],
   portionBarLabel: "Per-meal portions",
-  treats: "Treats stay under 10% of these calories.",
+  treats: "Treats stay under a tenth of these calories.",
   disclaimer: "An estimate for healthy adult dogs, not veterinary advice. Nothing you enter leaves your browser.",
   puppyDisclaimer: "Puppies grow fast — re-run this as they gain weight. Not veterinary advice; nothing you enter leaves your browser.",
   rawDisclaimer: "Raw diets need complete ratios and safe handling — discuss the plan with your vet. Nothing you enter leaves your browser.",

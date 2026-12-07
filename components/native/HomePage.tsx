@@ -18,10 +18,25 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <div className="hero-copy">
               <h1>{content.h1}</h1>
               <p className="lede"><InlineText text={content.heroText} as="span" /></p>
-              <FeedingTool strings={strings} id="tool" />
+              <FeedingTool strings={strings} mode="adult" id="tool" />
             </div>
             {content.hero ? <Figure image={content.hero} className="hero-photo" /> : null}
           </div>
+        </div>
+        <div className="wrap tool-band" aria-labelledby="other-tools">
+          <h2 id="other-tools">More feeding calculators</h2>
+          <section className="tool-block" aria-label={strings.toolPuppy}>
+            <h3>{strings.toolPuppy}</h3>
+            <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
+          </section>
+          <section className="tool-block" aria-label={strings.toolCat}>
+            <h3>{strings.toolCat}</h3>
+            <FeedingTool strings={strings} mode="cat" id="cat-tool" />
+          </section>
+          <section className="tool-block" aria-label={strings.toolRaw}>
+            <h3>{strings.toolRaw}</h3>
+            <FeedingTool strings={strings} mode="raw" id="raw-tool" />
+          </section>
         </div>
         <div className="wrap">
           <ProseSections sections={content.sections ?? []} faq={content.faq} />

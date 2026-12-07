@@ -1,5 +1,5 @@
 "use client";
-// The feeding calculators: four modes in one card, all math in the visitor's
+// The feeding calculators: one card per tool, all math in the visitor's
 // browser. Every word comes from FeedingStrings (lib/ui-strings.ts) via props.
 import { useMemo, useState, useEffect, useId, cloneElement, Children, type ReactElement, type ReactNode } from "react";
 import {
@@ -19,18 +19,18 @@ import type { FeedingStrings } from "../../lib/ui-strings";
 
 type Result = (FeedingResult & { factor?: number }) | (RawResult & { parts?: { label: string; pct: number; grams: number }[] });
 
-const PREFIX: Record<Mode, string> = {
-  adult: "dog",
-  puppy: "puppy",
-  cat: "cat",
-  raw: "raw",
-};
-
 const CAPABILITY: Record<Mode, string> = {
   adult: "dog-food-calculator",
   puppy: "puppy-growth-calculator",
   cat: "cat-food-calculator",
   raw: "raw-ratio-calculator",
+};
+
+const DEFAULTS: Record<Mode, { weight: string; energy: string }> = {
+  adult: { weight: "10", energy: "3800" },
+  puppy: { weight: "15", energy: "3800" },
+  cat: { weight: "4", energy: "3800" },
+  raw: { weight: "20", energy: "3800" },
 };
 
 const ACTIVITY_OPTIONS = [
@@ -58,16 +58,15 @@ const number = (v: string) => {
   return Number.isFinite(n) ? n : NaN;
 };
 
-export default function FeedingTool({ strings, id }: { strings: FeedingStrings; id?: string }) {
-  const [mode, setMode] = useState<Mode>("adult");
-  const prefix = PREFIX[mode];
-  const [weight, setWeight] = useState("10");
+export default function FeedingTool({ strings, mode, id }: { strings: FeedingStrings; mode: Mode; id?: string }) {
+  const prefix = mode === "adult" ? "dog" : mode;
+  const [weight, setWeight] = useState(DEFAULTS[mode].weight);
   const [unit, setUnit] = useState<Unit>("kg");
   const [factor, setFactor] = useState("1.6");
   const [ageMonths, setAgeMonths] = useState("6");
   const [stage, setStage] = useState("1.2");
   const [space, setSpace] = useState("1.0");
-  const [energy, setEnergy] = useState("3800");
+  const [energy, setEnergy] = useState(DEFAULTS[mode].energy);
   const [energyUnit, setEnergyUnit] = useState<EnergyUnit>("kcal/kg");
   const [cupGrams, setCupGrams] = useState("100");
   const [meals, setMeals] = useState("2");
@@ -82,23 +81,26 @@ export default function FeedingTool({ strings, id }: { strings: FeedingStrings; 
     const w = number(weight);
     const e = number(energy);
     if (!(w > 0)) return strings.errorWeight;
-    if (!(e > 0)) return strings.errorEnergy;
+    if (mode === "raw") {
+      if (!(number(density) > 0)) return strings.errorEnergy;
+    } else if (!(e > 0)) {
+      return strings.errorEnergy;
+    }
     if (mode === "puppy" && !(number(ageMonths) > 0)) return strings.errorAge;
-    if (mode === "raw" && !(number(density) > 0)) return strings.errorEnergy;
     return null;
   }, [weight, energy, ageMonths, density, mode, strings]);
 
-  const compute = (m: Mode): Result | { error: string } => {
+  const compute = (): Result | { error: string } => {
     const w = number(weight);
     const e = number(energy);
     const label = { energy: e, energyUnit, cupGrams: number(cupGrams) || 100 };
-    if (m === "adult") {
+    if (mode === "adult") {
       return calcAdult({ weight: w, unit, factor: number(factor) || 1.6, label, meals: number(meals) || 2, days: number(days) || 7 });
     }
-    if (m === "puppy") {
+    if (mode === "puppy") {
       return calcPuppy({ ageMonths: number(ageMonths), adultWeight: w, unit, label, meals: number(meals) || 2 });
     }
-    if (m === "cat") {
+    if (mode === "cat") {
       return calcCat({ weight: w, unit, stageFactor: number(stage) || 1.2, spaceFactor: number(space) || 1, label, meals: number(meals) || 2 });
     }
     return calcRaw({ weight: w, unit, factor: number(factor) || 1.6, model, density: number(density) });
@@ -110,7 +112,7 @@ export default function FeedingTool({ strings, id }: { strings: FeedingStrings; 
       setResult(null);
       return;
     }
-    const out = compute(mode);
+    const out = compute();
     if ("error" in out) {
       setError(out.error);
       setResult(null);
@@ -123,20 +125,13 @@ export default function FeedingTool({ strings, id }: { strings: FeedingStrings; 
   // Once a result exists, every setting change follows through to it.
   useEffect(() => {
     if (!result) return;
-    const out = compute(mode);
+    const out = compute();
     if (!("error" in out)) setResult(out);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [weight, unit, factor, ageMonths, stage, space, energy, energyUnit, cupGrams, meals, days, model, density]);
 
-  const switchMode = (m: Mode) => {
-    setMode(m);
-    setResult(null);
-    setError(null);
-    setShowCups(false);
-  };
-
   const r = result;
-  const feed = r && "gramsPerDay" in r ? (r as FeedingResult & { factor?: number }) : null;
+  const feed = r && !("parts" in r) && "gramsPerDay" in r ? (r as FeedingResult & { factor?: number }) : null;
   const raw = r && "parts" in r ? (r as RawResult) : null;
   const cupMode = energyUnit === "kcal/cup";
   const dayCups = feed ? feed.cupsPerDay : null;
@@ -169,14 +164,6 @@ export default function FeedingTool({ strings, id }: { strings: FeedingStrings; 
           run();
         }}
       >
-      <div className="chips" role="group" aria-label={strings.modeGroupLabel}>
-        {(["adult", "puppy", "cat", "raw"] as Mode[]).map((m) => (
-          <button key={m} type="button" className="chip" aria-pressed={mode === m} onClick={() => switchMode(m)} data-mode={CAPABILITY[m]}>
-            {strings.modes[m]}
-          </button>
-        ))}
-      </div>
-
         <div className="grid">
           {mode === "puppy" ? (
             <>
@@ -220,7 +207,7 @@ export default function FeedingTool({ strings, id }: { strings: FeedingStrings; 
           )}
 
           {(mode === "adult" || mode === "raw") && (
-            <Field label={mode === "adult" ? strings.dogActivity : strings.dogActivity}>
+            <Field label={strings.dogActivity}>
               <select value={factor} onChange={(e) => setFactor(e.target.value)} aria-label={strings.dogActivity} name={`${prefix}-activity`} data-tool-input={`${prefix}-activity`}>
                 {(mode === "adult" ? ACTIVITY_OPTIONS : RAW_ACTIVITY_OPTIONS).map((o) => (
                   <option key={o.key} value={String(o.value)}>
@@ -251,29 +238,36 @@ export default function FeedingTool({ strings, id }: { strings: FeedingStrings; 
             </>
           )}
 
-          {mode === "raw" && (
+          {mode === "raw" ? (
             <Field label={strings.rawModel}>
               <select value={model} onChange={(e) => setModel(e.target.value as RawModel)} aria-label={strings.rawModel} name="raw-model" data-tool-input="raw-model">
                 <option value="pmr">{strings.pmr}</option>
                 <option value="barf">{strings.barf}</option>
               </select>
             </Field>
+          ) : (
+            <Field label={strings.energy}>
+              <input inputMode="numeric" value={energy} onChange={(e) => setEnergy(e.target.value)} name={`${prefix}-energy`} data-tool-input={`${prefix}-energy`} aria-label={strings.energy} />
+            </Field>
           )}
 
-          <Field label={strings.energy}>
-            <input inputMode="numeric" value={energy} onChange={(e) => setEnergy(e.target.value)} name={`${prefix}-energy`} data-tool-input={`${prefix}-energy`} aria-label={strings.energy} />
-          </Field>
-          <Field label={strings.energyUnit}>
-            <select
-              value={energyUnit}
-              onChange={(e) => setEnergyUnit(e.target.value as EnergyUnit)}
-              aria-label={strings.energyUnit}
-              name={`${prefix}-energy-unit`} data-tool-input={`${prefix}-energy-unit`}
-            >
-              <option value="kcal/kg">{strings.perKg}</option>
-              <option value="kcal/cup">{strings.perCup}</option>
-            </select>
-          </Field>
+          {mode === "raw" ? (
+            <Field label={strings.rawDensity}>
+              <input inputMode="numeric" value={density} onChange={(e) => setDensity(e.target.value)} name="raw-density" data-tool-input="raw-density" aria-label={strings.rawDensity} />
+            </Field>
+          ) : (
+            <Field label={strings.energyUnit}>
+              <select
+                value={energyUnit}
+                onChange={(e) => setEnergyUnit(e.target.value as EnergyUnit)}
+                aria-label={strings.energyUnit}
+                name={`${prefix}-energy-unit`} data-tool-input={`${prefix}-energy-unit`}
+              >
+                <option value="kcal/kg">{strings.perKg}</option>
+                <option value="kcal/cup">{strings.perCup}</option>
+              </select>
+            </Field>
+          )}
           {mode !== "raw" && energyUnit === "kcal/kg" && (
             <Field label={strings.cupWeight} hint={strings.cupWeightHint}>
               <input inputMode="numeric" value={cupGrams} onChange={(e) => setCupGrams(e.target.value)} name={`${prefix}-cup-size`} data-tool-input={`${prefix}-cup-size`} aria-label={strings.cupWeight} />
@@ -298,7 +292,7 @@ export default function FeedingTool({ strings, id }: { strings: FeedingStrings; 
         </div>
 
         <div className="capability-actions">
-          <button type="submit" className={`btn-primary${ready ? " not-ready" : ""}`}>
+          <button type="submit" className={`btn-primary${ready ? " not-ready" : ""}`} aria-disabled={ready ? "true" : undefined}>
             {result ? strings.recalculate : strings.calculate}
           </button>
         </div>
@@ -343,9 +337,7 @@ export default function FeedingTool({ strings, id }: { strings: FeedingStrings; 
             <>
               <div className="portion-bar" aria-hidden="true">
                 {raw.parts.map((p) => (
-                  <span key={p.label} style={{ width: `${p.pct}%` }}>
-                    {p.pct}%
-                  </span>
+                  <span key={p.label} style={{ width: `${p.pct}%` }} />
                 ))}
               </div>
               <dl className="raw-parts">
