@@ -1,111 +1,123 @@
+// The contact page: the way to reach the operator is the page's job — the form
+// sits where the eye lands, with what to send said once above it.
 "use client";
-
+import { InlineText, ProseSections } from "./PageSections";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import type { NativeRouteProps } from "./registry";
 import { useState } from "react";
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { UI } from "@/lib/ui-strings";
-import { renderCopy } from "@/components/native/Copy";
-import type { SiteConfig } from "@/lib/site-config";
 
-type Section = { id: string; title: string; body: string; items?: { title: string; body: string }[] };
-type ContactContent = { h1: string; heroText: string; sections: Section[] };
+export default function ContactPage({ content, config }: NativeRouteProps) {
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
 
-export default function ContactPage({ content, config }: { content: ContactContent; config: SiteConfig }) {
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<string | null>(null);
-  const [sending, setSending] = useState(false);
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!email.includes("@") || message.trim().length === 0) {
-      setStatus(UI.statusInvalid);
-      return;
-    }
-    setSending(true);
-    setStatus(UI.sending);
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setBusy(true);
+    setStatus("Sending…");
     try {
-      const res = await fetch("/api/_site/contact", {
+      const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, message }),
+        body: JSON.stringify({
+          email: String(data.get("email") ?? ""),
+          message: String(data.get("message") ?? ""),
+        }),
       });
-      setStatus(res.ok ? UI.statusSent : UI.statusError);
-      if (res.ok) {
-        setMessage("");
-      }
+      const payload = (await response.json()) as { ok?: boolean; error?: string };
+      setStatus(
+        payload.ok
+          ? "Thanks — your message is stored and we will reply by email."
+          : `Sorry, the message was not stored (${payload.error ?? "try again"}).`
+      );
+      if (payload.ok) form.reset();
     } catch {
-      setStatus(UI.statusError);
+      setStatus("Sorry, the message could not be sent. Please try again.");
     } finally {
-      setSending(false);
+      setBusy(false);
     }
   }
 
   return (
     <>
       <SiteHeader config={config} />
-      <a className="skip-link" href="#main">
-        {UI.skipToContent}
-      </a>
-      <div className="hero hero-slim">
-        <div className="container">
+      <main id="main">
+        <article>
+        <div className="wrap page-lead">
           <h1>{content.h1}</h1>
-          <p className="lede">{renderCopy(content.heroText)}</p>
+          <p className="lede"><InlineText text={content.heroText} /></p>
         </div>
-      </div>
-      <main id="main" className="container">
-        <div className="row row-contact">
-          <div className="contact-copy">
-            {content.sections.map((section) => (
-              <section key={section.id} id={section.id}>
-                <h2>{section.title}</h2>
-                {section.body && <p>{renderCopy(section.body)}</p>}
-                {section.items && (
-                  <ul>
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <strong>{item.title}</strong> — {renderCopy(item.body)}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+        <div className="wrap contact-grid">
+          <form
+            className="tool-card contact-form"
+            data-shipsite-contact
+            onSubmit={submit}
+            aria-label="Contact form"
+          >
+            <div className="field">
+              <label htmlFor="contact-email">Your email</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={6}
+                required
+                placeholder="What is the message about?"
+              />
+            </div>
+            <button className="btn-primary" type="submit" aria-busy={busy}>
+              Send message
+            </button>
+            <p className="error-line" data-shipsite-status role="status" aria-live="polite">
+              {status}
+            </p>
+          </form>
+          <div className="contact-aside">
+            {content.sections?.[0] ? (
+              <section id={content.sections[0].id} className="section">
+                <h2>{content.sections[0].title}</h2>
+                <div className="section-flow">
+                  <InlineText text={content.sections[0].body} />
+                  {content.sections[0].items?.length ? (
+                    <dl className="points">
+                      {content.sections[0].items.map((item) => (
+                        <div key={item.title} className="point">
+                          <dt>{item.title}</dt>
+                          <dd>
+                            <InlineText text={item.body} />
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
+                </div>
               </section>
-            ))}
-          </div>
-          <div className="tool-card contact-card">
-            <h2>{UI.contactFormTitle}</h2>
-            <p>{UI.contactFormLead}</p>
-            <form data-shipsite-contact onSubmit={submit}>
-              <div className="field">
-                <label htmlFor="cf-email">{UI.emailLabel}</label>
-                <input
-                  id="cf-email"
-                  name="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="cf-message">{UI.messageLabel}</label>
-                <textarea
-                  id="cf-message"
-                  name="message"
-                  required
-                  rows={6}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
-              </div>
-              <button type="submit" className="calculate" aria-busy={sending} disabled={sending}>
-                {sending ? UI.sending : UI.sendLabel}
-              </button>
-              <p data-shipsite-status role="status" aria-live="polite" className="form-status">
-                {status}
-              </p>
-            </form>
+            ) : null}
           </div>
         </div>
+        {content.sections && content.sections.length > 1 ? (
+          <div className="wrap">
+            <ProseSections sections={content.sections.slice(1)} />
+          </div>
+        ) : null}
+        <div className="wrap">
+          <p className="closing quiet">
+            <a href="/about/">About this dog food calculator</a> ·{" "}
+            <a href="/">Back to the dog food calculator</a>
+          </p>
+        </div>
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

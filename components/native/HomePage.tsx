@@ -1,117 +1,53 @@
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
-import { renderCopy } from "@/components/native/Copy";
-import type { SiteConfig } from "@/lib/site-config";
-import {
-  AdultCalculator,
-  PuppyCalculator,
-  CatCalculator,
-  RawCalculator,
-} from "./PortionCalculator";
+// The home page: the comp's first screen (ochre field band, white tool card,
+// hero photo) with the tool as the subject, then the approved sections.
+import FeedingTool from "./FeedingTool";
+import { Figure, InlineText, ProseSections } from "./PageSections";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
 
-type Section = {
-  id: string;
-  title: string;
-  body: string;
-  steps?: { title: string; body: string }[];
-  items?: { title: string; body: string }[];
-};
-
-type HomeContent = {
-  h1: string;
-  heroText: string;
-  sections: Section[];
-  faq?: { question: string; answer: string }[];
-};
-
-export default function HomePage({ content, config }: { content: HomeContent; config: SiteConfig }) {
-  const t = uiStringsFor("en");
+export default function HomePage({ content, config }: NativeRouteProps) {
+  const strings = uiStringsFor("en");
+  const cta = content.ctas?.[0];
   return (
     <>
       <SiteHeader config={config} />
-      <a className="skip-link" href="#main">
-        {t.skipToContent}
-      </a>
-      <div className="hero">
-        <div className="container">
-          <h1>{content.h1}</h1>
-          <p className="lede">{renderCopy(content.heroText)}</p>
-          <p className="note">{t.heroNote}</p>
+      <main id="main">
+        <div className="hero">
+          <div className="wrap">
+            <div className="hero-copy">
+              <h1>{content.h1}</h1>
+              <p className="lede"><InlineText text={content.heroText} as="span" /></p>
+              <FeedingTool strings={strings} mode="adult" id="tool" />
+            </div>
+            {content.hero ? <Figure image={content.hero} className="hero-photo" /> : null}
+          </div>
         </div>
-      </div>
-
-      <main id="main" className="container">
-        <div className="row" id="d-w">
-          <AdultCalculator text={t} />
-          <aside>
-            <h2>{t.asideTitle}</h2>
-            <p>{t.asideBody}</p>
-            <p className="formula">{t.asideFormula}</p>
-            <figure>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/hero-dog-bowl.png" alt={t.asidePhotoAlt} className="hero-photo" />
-              <figcaption>{t.asidePhotoCaption}</figcaption>
-            </figure>
-          </aside>
-        </div>
-
-        <div className="tools-row">
-          <section id="puppy-portions">
-            <h2>{t.puppyTitle}</h2>
-            <PuppyCalculator text={t} />
+        <div className="wrap tool-band" aria-labelledby="other-tools">
+          <h2 id="other-tools">More feeding calculators</h2>
+          <section className="tool-block" aria-label={strings.toolPuppy}>
+            <h3>{strings.toolPuppy}</h3>
+            <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
           </section>
-          <section id="cat-portions">
-            <h2>{t.catTitle}</h2>
-            <CatCalculator text={t} />
+          <section className="tool-block" aria-label={strings.toolCat}>
+            <h3>{strings.toolCat}</h3>
+            <FeedingTool strings={strings} mode="cat" id="cat-tool" />
+          </section>
+          <section className="tool-block" aria-label={strings.toolRaw}>
+            <h3>{strings.toolRaw}</h3>
+            <FeedingTool strings={strings} mode="raw" id="raw-tool" />
           </section>
         </div>
-        <section id="raw-portions" className="raw-section">
-          <h2>{t.rawTitle}</h2>
-          <RawCalculator text={t} />
-        </section>
-
-        {content.sections.map((section) => {
-          if (section.id === "faq") {
-            return (
-              <section key={section.id} id={section.id}>
-                <h2>{section.title}</h2>
-                {section.body && <p>{renderCopy(section.body)}</p>}
-                <div className="faq-grid">
-                  {(content.faq ?? []).map((item) => (
-                    <div key={item.question}>
-                      <h3>{item.question}</h3>
-                      <p>{renderCopy(item.answer)}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            );
-          }
-          const list = section.steps ?? section.items ?? [];
-          return (
-            <section key={section.id} id={section.id}>
-              <h2>{section.title}</h2>
-              {section.body && <p className="section-body">{renderCopy(section.body)}</p>}
-              {list.length > 0 && (
-                <div className="step-grid">
-                  {list.map((item) => (
-                    <div key={item.title} className="step">
-                      <h3>{item.title}</h3>
-                      <p>{renderCopy(item.body)}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </section>
-          );
-        })}
-
-        <section className="closing">
-          <h2>{t.closingTitle}</h2>
-          <p>
-            <a href="#d-w">{t.closingLabel}</a>
-          </p>
-        </section>
+        <div className="wrap">
+          <ProseSections sections={content.sections ?? []} faq={content.faq} />
+          {cta ? (
+            <p className="closing">
+              <a className="btn-primary" href={cta.href}>
+                {cta.label}
+              </a>
+            </p>
+          ) : null}
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

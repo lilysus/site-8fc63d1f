@@ -14,10 +14,12 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-07 · 设计契约已通过（check_design passes），首屏 render 已画（1/1 已用）：方向「称量台」——暖赭 #E4A73F 首屏色场 + 白份量卡 + 深瓶绿 #2F6B4F 主按钮/读数带，签名元素是每餐份量条；四条 tool_specs（dog/puppy/cat/raw）验收数值已冻结；手机端 Calculate 按钮 sticky 吸底是 render 实测修正。 — why: build 与 QA 按契约和首屏 render 执行，不要重开设计、改动冻结的验收数值或撤掉手机 sticky 按钮。深瓶绿主按钮为站长 2026-12-06 决策，调色建议（色相差 112°）已由站长决策覆盖。 (from run_1654c843-a84-design)
 - 2026-12-06 · Dog Food Calculator 设计方向「称量台」：暖赭色带 #E4A73F + 白色份量卡 + 深瓶绿 #2F6B4F 主按钮，签名元素是按每餐切分的份量条；任务路径零广告零推销。 — why: P2/P6 要求首屏工具主导；竞品 T6/T11 的促销栈是反向差异化赢面，PRD 定为变现不进任务路径。 (from run_b228aa06-233-design)
 
 ## Open issues
 _(none yet)_
 
 ## Lessons
+- 2026-12-07 · Never grey out or aria-disable a tool's submit button on input the tool can read (e.g. dog weight 0/empty): the dog-invalid acceptance sample presses the button and expects the error line "Enter an ideal weight above zer — why: Run's quality ruler blocked on tool-sample-failing:dog-food-calculator/dog-invalid because FeedingTool refused the press on weight 0; fixed in run's turn 2 (P17), check cleared after removal of aria-disabled/not-ready. (from run_6e844cf3-b15)
 - 2026-12-06 · QA alignment probe flagged div.row "starts at x=239" on /: it measured the first text inside the tool card, not the block. div.row itself sits at the shared x=210 edge; do not "fix" the card padding over this note. — why: Measured with Playwright at 1440: container 190, main.container 190, div.row and all sections 210; 239 = 210 + tool-card 18px padding + control inset. (from run_23de409d-f09)

@@ -1,65 +1,104 @@
+// The site's shared chrome: the ochre bar with the brand mark and the nav, and
+// the footer with its groups and the smallprint. Every top-level page the site
+// publishes is reachable from one of them; the look is the approved comp's.
 "use client";
-import Link from "next/link";
+
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
-import { UI } from "@/lib/ui-strings";
+
+export type ChromeProps = { config: SiteConfig; currentPath?: string };
+
+const FALLBACK_GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "Calculator",
+    links: [
+      { label: "Dog food calculator", href: "/" },
+      { label: "Contact", href: "/contact/" },
+    ],
+  },
+  {
+    title: "Trust",
+    links: [
+      { label: "Privacy policy", href: "/privacy/" },
+      { label: "Terms of use", href: "/terms/" },
+      { label: "Cookie policy", href: "/cookies/" },
+    ],
+  },
+];
 
 function BrandMark() {
   return (
-    <svg viewBox="0 0 64 64" aria-hidden="true" className="brand-mark">
-      <rect x="10" y="26" width="44" height="14" rx="7" fill="#2F6B4F" />
-      <path d="M18 28 A14 14 0 0 0 46 28 Z" fill="#2F6B4F" />
-      <rect x="14" y="22" width="36" height="6" rx="3" fill="#E4A73F" />
+    <svg width="40" height="22" viewBox="0 0 64 34" aria-hidden="true">
+      <path d="M8 12h48a24 20 0 0 1-48 0Z" fill="#2F6B4F" />
+      <path d="M17 10a15 8 0 0 1 30 0Z" fill="#FAF6ED" />
+      <rect x="6" y="28" width="52" height="5" rx="2.5" fill="#2F6B4F" />
     </svg>
   );
 }
 
-export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+export function SiteHeader({ config, currentPath }: ChromeProps) {
   const pathname = usePathname();
-  const home = config.nav[0]?.href ?? "/";
-  const active = currentPath ?? pathname;
+  const path = currentPath ?? pathname;
+  const nav = config.nav?.length
+    ? config.nav
+    : [
+        { label: "Home", href: "/" },
+        { label: "Contact", href: "/contact/" },
+      ];
   return (
-    <header className="site-header">
-      <div className="container header-row">
-        <Link className="brand" href={home}>
-          {config.brandLogo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={config.brandLogo} alt="" className="brand-logo" />
-          ) : (
-            <BrandMark />
-          )}
-          {UI.brandName}
-        </Link>
-        <nav aria-label="Main">
-          {config.nav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={item.href === active ? "page" : undefined}>
-              {item.label}
-            </Link>
-          ))}
-          <Link href="/contact/" aria-current={active === "/contact/" ? "page" : undefined}>{UI.contactNav}</Link>
-        </nav>
-      </div>
-    </header>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
+      <header className="site">
+        <div className="wrap">
+          <nav className="bar" aria-label="Main">
+            <a className="brand" href="/">
+              {config.brandLogo ? (
+                <img className="brand-logo" src={config.brandLogo} alt="" />
+              ) : (
+                <BrandMark />
+              )}
+              {config.brandName}
+            </a>
+            <div className="links">
+              {nav.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={item.href === path ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
+export function SiteFooter({ config }: ChromeProps) {
+  const groups = config.footerGroups?.length ? config.footerGroups : FALLBACK_GROUPS;
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="footer-cols">
-          {(config.footerGroups ?? []).map((group) => (
+    <footer className="site">
+      <div className="wrap">
+        <div className="cols">
+          {groups.map((group) => (
             <div key={group.title}>
-              <h3>{group.title}</h3>
-              {group.links.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  {link.label}
-                </Link>
-              ))}
+              <h2>{group.title}</h2>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
-        <p className="footer-note">{config.footerNote || UI.footerNote}</p>
+        <p className="smallprint">{config.footerNote}</p>
       </div>
     </footer>
   );

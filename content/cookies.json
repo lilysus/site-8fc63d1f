@@ -6,20 +6,20 @@
   "ctas": [],
   "sections": [
     {
-      "id": "no-cookies-of-any-class-are-set-strictly-necessa",
-      "title": "No cookies of any class are set",
-      "body": "No cookies of any class — strictly necessary, functional, analytics or advertising — are set. Nothing about your visit is recorded. Your calculator inputs stay on your own device, and the only data held on the site's side is a contact-form message you chose to send."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "changes",
-      "title": "If this ever changes",
-      "body": "If the site ever adds a feature that needs a cookie, this page will say so first, and questions about this page go through the contact form."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-06"
+    "dateModified": "2026-12-07"
   }
 }
