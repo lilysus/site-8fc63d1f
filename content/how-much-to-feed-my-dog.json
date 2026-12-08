@@ -1,0 +1,120 @@
+{
+  "title": "How Much to Feed My Dog — Daily Guide by Weight & Age",
+  "description": "A daily feeding guide by ideal weight, life stage and kcal per cup: the RER formula, cups and grams, worked examples — with the free calculator.",
+  "h1": "How Much to Feed My Dog: A Daily Feeding Guide by Weight, Age and Calories",
+  "heroText": "The honest answer first: how much to feed your dog depends on three things — your dog's ideal body weight, its life stage, and the calorie density printed on your bag of food. Not on appetite, and not on the bag's one-size chart alone. This page walks through each of the three, shows the formula behind them, and works a full example you can check by hand before running your own dog's numbers in the calculator.",
+  "ctas": [
+    {
+      "label": "Get your dog's feeding amount",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How the formulas work",
+      "href": "/about/"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08"
+  },
+  "sections": [
+    {
+      "id": "what-shapes-the-amount",
+      "title": "Three factors decide the daily amount",
+      "body": "Every reliable feeding calculation comes down to the same three inputs, in this order:",
+      "items": [
+        {
+          "title": "Ideal body weight",
+          "body": "The weight your dog should be, not necessarily the weight on today's scale. If your vet has set a target weight, that number is the one the calculation is built on."
+        },
+        {
+          "title": "Life stage",
+          "body": "Puppy, spayed or neutered adult, or a dog on a weight-management plan. The stage sets how much energy your dog burns above its bare resting need."
+        },
+        {
+          "title": "The food's calorie density",
+          "body": "Two bags can take up the same space in a bowl and carry very different calories. The kcal per cup on your specific label is what turns a calorie target into an actual scoop."
+        }
+      ]
+    },
+    {
+      "id": "daily-amounts-by-weight",
+      "title": "From weight to calories: the RER formula",
+      "body": "The starting point is the resting energy requirement — the calories a dog burns simply keeping itself going: RER = 70 × (ideal weight in kg)^0.75. Daily calories are that number multiplied by a life-stage factor. Notice the 0.75 exponent: a dog twice the weight does not need twice the calories, which is exactly why the wide ranges on bag charts so often overshoot for big dogs and undershoot for small ones. For a dog on a weight-loss plan, the calculation runs from the target weight instead of the current one, so the plan feeds the dog it is becoming. The calculator on the home page applies all of this in one step — you enter the weight and life stage, it does the math — and the about page lists the formulas and where their coefficients come from if you want to check the work yourself."
+    },
+    {
+      "id": "feeding-by-age",
+      "title": "How age changes the answer",
+      "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect.",
+      "items": [
+        {
+          "title": "Puppies",
+          "body": "Growing dogs carry a higher multiplier than adults, meaning they need more calories per kilogram of body weight — and that food is split across several meals a day rather than one or two, because a puppy's stomach can't hold a full day's ration at once."
+        },
+        {
+          "title": "Adults",
+          "body": "A spayed or neutered adult runs on a moderate multiplier over RER. This is the most common case, and the one the worked example below follows end to end."
+        },
+        {
+          "title": "Seniors and weight-management dogs",
+          "body": "Calorie needs typically drift downward with age and with any controlled weight-loss plan, so a number that was right last year may not be right now. These are the dogs for whom the vet check at the end of this page matters most."
+        }
+      ]
+    },
+    {
+      "id": "by-food-type",
+      "title": "From calories to cups: reading your food's label",
+      "body": "Somewhere on or near the guaranteed analysis panel, every complete food states its calorie content. Look for two numbers: kcal ME per kilogram and kcal ME per cup (or per can, for wet food). The per-cup figure is what you feed by; the per-kilogram figure is a useful cross-check, because the two describe the same food and should be consistent. Divide your dog's daily calorie target by the kcal per cup and the answer is cups per day. If you weigh food on a kitchen scale instead of scooping it, the same total works in grams — the calculator gives both from one entry, so whichever measure matches your scoop, the plan is the same. Dry and wet foods differ mainly in density: a cup of one is not a cup of the other, which is why the label's own numbers, not a generic chart, must be the source."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: 20 kg neutered adult at 350 kcal per cup",
+      "body": "Here is the whole calculation, exactly as the calculator on this site produces it — entered: a 20 kg dog, adult and neutered, eating a dry food at 350 kcal per cup.",
+      "items": [
+        {
+          "title": "Resting energy requirement",
+          "body": "RER = 70 × 20^0.75 ≈ 662 kcal per day."
+        },
+        {
+          "title": "Daily calories",
+          "body": "At the 1.6 multiplier for a neutered adult, that lands near 1,059 kcal per day."
+        },
+        {
+          "title": "Cups and grams per day",
+          "body": "1,059 ÷ 350 ≈ 3 cups of this food per day — roughly 300 grams on a kitchen scale."
+        },
+        {
+          "title": "Split by meals",
+          "body": "Feeding twice a day puts about 1½ cups in the bowl at each meal."
+        }
+      ]
+    },
+    {
+      "id": "treats-and-adjustments",
+      "title": "Treats, and when to adjust the plan",
+      "body": "One rule keeps treats from quietly breaking the plan: they should stay under 10% of your dog's daily calories, with the calculated food making up the rest. If treat-giving is a regular habit, shave the meal amounts accordingly rather than adding treats on top of a full ration. Beyond that, the plan only needs adjusting when one of its three inputs changes — a new target weight from the vet, a move into a new life stage, or a new bag with a different kcal per cup. Any of those is a moment to run the numbers again rather than eyeball it."
+    },
+    {
+      "id": "vet-check",
+      "title": "Where the estimate ends and your vet begins",
+      "body": "This guide, like the calculator, produces an estimate for healthy dogs. It is a starting point, not a diagnosis: confirm the plan with your vet, especially for puppies, seniors, dogs on a prescription diet, and any dog whose weight-loss is being supervised for a medical reason. If your dog is gaining or losing weight on a plan that was calculated correctly, that observation belongs in your next vet conversation — the numbers set the frame, and the checkups keep it honest. When you're ready, the calculator is one screen away and asks only the three questions this page covered."
+    }
+  ],
+  "faq": [
+    {
+      "question": "My dog finishes every meal in seconds and still begs. Is the amount too small?",
+      "answer": "Eating speed and begging are appetite, not evidence of need. Judge the plan by your dog's body condition over weeks — whether it is holding, gaining or losing at its ideal weight — not by how it acts at the bowl. If the body condition drifts, that's the signal to recalculate or talk to your vet."
+    },
+    {
+      "question": "Can I mix wet and dry food in one day?",
+      "answer": "Yes, as long as the calories add up. Take the kcal per can from the wet food's label and the kcal per cup from the dry, subtract the wet food's calories from the daily total, and feed the remainder as dry. The calculator handles the dry portion; the wet portion comes straight off its can."
+    },
+    {
+      "question": "Should I feed by the bag's feeding chart or by this calculation?",
+      "answer": "The bag's chart is a broad starting range that can't know your dog's ideal weight or life stage precisely. The calculation uses both, plus your bag's own calorie count — so where they disagree, the one built from your dog's and your bag's actual numbers is the better plan, with your vet as the final word."
+    }
+  ]
+}
