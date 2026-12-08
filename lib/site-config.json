@@ -166,6 +166,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-07",
       "canonical": "/about/"
+    },
+    {
+      "path": "/how-much-to-feed-my-dog/",
+      "contentKey": "how-much-to-feed-my-dog",
+      "role": "guide",
+      "title": "How Much to Feed My Dog — Daily Guide by Weight & Age",
+      "description": "A daily feeding guide by ideal weight, life stage and kcal per cup: the RER formula, cups and grams, worked examples — with the free calculator.",
+      "index": true,
+      "navLabel": "Feeding Guide",
+      "lastModified": "2026-12-08",
+      "canonical": "/how-much-to-feed-my-dog/"
     }
   ],
   "nav": [
@@ -176,6 +187,10 @@
     {
       "label": "About",
       "href": "/about/"
+    },
+    {
+      "label": "Feeding Guide",
+      "href": "/how-much-to-feed-my-dog/"
     }
   ],
   "navGroups": [],
@@ -1547,6 +1562,10 @@
         {
           "label": "About this calculator",
           "href": "/about/"
+        },
+        {
+          "label": "Feeding guide",
+          "href": "/how-much-to-feed-my-dog/"
         }
       ]
     },
