@@ -138,7 +138,7 @@
     {
       "id": "how-the-site-runs",
       "title": "How this site runs",
-      "body": "The calculator is free with no account, and every calculation happens in your browser — your dog's details are never sent to or stored on a server, as spelled out on the privacy page. The formulas behind the result are public scientific constants: you can take the RER number above, the multiplier from the result card, and your food's label, and reproduce the answer with a pocket calculator. If a number ever looks wrong, the contact page is where you can tell us and we'll check it."
+      "body": "The calculator is free with no account; the details never leave the page, as the privacy policy spells out. The formulas behind the result are public scientific constants: you can take the RER number above, the multiplier from the result card, and your food's label, and reproduce the answer with a pocket calculator. If a number ever looks wrong, the contact page is where you can tell us and we'll check it."
     },
     {
       "id": "when-to-recalculate",

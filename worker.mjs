@@ -110,7 +110,9 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
-// POST /api/_site/contact — stores a contact-form message in D1 (contact_messages).
+// POST /api/_site/contact — stores a contact-form message in D1
+// (shipsite_contact_messages: id "msg_" + 16 hex, the page it was sent from,
+// the payload JSON with name, email and message, created_at).
 // JSON in, JSON out; errors are machine-readable keys the form translates.
 async function handleContact(request, env) {
   let body;
@@ -119,13 +121,18 @@ async function handleContact(request, env) {
   } catch {
     return jsonResponse({ ok: false, error: "invalid_json" }, 400);
   }
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
   const email = typeof body?.email === "string" ? body.email.trim() : "";
   const message = typeof body?.message === "string" ? body.message.trim() : "";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return jsonResponse({ ok: false, error: "invalid_email" }, 400);
   if (message.length < 2 || message.length > 5000) return jsonResponse({ ok: false, error: "invalid_message" }, 400);
   if (!env.DB) return jsonResponse({ ok: false, error: "storage_unavailable" }, 503);
   try {
-    await env.DB.prepare("INSERT INTO contact_messages (email, message) VALUES (?1, ?2)").bind(email, message).run();
+    const id = `msg_${Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+    const path = typeof body?.path === "string" && body.path.trim() ? body.path.trim().slice(0, 200) : new URL(request.url).pathname;
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, datetime('now'))"
+    ).bind(id, path, JSON.stringify({ name, email, message })).run();
     return jsonResponse({ ok: true });
   } catch (error) {
     console.error("contact-insert-failed", error);

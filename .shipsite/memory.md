@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-09 · /cat-food-calculator/ is a content-only page (no calculator built): its frozen copy mentions "the calculator at the top of this page" but the run's instruction was explicit — render content/cat-food-calculator.json verba — why: Run's task defined the page as content ("no new tool … this is content"); copy is approved and renders as-is, same rule as every other page. A future run seeing the mismatch should leave it unless the owner asks for the tool. (from run_1bd5f690-5ce)
 - 2026-12-07 · 设计契约已通过（check_design passes），首屏 render 已画（1/1 已用）：方向「称量台」——暖赭 #E4A73F 首屏色场 + 白份量卡 + 深瓶绿 #2F6B4F 主按钮/读数带，签名元素是每餐份量条；四条 tool_specs（dog/puppy/cat/raw）验收数值已冻结；手机端 Calculate 按钮 sticky 吸底是 render 实测修正。 — why: build 与 QA 按契约和首屏 render 执行，不要重开设计、改动冻结的验收数值或撤掉手机 sticky 按钮。深瓶绿主按钮为站长 2026-12-06 决策，调色建议（色相差 112°）已由站长决策覆盖。 (from run_1654c843-a84-design)
 - 2026-12-06 · Dog Food Calculator 设计方向「称量台」：暖赭色带 #E4A73F + 白色份量卡 + 深瓶绿 #2F6B4F 主按钮，签名元素是按每餐切分的份量条；任务路径零广告零推销。 — why: P2/P6 要求首屏工具主导；竞品 T6/T11 的促销栈是反向差异化赢面，PRD 定为变现不进任务路径。 (from run_b228aa06-233-design)
 

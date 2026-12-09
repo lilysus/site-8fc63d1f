@@ -21,8 +21,10 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
+          path: "/contact/",
         }),
       });
       const payload = (await response.json()) as { ok?: boolean; error?: string };
@@ -55,6 +57,16 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             onSubmit={submit}
             aria-label="Contact form"
           >
+            <div className="field">
+              <label htmlFor="contact-name">Your name</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                placeholder="Optional"
+              />
+            </div>
             <div className="field">
               <label htmlFor="contact-email">Your email</label>
               <input
