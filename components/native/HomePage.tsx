@@ -20,6 +20,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <h1>{content.h1}</h1>
               <p className="lede"><InlineText text={content.heroText} as="span" /></p>
               <FeedingTool strings={strings} mode="adult" id="tool" />
+              {content.heroNote ? (
+                <p className="hero-note"><InlineText text={content.heroNote} as="span" /></p>
+              ) : null}
             </div>
             {content.hero ? <Figure image={content.hero} className="hero-photo" /> : null}
           </div>

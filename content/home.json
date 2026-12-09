@@ -2,7 +2,8 @@
   "title": "Dog Food Calculator — Cups & Grams Per Day",
   "description": "Free dog food calculator: enter your dog's ideal weight, activity level and the calories on the bag to get daily calories, grams and cups, split into two meals a day.",
   "h1": "Dog food calculator",
-  "heroText": "Enter your dog's ideal body weight and activity level. Read the calories from the bag in your kitchen. You get today's feeding amount in one screen: daily calories, grams and cups, split into the meals you actually serve. Dog Food Calculator is free and runs entirely in your browser. Nothing about your dog is uploaded — there is no sign-up and no [tracking cookies](/cookies/) to decline.",
+  "heroText": "Enter your dog's ideal body weight and activity level, read the calories from your bag, and get today's feeding amount in grams and cups, split into the meals you serve.",
+  "heroNote": "Dog Food Calculator is free and runs entirely in your browser. Nothing about your dog is uploaded — there is no sign-up and no [tracking cookies](/cookies/) to decline.",
   "ctas": [
     {
       "label": "Calculate my dog's daily portions",
@@ -258,7 +259,7 @@
   "hero": {
     "src": "/images/hero-dog-bowl.png",
     "alt": "Woman feeding a dog from a bowl",
-    "caption": "Weigh the food, not just the dog — grams beat guessing.",
+    "caption": "Weigh the food, not just the dog.",
     "credit": "Helena Lopes via Pexels",
     "sourceUrl": "https://www.pexels.com/photo/woman-hand-feeding-dog-27175967/"
   }

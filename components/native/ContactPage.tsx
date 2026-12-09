@@ -52,7 +52,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         </div>
         <div className="wrap contact-grid">
           <form
-            className="tool-card contact-form"
+            className="contact-form"
             data-shipsite-contact
             onSubmit={submit}
             aria-label="Contact form"
