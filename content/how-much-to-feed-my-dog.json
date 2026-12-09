@@ -43,7 +43,82 @@
     {
       "id": "daily-amounts-by-weight",
       "title": "From weight to calories: the RER formula",
-      "body": "The starting point is the resting energy requirement — the calories a dog burns simply keeping itself going: RER = 70 × (ideal weight in kg)^0.75. Daily calories are that number multiplied by a life-stage factor. Notice the 0.75 exponent: a dog twice the weight does not need twice the calories, which is exactly why the wide ranges on bag charts so often overshoot for big dogs and undershoot for small ones. For a dog on a weight-loss plan, the calculation runs from the target weight instead of the current one, so the plan feeds the dog it is becoming. The calculator on the home page applies all of this in one step — you enter the weight and life stage, it does the math — and the about page lists the formulas and where their coefficients come from if you want to check the work yourself."
+      "body": "The starting point is the resting energy requirement — the calories a dog burns simply keeping itself going: RER = 70 × (ideal weight in kg)^0.75. Daily calories are that number multiplied by a life-stage factor. Notice the 0.75 exponent: a dog twice the weight does not need twice the calories, which is exactly why the wide ranges on bag charts so often overshoot for big dogs and undershoot for small ones. For a dog on a weight-loss plan, the calculation runs from the target weight instead of the current one, so the plan feeds the dog it is becoming. The calculator on the home page applies all of this in one step — you enter the weight and life stage, it does the math — and the about page lists the formulas and where their coefficients come from if you want to check the work yourself.",
+      "table": {
+        "caption": "Resting energy requirement by body weight",
+        "columns": [
+          "Dog's weight",
+          "RER (kcal per day)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "5 kg / 11 lb",
+              "234 kcal"
+            ],
+            "status": "working",
+            "recordKey": "rer-5kg",
+            "evidenceRefs": [
+              "ev_030"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service"
+          },
+          {
+            "cells": [
+              "10 kg / 22 lb",
+              "394 kcal"
+            ],
+            "status": "working",
+            "recordKey": "rer-10kg",
+            "evidenceRefs": [
+              "ev_030"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service"
+          },
+          {
+            "cells": [
+              "20 kg / 44 lb",
+              "662 kcal"
+            ],
+            "status": "working",
+            "recordKey": "rer-20kg",
+            "evidenceRefs": [
+              "ev_030"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service"
+          },
+          {
+            "cells": [
+              "30 kg / 66 lb",
+              "897 kcal"
+            ],
+            "status": "working",
+            "recordKey": "rer-30kg",
+            "evidenceRefs": [
+              "ev_030"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service"
+          },
+          {
+            "cells": [
+              "40 kg / 88 lb",
+              "1,113 kcal"
+            ],
+            "status": "working",
+            "recordKey": "rer-40kg",
+            "evidenceRefs": [
+              "ev_030"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
     },
     {
       "id": "feeding-by-age",
@@ -67,7 +142,14 @@
     {
       "id": "by-food-type",
       "title": "From calories to cups: reading your food's label",
-      "body": "Somewhere on or near the guaranteed analysis panel, every complete food states its calorie content. Look for two numbers: kcal ME per kilogram and kcal ME per cup (or per can, for wet food). The per-cup figure is what you feed by; the per-kilogram figure is a useful cross-check, because the two describe the same food and should be consistent. Divide your dog's daily calorie target by the kcal per cup and the answer is cups per day. If you weigh food on a kitchen scale instead of scooping it, the same total works in grams — the calculator gives both from one entry, so whichever measure matches your scoop, the plan is the same. Dry and wet foods differ mainly in density: a cup of one is not a cup of the other, which is why the label's own numbers, not a generic chart, must be the source."
+      "body": "Somewhere on or near the guaranteed analysis panel, every complete food states its calorie content. Look for two numbers: kcal ME per kilogram and kcal ME per cup (or per can, for wet food). The per-cup figure is what you feed by; the per-kilogram figure is a useful cross-check, because the two describe the same food and should be consistent. Divide your dog's daily calorie target by the kcal per cup and the answer is cups per day. If you weigh food on a kitchen scale instead of scooping it, the same total works in grams — the calculator gives both from one entry, so whichever measure matches your scoop, the plan is the same. Dry and wet foods differ mainly in density: a cup of one is not a cup of the other, which is why the label's own numbers, not a generic chart, must be the source.",
+      "image": {
+        "src": "/images/how-it-works-scale.png",
+        "alt": "Kitchen scale weighing out a portion",
+        "caption": "A kitchen scale turns cups into grams.",
+        "credit": "Ron Lach via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-using-kitchen-scales-for-weighing-flour-8175357/"
+      }
     },
     {
       "id": "worked-example",

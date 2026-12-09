@@ -15,100 +15,12 @@
     {
       "id": "how-it-works",
       "title": "How the feeding math works",
-      "body": "",
-      "steps": [
-        {
-          "title": "Resting calories come first",
-          "body": "The resting energy requirement is the calories a body burns just staying alive. The formula is RER = 70 × (body weight in kg)^0.75. A 10 kg dog rests at about 394 kcal a day before any walk or game of fetch."
-        }
-      ],
-      "image": {
-        "src": "/images/how-it-works-scale.png",
-        "alt": "Kitchen scale weighing out a portion",
-        "caption": "A kitchen scale turns cups into grams.",
-        "credit": "Ron Lach via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-using-kitchen-scales-for-weighing-flour-8175357/"
-      }
+      "body": "The calculator starts from resting calories — RER = 70 × (ideal weight in kg)^0.75 — multiplies by a life-stage factor, then reads cups and grams off your bag's kcal-per-cup figure. The [daily feeding guide](/how-much-to-feed-my-dog/) walks each step out in full, with a worked example you can check by hand."
     },
     {
       "id": "daily-calorie-needs",
       "title": "Daily calorie needs, worked out",
-      "body": "Multiply RER by an activity factor to get the maintenance energy requirement. Those are the calories that hold your dog steady at today's weight. The calculator picks the factor from the activity level you choose. A couch companion and a weekend hiker with the same weight get different numbers.",
-      "table": {
-        "caption": "Resting energy requirement by body weight",
-        "columns": [
-          "Dog's weight",
-          "RER (kcal per day)"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "5 kg / 11 lb",
-              "234 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-5kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://www.omnicalculator.com/other/dog-food"
-          },
-          {
-            "cells": [
-              "10 kg / 22 lb",
-              "394 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-10kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://www.omnicalculator.com/other/dog-food"
-          },
-          {
-            "cells": [
-              "20 kg / 44 lb",
-              "662 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-20kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://www.omnicalculator.com/other/dog-food"
-          },
-          {
-            "cells": [
-              "30 kg / 66 lb",
-              "897 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-30kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://www.omnicalculator.com/other/dog-food"
-          },
-          {
-            "cells": [
-              "40 kg / 88 lb",
-              "1,113 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-40kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://www.omnicalculator.com/other/dog-food"
-          }
-        ],
-        "lastCheckedAt": "2026-12-07"
-      }
+      "body": "RER times the activity factor gives the calories that hold your dog steady — the calculator picks the factor from the activity level you choose, so a couch companion and a weekend hiker at the same weight get different numbers. The [guide's RER table](/how-much-to-feed-my-dog/#daily-amounts-by-weight) lists resting calories for every weight from 5 kg to 40 kg."
     },
     {
       "id": "raw-dog-food",
