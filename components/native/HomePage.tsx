@@ -4,6 +4,7 @@ import FeedingTool from "./FeedingTool";
 import ToolFold from "./ToolFold";
 import { Figure, InlineText, ProseSections } from "./PageSections";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import FunnelVisit from "./FunnelVisit";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -13,6 +14,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} />
+      <FunnelVisit />
       <main id="main">
         <div className="hero">
           <div className="wrap">

@@ -1,7 +1,7 @@
 "use client";
 // The feeding calculators: one card per tool, all math in the visitor's
 // browser. Every word comes from FeedingStrings (lib/ui-strings.ts) via props.
-import { useMemo, useState, useEffect, useId, cloneElement, Children, type ReactElement, type ReactNode } from "react";
+import { useMemo, useState, useEffect, useId, cloneElement, Children, useRef, type ReactElement, type ReactNode } from "react";
 import {
   calcAdult,
   calcPuppy,
@@ -16,6 +16,7 @@ import {
   type RawResult,
 } from "../../lib/feeding";
 import type { FeedingStrings } from "../../lib/ui-strings";
+import { trackTaskComplete, trackTaskError, trackTaskStart } from "../../lib/events";
 
 type Result = (FeedingResult & { factor?: number }) | (RawResult & { parts?: { label: string; pct: number; grams: number }[] });
 
@@ -76,6 +77,18 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showCups, setShowCups] = useState(false);
+  const pressesRef = useRef(0);
+  // Whether the visitor typed anything before pressing: a mount-time
+  // snapshot of the inputs, compared at press time for task_start's source.
+  const initialRef = useRef<Record<string, string> | null>(null);
+  if (!initialRef.current) {
+    initialRef.current = { weight, unit, factor, ageMonths, stage, space, energy, energyUnit, cupGrams, meals, days, model, density };
+  }
+  const inputSource = () =>
+    JSON.stringify({ weight, unit, factor, ageMonths, stage, space, energy, energyUnit, cupGrams, meals, days, model, density }) ===
+    JSON.stringify(initialRef.current)
+      ? "default_example"
+      : "manual_input";
 
   const ready = useMemo(() => {
     const w = number(weight);
@@ -107,18 +120,25 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
   };
 
   const run = () => {
+    // Funnel: every press is a use; the second and later presses of this page
+    // load are counted as retries. A result shown is the result step.
+    pressesRef.current += 1;
+    trackTaskStart(pressesRef.current > 1, { tool: mode === "adult" ? "dog" : mode, source: inputSource() });
     if (ready) {
       setError(ready);
       setResult(null);
+      trackTaskError("validation_error");
       return;
     }
     const out = compute();
     if ("error" in out) {
       setError(out.error);
       setResult(null);
+      trackTaskError("validation_error");
     } else {
       setError(null);
       setResult(out);
+      trackTaskComplete();
     }
   };
 
