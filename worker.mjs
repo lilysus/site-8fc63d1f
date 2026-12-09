@@ -187,7 +187,10 @@ async function handleEvents(request, env) {
       if (!sentAts.some((sentAt) => now - sentAt < 60_000)) eventRate.delete(key);
     }
   }
-  if (!env.DB) return jsonResponse({ ok: false, error: "storage_unavailable" }, 503);
+  // Analytics is fire-and-forget: a missing binding or a storage error is
+  // logged and answered as accepted (stored: false), never as a 5xx — a
+  // page must not break because the events table is not there (check env).
+  if (!env.DB) return jsonResponse({ ok: true, stored: false });
   try {
     const id = `evt_${Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
     await env.DB.prepare(
@@ -205,7 +208,7 @@ async function handleEvents(request, env) {
     return jsonResponse({ ok: true });
   } catch (error) {
     console.error("event-insert-failed", error);
-    return jsonResponse({ ok: false, error: "storage_failed" }, 500);
+    return jsonResponse({ ok: true, stored: false });
   }
 }
 
