@@ -63,11 +63,6 @@ export function PlainTable({ table }: { table: PageTable }) {
           ))}
         </tbody>
       </table>
-      {table.lastCheckedAt && (
-        <p className="table-note">
-          Figures checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
-        </p>
-      )}
     </div>
   );
 }
@@ -77,53 +72,67 @@ export function ProseSections({ sections, faq }: { sections: PageSection[]; faq?
     <>
       {sections.map((s) => (
         <section key={s.id} id={s.id} className="section">
-          <h2>{s.title}</h2>
-          <div className="section-flow">
-            <InlineText text={s.body} />
-            {s.steps && s.steps.length > 0 && (
-              <ol className="steps">
-                {s.steps.map((st, i) => (
-                  <li key={i}>
-                    {typeof st === "string" ? (
-                      st
-                    ) : (
-                      <>
-                        {(st as { title?: string }).title && (
-                          <strong>{(st as { title?: string }).title}</strong>
+          {s.id === "raw-dog-food" ? (
+            /* Page-length: the raw-feeding depth folds under its own heading,
+                one click away; every word of the copy stays on the page. */
+            <details className="section-fold">
+              <summary><h2>{s.title}</h2></summary>
+              <div className="section-flow">
+                <InlineText text={s.body} />
+              </div>
+            </details>
+          ) : (
+            <>
+              <h2>{s.title}</h2>
+              <div className="section-flow">
+                <InlineText text={s.body} />
+                {s.steps && s.steps.length > 0 && (
+                  <ol className="steps">
+                    {s.steps.map((st, i) => (
+                      <li key={i}>
+                        {typeof st === "string" ? (
+                          st
+                        ) : (
+                          <>
+                            {(st as { title?: string }).title && (
+                              <strong>{(st as { title?: string }).title}</strong>
+                            )}
+                            <InlineText text={(st as { body?: string }).body ?? ""} />
+                          </>
                         )}
-                        <InlineText text={(st as { body?: string }).body ?? ""} />
-                      </>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            )}
-            {s.items && s.items.length > 0 && (
-              <dl className="points">
-                {s.items.map((it, i) => (
-                  <div key={i} className="point">
-                    <dt>{it.title}</dt>
-                    <dd>
-                      <InlineText text={it.body} />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {s.table && <PlainTable table={s.table} />}
-            {s.image && <Figure image={s.image} />}
-          </div>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {s.items && s.items.length > 0 && (
+                  <dl className="points">
+                    {s.items.map((it, i) => (
+                      <div key={i} className="point">
+                        <dt>{it.title}</dt>
+                        <dd>
+                          <InlineText text={it.body} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {s.table && <PlainTable table={s.table} />}
+                {s.image && <Figure image={s.image} />}
+              </div>
+            </>
+          )}
           {s.id === "faq" && faq && faq.length > 0 && (
-            <dl className="faq-list">
+            <div className="faq-list">
               {faq.map((f, i) => (
+                /* Page-length: questions stay visible as anchors, answers fold. */
                 <div key={i} className="faq-item">
-                  <dt>{f.question}</dt>
-                  <dd>
-                    <InlineText text={f.answer} />
-                  </dd>
+                  <details>
+                    <summary>{f.question}</summary>
+                    <p><InlineText text={f.answer} /></p>
+                  </details>
                 </div>
               ))}
-            </dl>
+            </div>
           )}
         </section>
       ))}

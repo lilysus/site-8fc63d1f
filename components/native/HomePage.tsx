@@ -24,19 +24,26 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
         <div className="wrap tool-band" aria-labelledby="other-tools">
-          <h2 id="other-tools">More feeding calculators</h2>
-          <section className="tool-block" aria-label={strings.toolPuppy}>
-            <h3>{strings.toolPuppy}</h3>
-            <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
-          </section>
-          <section className="tool-block" aria-label={strings.toolCat}>
-            <h3>{strings.toolCat}</h3>
-            <FeedingTool strings={strings} mode="cat" id="cat-tool" />
-          </section>
-          <section className="tool-block" aria-label={strings.toolRaw}>
-            <h3>{strings.toolRaw}</h3>
-            <FeedingTool strings={strings} mode="raw" id="raw-tool" />
-          </section>
+          {/* Page-length: the sibling calculators fold behind one disclosure so
+              the home reads in about five screens; every tool stays pressable
+              by opening the fold. */}
+          <details className="tool-fold">
+            <summary>
+              <h2 id="other-tools">More feeding calculators</h2>
+            </summary>
+            <section className="tool-block" aria-label={strings.toolPuppy}>
+              <h3>{strings.toolPuppy}</h3>
+              <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
+            </section>
+            <section className="tool-block" aria-label={strings.toolCat}>
+              <h3>{strings.toolCat}</h3>
+              <FeedingTool strings={strings} mode="cat" id="cat-tool" />
+            </section>
+            <section className="tool-block" aria-label={strings.toolRaw}>
+              <h3>{strings.toolRaw}</h3>
+              <FeedingTool strings={strings} mode="raw" id="raw-tool" />
+            </section>
+          </details>
         </div>
         <div className="wrap">
           <ProseSections sections={content.sections ?? []} faq={content.faq} />
