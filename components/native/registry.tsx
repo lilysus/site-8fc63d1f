@@ -11,6 +11,7 @@ import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import AboutPage from "./AboutPage";
 import HowMuchToFeedPage from "./HowMuchToFeedPage";
+import CatFoodCalculatorPage from "./CatFoodCalculatorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -30,5 +31,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/about/": AboutPage,
   "/how-much-to-feed-my-dog/": HowMuchToFeedPage,
+  "/cat-food-calculator/": CatFoodCalculatorPage,
 };
 

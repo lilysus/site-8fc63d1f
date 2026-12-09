@@ -1,0 +1,100 @@
+{
+  "title": "Cat Food Calculator — Daily Portions in Cups & Grams",
+  "description": "Free cat food calculator: estimate your cat's daily calorie needs and portion sizes in grams and cups for kitten, adult, senior or weight loss. No sign-up.",
+  "h1": "Cat Food Calculator",
+  "heroText": "Enter your cat's ideal body weight, life stage and whether it lives mostly indoors or out, and the calculator gives you a daily calorie target and a feeding amount in grams and cups — split by however many meals a day you feed. The math runs entirely in your browser: free, no sign-up, and nothing about your cat leaves your device.",
+  "ctas": [
+    {
+      "label": "Calculate your cat's daily portion",
+      "href": "/cat-food-calculator/",
+      "primary": true
+    },
+    {
+      "label": "Dog food calculator",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "calculator",
+      "title": "Three questions, one result",
+      "body": "The calculator asks exactly what it needs and nothing more. Its starting formula is the resting energy requirement — the calories your cat burns simply keeping itself going: RER = 70 × (ideal weight in kg)^0.75. Your life-stage choice and indoor/outdoor activity level supply the multiplier that turns resting need into a daily calorie target, and your answers are what make the result yours rather than a chart's average. Everything happens on this page, in this browser tab, the moment you press calculate.",
+      "items": [
+        {
+          "title": "Ideal body weight",
+          "body": "The weight your cat should be, not necessarily today's scale number. For a cat on a weight-loss plan, enter the target your vet has set — the plan feeds the cat it is becoming."
+        },
+        {
+          "title": "Life stage",
+          "body": "Kitten, adult, senior, or weight loss. Kittens get a growth multiplier; neutered and senior cats get reduced ones, because they burn less than an intact adult."
+        },
+        {
+          "title": "Indoor or outdoor",
+          "body": "An outdoor cat's activity level raises the multiplier; an indoor cat's lowers it. Same cat, same weight, different answer."
+        }
+      ]
+    },
+    {
+      "id": "sample-result",
+      "title": "What the result card shows: a worked example",
+      "body": "Entered: a 4 kg neutered adult, indoor, eating a dry food at 350 kcal per cup, fed twice a day. Here is the card the calculator produces, exactly as it renders it.",
+      "items": [
+        {
+          "title": "Daily calories",
+          "body": "RER = 70 × 4^0.75 ≈ 198 kcal; at the 1.2 multiplier for a neutered adult, about 240 kcal per day."
+        },
+        {
+          "title": "Cups and grams side by side",
+          "body": "About 0.7 cups of this dry food per day — roughly 70 grams on a kitchen scale. The same card shows the wet-food column, where you take the calories straight from the can's label instead of a cup measure."
+        },
+        {
+          "title": "Split by meals",
+          "body": "At two feedings a day, that puts roughly 0.35 cups — about 35 grams — in the bowl at each meal."
+        }
+      ]
+    },
+    {
+      "id": "cat-specifics",
+      "title": "How cat feeding math differs from a dog's",
+      "body": "Cats and dogs share the RER skeleton, but the numbers around it are not interchangeable, and this page's calculator is built for the feline versions. The life-stage multipliers for cats are their own scale: a kitten's growth factor is far higher than an adult's, while a neutered adult — the most common household cat — runs on a deliberately reduced multiplier, and seniors on a lower one still, because both burn less than an intact adult at the same weight. Activity enters differently too: the indoor/outdoor question is doing work a dog calculator never asks, since a house cat's daily energy use sits well below a cat that roams. Then there is the food itself. Dry cat food carries a fairly consistent kcal per cup, but wet food is sold by the can, with its calorie content printed on the label — a cup of one is not a cup of the other, and the two are never summed as if they were. That is why the result card gives you grams and cups for dry food by weight and sends you to the can for wet, rather than forcing both through one measure.",
+      "items": [
+        {
+          "title": "Typical feline life-stage multipliers",
+          "body": "Kitten: about 2.5 × RER. Intact adult: about 1.4. Neutered adult: about 1.2. Senior: about 1.1–1.4. Weight-loss cat, fed toward ideal weight: about 0.8–1.0. These are the reduced factors behind neutered, senior and weight-loss results."
+        },
+        {
+          "title": "Wet versus dry density",
+          "body": "Read kcal per cup on a dry bag, kcal per can on wet. The calculator converts your daily calories into both units where they apply."
+        },
+        {
+          "title": "Indoor versus outdoor activity",
+          "body": "Activity level adjusts the multiplier above resting need — the only one of the three inputs you can honestly answer without a scale."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Where the estimate ends and your vet begins",
+      "body": "What this tool produces is an average estimate for healthy cats — a starting portion, not a diagnosis, and not a substitute for a vet's judgment. Take the result to a professional rather than adjusting it alone if your cat's weight is changing rapidly in either direction, if she is pregnant or lactating (both raise energy needs well beyond any multiplier here), or if your kitten is under 12 months and still growing fast. Cats on prescription diets, and any cat whose weight-loss is being supervised for a medical reason, belong in the same category: the calculation can frame the conversation, but your vet should hold the pen."
+    },
+    {
+      "id": "run-your-cat",
+      "title": "Run your cat's numbers",
+      "body": "If this page's example cat was a stand-in for yours, the real answer is one entry away: enter your cat's ideal weight, life stage and indoor/outdoor level in the calculator at the top of this page, and the card will give you its daily calories, grams, cups and per-meal split in the same format. Recalculate whenever an input changes — a new target weight from the vet, a new life stage, or a new bag with a different kcal per cup. And if you landed here with a dog in the house too: the same site runs a dog food calculator at its heart, and the [how much to feed my dog guide](/how-much-to-feed-my-dog/) walks through the canine version of this math step by step."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many calories does my cat need per day?",
+      "answer": "Start from RER = 70 × (ideal weight in kg)^0.75, then multiply by your cat's life-stage and activity factors. The multipliers move the total far more than weight alone does — a kitten and a neutered senior at the same weight get very different answers — which is why the calculator applies them for you instead of leaving you to pick from a chart."
+    },
+    {
+      "question": "How much wet versus dry food should I feed?",
+      "answer": "Follow the calories, not the container. For dry food, divide the daily calorie target by the kcal per cup on the bag to get cups, or use the gram figure if you weigh portions. For wet food, take the kcal per can from the label — the result card shows the wet column alongside the dry so you can work in whichever measure matches what you actually open."
+    },
+    {
+      "question": "How often should I feed my cat?",
+      "answer": "Healthy adults generally do well on two meals a day, while kittens under 12 months need smaller, more frequent feedings because they can't hold a full day's ration at once. Set the feeding frequency in the calculator and the result card splits the daily amount into per-meal portions for the schedule you actually keep."
+    }
+  ]
+}
