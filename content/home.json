@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Calculate my dog's daily portions",
-      "href": "/",
+      "href": "#tool",
       "primary": true
     }
   ],
