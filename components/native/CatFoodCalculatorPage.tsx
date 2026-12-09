@@ -15,7 +15,7 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
           <div className="wrap page-lead">
             <h1>{content.h1}</h1>
             <p className="lede">
-              <InlineText text={content.heroText} />
+              <InlineText text={content.heroText} as="span" />
             </p>
             {content.ctas?.length ? (
               <div className="cta-row">

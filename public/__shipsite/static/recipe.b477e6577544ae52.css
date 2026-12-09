@@ -129,12 +129,10 @@ figure.plain figcaption{font-size:13px;color:rgba(33,54,43,.8);padding-top:8px;}
 /* the sibling calculators band on home */
 .tool-band{padding:36px 32px 8px;}
 /* Page-length: the three sibling calculators fold behind one disclosure. */
-.tool-fold summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:12px;}
-.tool-fold summary::-webkit-details-marker{display:none;}
-.tool-fold summary h2{margin:0;font-size:22px;font-weight:600;color:var(--accent);}
-.tool-fold summary::before{content:"";width:10px;height:10px;border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(45deg);transition:transform .15s ease;flex:none;}
-.tool-fold[open] summary::before{transform:rotate(-135deg);}
-.tool-fold[open] summary{margin-bottom:20px;}
+.tool-fold-head{display:flex;align-items:center;gap:12px;min-height:48px;}
+.tool-fold-head h2{margin:0;font-size:22px;font-weight:600;color:var(--accent);flex:1;}
+.tool-fold-toggle{cursor:pointer;min-height:44px;padding:8px 18px;border:1.5px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font-size:15px;font-weight:600;}
+.tool-fold-open .tool-fold-toggle{margin-bottom:20px;}
 .tool-block{margin:0 0 40px;}
 .tool-block > h3{margin:0 0 10px;font-size:22px;font-weight:600;color:var(--text);}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}

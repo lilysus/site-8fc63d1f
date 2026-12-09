@@ -1,6 +1,7 @@
 // The home page: the comp's first screen (ochre field band, white tool card,
 // hero photo) with the tool as the subject, then the approved sections.
 import FeedingTool from "./FeedingTool";
+import ToolFold from "./ToolFold";
 import { Figure, InlineText, ProseSections } from "./PageSections";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -27,10 +28,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {/* Page-length: the sibling calculators fold behind one disclosure so
               the home reads in about five screens; every tool stays pressable
               by opening the fold. */}
-          <details className="tool-fold">
-            <summary>
-              <h2 id="other-tools">More feeding calculators</h2>
-            </summary>
+          <ToolFold id="more-tools" labelId="other-tools" label="More feeding calculators">
             <section className="tool-block" aria-label={strings.toolPuppy}>
               <h3>{strings.toolPuppy}</h3>
               <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
@@ -43,7 +41,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <h3>{strings.toolRaw}</h3>
               <FeedingTool strings={strings} mode="raw" id="raw-tool" />
             </section>
-          </details>
+          </ToolFold>
         </div>
         <div className="wrap">
           <ProseSections sections={content.sections ?? []} faq={content.faq} />

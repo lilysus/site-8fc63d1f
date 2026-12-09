@@ -128,7 +128,7 @@ export function ProseSections({ sections, faq }: { sections: PageSection[]; faq?
                 <div key={i} className="faq-item">
                   <details>
                     <summary>{f.question}</summary>
-                    <p><InlineText text={f.answer} /></p>
+                    <InlineText text={f.answer} />
                   </details>
                 </div>
               ))}

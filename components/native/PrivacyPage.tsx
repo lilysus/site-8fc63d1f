@@ -12,7 +12,7 @@ export default function PrivacyPage({ content, config }: NativeRouteProps) {
         <article>
         <div className="wrap page-lead">
           <h1>{content.h1}</h1>
-          <p className="lede"><InlineText text={content.heroText} /></p>
+          <p className="lede"><InlineText text={content.heroText} as="span" /></p>
         </div>
         <div className="wrap">
           <ProseSections sections={content.sections ?? []} faq={content.faq} />
