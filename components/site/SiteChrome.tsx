@@ -13,6 +13,7 @@ const FALLBACK_GROUPS: { title: string; links: { label: string; href: string }[]
     title: "Calculator",
     links: [
       { label: "Dog food calculator", href: "/" },
+      { label: "Cat food calculator", href: "/cat-food-calculator/" },
       { label: "Contact", href: "/contact/" },
     ],
   },

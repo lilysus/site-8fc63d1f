@@ -177,6 +177,17 @@
       "navLabel": "Feeding Guide",
       "lastModified": "2026-12-08",
       "canonical": "/how-much-to-feed-my-dog/"
+    },
+    {
+      "path": "/cat-food-calculator/",
+      "contentKey": "cat-food-calculator",
+      "role": "tool_variant",
+      "title": "Cat Food Calculator — Daily Portions in Cups & Grams",
+      "description": "Free cat food calculator: estimate your cat's daily calorie needs and portion sizes in grams and cups for kitten, adult, senior or weight loss. No sign-up.",
+      "index": true,
+      "navLabel": "Cat Calculator",
+      "lastModified": "2026-12-09",
+      "canonical": "/cat-food-calculator/"
     }
   ],
   "nav": [
@@ -191,6 +202,10 @@
     {
       "label": "Feeding Guide",
       "href": "/how-much-to-feed-my-dog/"
+    },
+    {
+      "label": "Cat Calculator",
+      "href": "/cat-food-calculator/"
     }
   ],
   "navGroups": [],
