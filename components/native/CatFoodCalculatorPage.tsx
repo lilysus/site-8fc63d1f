@@ -10,7 +10,7 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
   return (
     <>
       <SiteHeader config={config} />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <article>
           <div className="wrap page-lead">
             <h1>{content.h1}</h1>

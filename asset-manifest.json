@@ -1,16 +1,19 @@
 {
   "available": [
     "/images/contact-owner.png",
+    "/images/entities/rer-10kg.svg",
+    "/images/entities/rer-20kg.svg",
+    "/images/entities/rer-30kg.svg",
+    "/images/entities/rer-40kg.svg",
+    "/images/entities/rer-5kg.svg",
     "/images/faq-puppy.png",
     "/images/hero-dog-bowl.png",
     "/images/how-it-works-scale.png",
     "/images/limitations-vet.png",
-    "/images/vision-manifest.json",
-    "/images/entities/rer-5kg.svg",
-    "/images/entities/rer-10kg.svg",
-    "/images/entities/rer-20kg.svg",
-    "/images/entities/rer-30kg.svg",
-    "/images/entities/rer-40kg.svg"
+    "/images/spare-dog-breakfast.jpg",
+    "/images/spare-dogs-kibble.jpg",
+    "/images/spare-kitchen-scale.jpg",
+    "/images/vision-manifest.json"
   ],
   "missing": []
 }

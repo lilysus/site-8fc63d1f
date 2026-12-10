@@ -72,6 +72,7 @@ export type PageContent = {
   h1: string;
   heroText: string;
   heroNote?: string;
+  lastUpdated?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];

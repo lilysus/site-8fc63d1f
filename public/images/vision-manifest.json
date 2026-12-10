@@ -169,6 +169,108 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-06T20:23:23.351Z",
       "sourceEtag": "c001704c12888247531d0164ffc23577"
+    },
+    "/images/spare-dogs-kibble.jpg": {
+      "path": "/images/spare-dogs-kibble.jpg",
+      "width": 1024,
+      "height": 768,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#808080",
+        "#a0a0a0",
+        "#806060",
+        "#604040",
+        "#a08080"
+      ],
+      "contentDescription": "CC0 stock photo titled \"We Both Like Kibbles\": two dogs at a bowl of kibble.",
+      "subjectTags": [
+        "dog",
+        "kibble",
+        "food-bowl",
+        "two-dogs"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 76,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "spare",
+      "license": "CC0",
+      "sourceUrl": "https://live.staticflickr.com/65535/52831289399_bcc9071b7d_b.jpg",
+      "annotator": "manual",
+      "annotatedAt": "2026-12-10T07:08:51.780Z",
+      "sourceEtag": "33e3a951187801f333cd7e1b21a30afa"
+    },
+    "/images/spare-dog-breakfast.jpg": {
+      "path": "/images/spare-dog-breakfast.jpg",
+      "width": 1024,
+      "height": 768,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a08080",
+        "#606060",
+        "#806060",
+        "#000000",
+        "#808060"
+      ],
+      "contentDescription": "CC0 stock photo titled \"Sharing Breakfast\": a dog beside a breakfast scene at a table.",
+      "subjectTags": [
+        "dog",
+        "breakfast",
+        "mealtime",
+        "table"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 76,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "spare",
+      "license": "CC0",
+      "sourceUrl": "https://live.staticflickr.com/65535/52830537727_7a0ca0e8c5_b.jpg",
+      "annotator": "manual",
+      "annotatedAt": "2026-12-10T07:08:51.780Z",
+      "sourceEtag": "add71e9d1c92a7c6197cbdeb0fd97641"
+    },
+    "/images/spare-kitchen-scale.jpg": {
+      "path": "/images/spare-kitchen-scale.jpg",
+      "width": 1024,
+      "height": 768,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c0c0c0",
+        "#e0e0e0",
+        "#e0e0c0",
+        "#a08060",
+        "#e0c0c0"
+      ],
+      "contentDescription": "CC0 stock photo of a vintage brass kitchen hanging scale, the weighing motif of the site's design.",
+      "subjectTags": [
+        "kitchen-scale",
+        "weighing",
+        "vintage",
+        "brass"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 76,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "spare",
+      "license": "CC0",
+      "sourceUrl": "https://live.staticflickr.com/65535/52259126221_c2ed08eed9_b.jpg",
+      "annotator": "manual",
+      "annotatedAt": "2026-12-10T07:08:51.780Z",
+      "sourceEtag": "80ceb27bb76f2f52c2f8f4c7aea47a3b"
     }
   },
   "vision": {

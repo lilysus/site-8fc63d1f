@@ -50,6 +50,10 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
 .btn-primary.not-ready{filter:saturate(.5) brightness(.8);cursor:not-allowed;}
 .btn-primary.not-ready:hover{filter:saturate(.5) brightness(.8);}
 .btn-primary.not-ready:active{filter:saturate(.5) brightness(.78);}
+.last-updated{font-size:13px;color:rgba(33,54,43,.75);margin:10px 0 0;}
+.download-plan{margin-top:14px;background:transparent;border:1.5px solid var(--accent);color:var(--text);border-radius:var(--rk);min-height:44px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer;width:100%;transition:filter .15s ease,background .15s ease;}
+.download-plan:hover{filter:brightness(1.05);background:rgba(47,107,79,.08);}
+.download-plan:focus-visible{outline:2.5px solid var(--text);outline-offset:2px;}
 .error-line{color:#8a2d12;font-size:14px;font-weight:700;margin:10px 0 0;}
 .hint{font-size:13px;color:rgba(33,54,43,.75);margin:10px 0 0;}
 .readout{background:var(--accent);color:#fff;border-radius:var(--rp);padding:20px 22px;margin-top:18px;font-variant-numeric:tabular-nums;animation:countin .3s ease-out;}
