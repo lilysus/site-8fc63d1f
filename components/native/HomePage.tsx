@@ -28,8 +28,17 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <p className="lede"><InlineText text={content.heroText} as="span" /></p>
               <FeedingTool strings={strings} mode="adult" id="tool" />
               {content.heroNote ? (
-                <p className="hero-note"><InlineText text={content.heroNote} as="span" /></p>
-              ) : null}
+              <p className="hero-note"><InlineText text={content.heroNote} as="span" /></p>
+            ) : null}
+            {content.hero?.caption ? (
+              /* First-screen-text: the photo's caption and credit are
+                  explanation, not a field hint — they live below the tool,
+                  out of the first screen's reading path. */
+              <p className="hero-note photo-caption">
+                {content.hero.caption}
+                {content.hero.credit ? ` (${content.hero.credit})` : ""}
+              </p>
+            ) : null}
               {content.lastUpdated ? (
                 <p className="last-updated">
                   <time dateTime={content.lastUpdated}>
@@ -38,7 +47,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </p>
               ) : null}
             </div>
-            {content.hero ? <Figure image={content.hero} className="hero-photo" /> : null}
+            {/* First-screen-text: the hero photo stays in the band without its
+                caption; caption and credit render below the tool instead. */}
+            {content.hero ? (
+              <Figure image={{ ...content.hero, caption: undefined, credit: undefined }} className="hero-photo" />
+            ) : null}
           </div>
         </div>
         <div className="wrap tool-band" aria-labelledby="other-tools">

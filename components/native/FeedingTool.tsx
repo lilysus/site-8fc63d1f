@@ -461,12 +461,17 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   const id = useId();
-  const child = Children.only(children) as ReactElement<{ id?: string }>;
+  const hintId = useId();
+  const child = Children.only(children) as ReactElement<{ id?: string; "aria-describedby"?: string }>;
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      {cloneElement(child, { id })}
-      {hint && <p className="field-hint">{hint}</p>}
+      {cloneElement(child, hint ? { id, "aria-describedby": hintId } : { id })}
+      {hint && (
+        <p id={hintId} className="field-hint">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }
