@@ -8,6 +8,11 @@ import FunnelVisit from "./FunnelVisit";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
+const formatDate = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+};
+
 export default function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor("en");
   const cta = content.ctas?.[0];
@@ -15,7 +20,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <FunnelVisit />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <div className="hero">
           <div className="wrap">
             <div className="hero-copy">
@@ -24,6 +29,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <FeedingTool strings={strings} mode="adult" id="tool" />
               {content.heroNote ? (
                 <p className="hero-note"><InlineText text={content.heroNote} as="span" /></p>
+              ) : null}
+              {content.lastUpdated ? (
+                <p className="last-updated">
+                  <time dateTime={content.lastUpdated}>
+                    {strings.lastUpdated}: {formatDate(content.lastUpdated)}
+                  </time>
+                </p>
               ) : null}
             </div>
             {content.hero ? <Figure image={content.hero} className="hero-photo" /> : null}

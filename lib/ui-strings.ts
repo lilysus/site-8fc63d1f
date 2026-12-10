@@ -68,6 +68,8 @@ export type FeedingStrings = {
   showCups: string;
   showGrams: string;
   inOz: string;
+  downloadPlan: string;
+  lastUpdated: string;
 };
 
 const en: FeedingStrings = {
@@ -125,6 +127,8 @@ const en: FeedingStrings = {
   showCups: "Cups",
   showGrams: "Grams",
   inOz: "oz",
+  downloadPlan: "Download the plan (.csv)",
+  lastUpdated: "Last updated",
 };
 
 export function uiStringsFor(locale: string): FeedingStrings {

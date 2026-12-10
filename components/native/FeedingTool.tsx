@@ -16,7 +16,7 @@ import {
   type RawResult,
 } from "../../lib/feeding";
 import type { FeedingStrings } from "../../lib/ui-strings";
-import { trackTaskComplete, trackTaskError, trackTaskStart } from "../../lib/events";
+import { track, trackTaskComplete, trackTaskError, trackTaskStart } from "../../lib/events";
 
 type Result = (FeedingResult & { factor?: number }) | (RawResult & { parts?: { label: string; pct: number; grams: number }[] });
 
@@ -175,6 +175,57 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
     ? Array.from({ length: mealsToShow }, (_, i) => round(feed.gramsPerMeal))
     : [];
   const mealCups = feed ? round(feed.cupsPerMeal, 2) : 0;
+
+  // Export: the plan as a small CSV the visitor keeps. Every download is
+  // reported to the site's own event log (POST /api/_site/events → D1).
+  const downloadPlan = () => {
+    if (!result) return;
+    const unitLabel = unit === "kg" ? strings.kg : strings.lb;
+    const rows: (string | number)[][] = [
+      ["field", "value"],
+      ["tool", CAPABILITY[mode]],
+      ["weight", `${weight} ${unitLabel}`],
+    ];
+    if (mode === "adult" || mode === "raw") rows.push(["activity_multiplier", factor]);
+    if (mode === "puppy") rows.push(["age_months", ageMonths]);
+    if (mode === "cat") rows.push(["stage_factor", stage], ["lifestyle_factor", space]);
+    if (mode !== "raw") {
+      rows.push(["food_energy", `${energy} ${energyUnit}`]);
+      if (energyUnit === "kcal/kg") rows.push(["cup_weight_g", cupGrams]);
+      rows.push(["meals_per_day", meals]);
+    }
+    if (mode === "adult") rows.push(["days_of_food", days]);
+    if (feed) {
+      rows.push(
+        ["rer_kcal_day", round(feed.rerKcal)],
+        ["daily_kcal", round(feed.dailyKcal)],
+        ["grams_per_day", round(feed.gramsPerDay)],
+        ["cups_per_day", round(feed.cupsPerDay, 2)],
+        ["oz_per_day", round(feed.ozPerDay, 1)],
+        ["grams_per_meal", round(feed.gramsPerMeal)],
+        ["cups_per_meal", mealCups],
+      );
+      if (mode === "adult") rows.push(["grams_total", round(feed.gramsTotal)]);
+    }
+    if (raw) {
+      rows.push(
+        ["grams_per_day", round(raw.gramsPerDay)],
+        ["lbs_per_day", round(raw.lbsPerDay, 2)],
+        ...raw.parts.map((p) => [p.label.toLowerCase().replace(/\s+/g, "_"), `${p.pct}% / ${p.grams} g`] as (string | number)[]),
+      );
+    }
+    const csv = rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${CAPABILITY[mode]}-plan.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    track("export", { tool: CAPABILITY[mode], format: "csv" });
+  };
 
   return (
     <div className="tool-card" id={id} data-tool="feeding" data-state={result ? "result" : error ? "validation_error" : "idle"} data-capability={CAPABILITY[mode]} data-operation="tool-spec">
@@ -399,6 +450,9 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
             </>
           )}
           <p className="treats-line">{strings.treats}</p>
+          <button type="button" className="download-plan" onClick={downloadPlan}>
+            {strings.downloadPlan}
+          </button>
         </div>
       )}
     </div>

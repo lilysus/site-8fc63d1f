@@ -138,7 +138,7 @@
     {
       "id": "how-the-site-runs",
       "title": "How this site runs",
-      "body": "The calculator is free with no account; the details never leave the page, as the privacy policy spells out. The formulas behind the result are public scientific constants: you can take the RER number above, the multiplier from the result card, and your food's label, and reproduce the answer with a pocket calculator. If a number ever looks wrong, the contact page is where you can tell us and we'll check it."
+      "body": "The calculator is free with no account, and nothing you enter is stored or sent anywhere. The formulas behind the result are public scientific constants: you can take the RER number above, the multiplier from the result card, and your food's label, and reproduce the answer with a pocket calculator. If a number ever looks wrong, the contact page is where you can tell us and we'll check it."
     },
     {
       "id": "when-to-recalculate",
@@ -154,7 +154,7 @@
   "faq": [
     {
       "question": "Does the calculator adjust for breed, activity level or health conditions?",
-      "answer": "It adjusts for activity level — that is the multiplier you pick, from the vet-supervised weight-loss level (×0.8) up to working (×3.0). It does not adjust for breed or for health conditions: some breeds run hotter or slower than their size suggests, and medical diets need a plan from your vet. Treat the result as a starting point and adjust it to your dog's body condition."
+      "answer": "It adjusts for activity level — that is the multiplier you pick, from the vet-supervised weight-loss level (×0.8) up to working (×3.0). It does not adjust for breed or for health conditions: some breeds run hotter or slower than their size suggests, and medical diets need a plan from your vet."
     },
     {
       "question": "Why does the feeding chart on my bag disagree with this result?",
