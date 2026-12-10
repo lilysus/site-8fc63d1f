@@ -140,6 +140,78 @@ async function handleContact(request, env) {
   }
 }
 
+// POST /api/_site/events — anonymous funnel events for the growth record
+// (page_view, task_start, task_error, task_complete), stored in D1
+// (shipsite_events: id "evt_" + 16 hex, name, path, props JSON ≤500 chars,
+// occurred_at) so the funnel reads where visitors drop off. Aggregate
+// privacy: rows are counts only — no visitor id, no cookies, no storage in
+// the browser. The browser can send anything, so the four payment events
+// only the Worker's own code may write are refused here with 400 and stored
+// never: Shipsite counts them only from the "evs_" rows its own runtime
+// writes, and a payment the page reported is no payment.
+const eventRate = new Map(); // CF-Connecting-IP -> recent send times (ms)
+
+async function handleEvents(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: "invalid_json" }, 400);
+  }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!/^[a-z][a-z0-9_.]{1,39}$/.test(name)) return jsonResponse({ ok: false, error: "invalid_name" }, 400);
+  if (name === "purchase" || name === "refund" || name === "checkout_started" || name === "checkout_completed") {
+    return jsonResponse({ ok: false, error: "reserved_event" }, 400);
+  }
+  const path = typeof body?.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 200) : "/";
+  let props = "{}";
+  if (body?.props !== undefined) {
+    try {
+      props = JSON.stringify(body.props);
+    } catch {
+      return jsonResponse({ ok: false, error: "invalid_props" }, 400);
+    }
+    if (props.length > 500) return jsonResponse({ ok: false, error: "props_too_long" }, 400);
+  }
+  // Rate limit per visitor: 30 events a minute is far above what one page
+  // fires and stops a runaway client from flooding the table. The map is
+  // per isolate, so the limit is advisory — a flood can span isolates.
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  const now = Date.now();
+  const recent = (eventRate.get(ip) ?? []).filter((sentAt) => now - sentAt < 60_000);
+  if (recent.length >= 30) return jsonResponse({ ok: false, error: "rate_limited" }, 429);
+  recent.push(now);
+  eventRate.set(ip, recent);
+  if (eventRate.size > 10_000) {
+    for (const [key, sentAts] of eventRate) {
+      if (!sentAts.some((sentAt) => now - sentAt < 60_000)) eventRate.delete(key);
+    }
+  }
+  // Analytics is fire-and-forget: a missing binding or a storage error is
+  // logged and answered as accepted (stored: false), never as a 5xx — a
+  // page must not break because the events table is not there (check env).
+  if (!env.DB) return jsonResponse({ ok: true, stored: false });
+  try {
+    const id = `evt_${Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, datetime('now'))"
+    ).bind(id, name, path, props).run();
+    // Cheap housekeeping: on about one answer in 100, drop rows older than
+    // the 90 days the funnel reads, so the table never grows unbounded.
+    if (Math.random() < 0.01) {
+      try {
+        await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < datetime('now', '-90 days')").run();
+      } catch (sweepError) {
+        console.warn("event-sweep-failed", sweepError);
+      }
+    }
+    return jsonResponse({ ok: true });
+  } catch (error) {
+    console.error("event-insert-failed", error);
+    return jsonResponse({ ok: true, stored: false });
+  }
+}
+
 function jsonResponse(obj, status) {
   return new Response(JSON.stringify(obj), {
     status,
@@ -153,6 +225,9 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname === "/api/_site/contact" && request.method === "POST") {
       return handleContact(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/_site/events" && request.method === "POST") {
+      return handleEvents(request, env);
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
