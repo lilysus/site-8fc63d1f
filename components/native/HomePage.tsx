@@ -27,6 +27,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <h1>{content.h1}</h1>
               <p className="lede"><InlineText text={content.heroText} as="span" /></p>
               <FeedingTool strings={strings} mode="adult" id="tool" />
+              <p className="tool-guide-link">
+                <a href="#weight-loss-what">{strings.weightLossSectionLink}</a>
+              </p>
               {content.heroNote ? (
               <p className="hero-note"><InlineText text={content.heroNote} as="span" /></p>
             ) : null}
