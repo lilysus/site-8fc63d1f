@@ -19,6 +19,9 @@ export type FeedingStrings = {
   meals: string;
   cupWeight: string;
   cupWeightHint: string;
+  weightHint: string;
+  puppyWeightHint: string;
+  energyHint: string;
   // dog mode
   dogActivity: string;
   weightLoss: string;
@@ -64,6 +67,11 @@ export type FeedingStrings = {
   disclaimer: string;
   puppyDisclaimer: string;
   rawDisclaimer: string;
+  hintEnergyUnusual: string;
+  hintWeightRange: string;
+  hintWeightLoss: string;
+  hintPuppyNearAdult: string;
+  hintPuppyYoung: string;
   // unit toggle
   showCups: string;
   showGrams: string;
@@ -86,6 +94,9 @@ const en: FeedingStrings = {
   meals: "Meals per day",
   cupWeight: "One cup weighs (g)",
   cupWeightHint: "Most dry foods: 90–120 g per cup",
+  weightHint: "Assumed a typical adult dog — change it to yours.",
+  puppyWeightHint: "Assumed a medium-size dog — change it to your puppy's expected adult weight.",
+  energyHint: "Assumed a typical dry food, 400 kcal/cup — copy yours from the bag.",
   dogActivity: "Activity level",
   weightLoss: "Weight loss (vet-supervised)",
   neuteredAdult: "Neutered adult",
@@ -124,6 +135,11 @@ const en: FeedingStrings = {
   disclaimer: "An estimate for healthy adult dogs, not veterinary advice. Nothing you enter leaves your browser.",
   puppyDisclaimer: "Puppies grow fast — re-run this as they gain weight. Not veterinary advice; nothing you enter leaves your browser.",
   rawDisclaimer: "Raw diets need complete ratios and safe handling — discuss the plan with your vet. Nothing you enter leaves your browser.",
+  hintEnergyUnusual: "Most dry foods sit between 3,000 and 4,500 kcal/kg (about 300–500 kcal per cup). Your number is outside that band — double-check the label.",
+  hintWeightRange: "That weight is outside the 1–90 kg (2–200 lb) band this calculator is built for — double-check the entry.",
+  hintWeightLoss: "A weight-loss plan should be vet-supervised — confirm this target with your vet.",
+  hintPuppyNearAdult: "At this age most puppies are moving onto adult food — re-run the numbers on the adult calculator and weigh monthly.",
+  hintPuppyYoung: "Under 4 months a puppy's needs change week to week — treat this as a starting point and re-run it weekly.",
   showCups: "Cups",
   showGrams: "Grams",
   inOz: "oz",

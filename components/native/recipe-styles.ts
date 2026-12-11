@@ -60,6 +60,7 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
 .download-plan:focus-visible{outline:2.5px solid var(--text);outline-offset:2px;}
 .error-line{color:#8a2d12;font-size:14px;font-weight:700;margin:10px 0 0;}
 .hint{font-size:13px;color:rgba(33,54,43,.75);margin:10px 0 0;}
+.hint-line{font-size:13px;margin-top:8px;opacity:.95;}
 .readout{background:var(--accent);color:#fff;border-radius:var(--rp);padding:20px 22px;margin-top:18px;font-variant-numeric:tabular-nums;animation:countin .3s ease-out;}
 @keyframes countin{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
 .readout .big{font-size:40px;font-weight:700;line-height:1.1;}

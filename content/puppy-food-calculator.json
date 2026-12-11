@@ -1,0 +1,158 @@
+{
+  "title": "Puppy Food Calculator — Feeding by Age in Months",
+  "description": "Free puppy food calculator: enter age in months and expected adult weight to get daily calories, grams and cups per meal, with a growth factor for every month. No sign-up.",
+  "lastUpdated": "2026-12-11",
+  "h1": "Puppy food calculator",
+  "heroText": "Enter your puppy's age in months and expected adult weight, and the calculator applies the right growth factor for that month of growth — daily calories, grams and cups per meal, no sign-up.",
+  "ctas": [
+    {
+      "label": "Calculate my puppy's daily portions",
+      "href": "#puppy-tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-puppy-math-differs",
+      "title": "How the puppy calculator differs from the adult one",
+      "body": "Puppies do not eat by activity level. Their calories come from how much adult dog they are becoming and how far along they are, so this calculator asks for two inputs the [adult calculator](/) does not use: age in months and expected adult weight. From those it picks a growth factor and applies it to resting calories — RER = 70 × (expected adult weight in kg)^0.75 — the same skeleton every calculator on this site shares, with the [full feeding guide](/how-much-to-feed-my-dog/) walking each step out in detail."
+    },
+    {
+      "id": "growth-factors-by-month",
+      "title": "The growth factor for every month",
+      "body": "The calculator reads this built-in month table, so the number it applies changes as your puppy grows. Re-run the sums each month — a factor that was right at twelve weeks overfeeds a nine-month-old.",
+      "items": [
+        {
+          "title": "Under 4 months — factor 3.0",
+          "body": "The fastest growth of a dog's life. Three times resting calories, served in three or four small meals, because a small stomach cannot hold a day's food in two sittings."
+        },
+        {
+          "title": "4 to 12 months — factor 2.0",
+          "body": "Growth steadies but is far from finished. Twice resting calories in two meals; toy breeds reach this stage's end early, giant breeds late."
+        },
+        {
+          "title": "Over 12 months — factor 1.6",
+          "body": "The young-adult transition. From here the puppy factor stops falling and the adult estimate takes over — switch to the [adult calculator](/) and keep weighing your dog, not just the food."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: a 6-month-old Labrador puppy",
+      "body": "Say your pup is 6 months old and you expect an adult weight of 20 kg. Resting calories are 70 × 20^0.75 ≈ 662 kcal. At 6 months the month table applies factor 2.0, so the day's budget is about 1,324 kcal. Against a dry puppy food labeled 3,800 kcal per kg, that is roughly 348 g a day — about 3.5 cups of a food whose level cup weighs 100 g — split into two meals of about 174 g each. Enter the same puppy at 3 months and the calculator returns factor 3.0 and roughly 1,986 kcal for the identical adult weight: that difference is the whole reason puppy feeding runs on age in months."
+    },
+    {
+      "id": "puppy-feeding-tips",
+      "title": "Feeding the number well",
+      "body": "The calculator's output is a starting point, not a growth plan.",
+      "items": [
+        {
+          "title": "Weigh the puppy every two weeks",
+          "body": "Puppies grow in jumps, and the scale is the only feedback loop that keeps the portions honest. A puppy tracking its breed's growth curve on the ration you computed needs no change; one drifting above it does."
+        },
+        {
+          "title": "Feed a food made for growth",
+          "body": "The portion math works for any labeled food, but a puppy ration should be a complete growth or all-life-stages food. Large-breed puppies do best on a large-breed growth formula — the calcium level matters as much as the calories."
+        },
+        {
+          "title": "Keep treats inside the budget",
+          "body": "Training treats come out of the day's number, not on top of it. Under 10% of daily calories is the usual ceiling, and puppy stomachs are small enough that a generous treat day crowds out a balanced meal."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Puppy feeding questions",
+      "body": "The questions that come up right after the first calculation, answered once, with the calculator above for the numbers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How much should my puppy eat by age?",
+      "answer": "Rule of thumb from the month table: under 4 months, three times resting calories in three or four meals; 4 to 12 months, twice resting calories in two meals; after the first birthday, about 1.6 times, where the [adult calculator](/) takes over. The puppy food calculator turns those factors into grams and cups for your dog's expected adult weight and your food's label."
+    },
+    {
+      "question": "How do I know my puppy's expected adult weight?",
+      "answer": "Breed averages are the usual guide — your breeder or vet can also estimate from the parents, or from your puppy's current weight and age on a breed growth chart. When in doubt, estimate low and re-check monthly; overfeeding a growing dog does more harm than feeding the low end of right."
+    },
+    {
+      "question": "When should I switch my puppy to adult food?",
+      "answer": "When growth is done: around 9 to 12 months for toy and small breeds, 12 to 18 months for medium and large breeds, and not before about 18 to 24 months for giant breeds. The calculator's factor falls to 1.6 after 12 months, which is the transition zone — confirm the switch date for your breed with your veterinarian."
+    },
+    {
+      "question": "How many meals a day should a puppy have?",
+      "answer": "Three to four meals from weaning to about 4 months, then two to three until adulthood. The calculator splits the daily grams by the meals you enter, so the portion per bowl is always a third or a quarter of the day's total rather than a guess."
+    },
+    {
+      "question": "Is free-feeding better for puppies?",
+      "answer": "Measured meals win for most puppies: they keep growth steady, make house-training predictable, and mean a skipped meal is noticed the hour it happens. Free-choice feeding suits some slow-growing dogs, but if you try it, weigh what is left in the bowl weekly so the [growth factor math](/how-much-to-feed-my-dog/) still tells you what your puppy actually ate."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Puppy Food Calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "dateModified": "2026-12-11",
+        "description": "Free browser-based calculator that applies a month-by-month puppy growth factor to resting calories and returns daily grams and cups per meal from the food label.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Dog Food Calculator"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much should my puppy eat by age?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under 4 months, three times resting calories in three or four meals; 4 to 12 months, twice resting calories in two meals; after the first birthday, about 1.6 times, where the adult estimate takes over. The puppy food calculator turns those factors into grams and cups for your dog's expected adult weight and your food's label."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know my puppy's expected adult weight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Breed averages are the usual guide — your breeder or vet can also estimate from the parents, or from your puppy's current weight and age on a breed growth chart. When in doubt, estimate low and re-check monthly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I switch my puppy to adult food?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When growth is done: around 9 to 12 months for toy and small breeds, 12 to 18 months for medium and large breeds, and not before about 18 to 24 months for giant breeds. Confirm the switch date for your breed with your veterinarian."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many meals a day should a puppy have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three to four meals from weaning to about 4 months, then two to three until adulthood. The calculator splits the daily grams by the meals you enter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is free-feeding better for puppies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Measured meals win for most puppies: they keep growth steady, make house-training predictable, and mean a skipped meal is noticed the hour it happens. If you free-feed, weigh what is left in the bowl weekly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

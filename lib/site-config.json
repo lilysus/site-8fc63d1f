@@ -188,6 +188,17 @@
       "navLabel": "Cat Calculator",
       "lastModified": "2026-12-09",
       "canonical": "/cat-food-calculator/"
+    },
+    {
+      "path": "/puppy-food-calculator/",
+      "contentKey": "puppy-food-calculator",
+      "role": "tool_variant",
+      "title": "Puppy Food Calculator — Feeding by Age in Months",
+      "description": "Free puppy food calculator: enter age in months and expected adult weight to get daily calories, grams and cups per meal, with a growth factor for every month. No sign-up.",
+      "index": true,
+      "navLabel": "Puppy Calculator",
+      "lastModified": "2026-12-11",
+      "canonical": "/puppy-food-calculator/"
     }
   ],
   "nav": [
@@ -206,6 +217,10 @@
     {
       "label": "Cat Calculator",
       "href": "/cat-food-calculator/"
+    },
+    {
+      "label": "Puppy Calculator",
+      "href": "/puppy-food-calculator/"
     }
   ],
   "navGroups": [],
