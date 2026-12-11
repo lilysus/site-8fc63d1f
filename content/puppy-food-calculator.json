@@ -21,7 +21,19 @@
     {
       "id": "age-table",
       "title": "Calorie factor by month of age (2-12 months)",
-      "body": "A puppy's calorie need ≈ RER × month factor, RER = 70 × expected adult weight^0.7. Common month factors: 2-3 months × 2.5-3.0; 4-5 months × 2.0-2.5; 6-8 months × 1.6-2.0; 9-12 months × 1.4-1.6, then step down to the adult tier (neutered ×1.6, intact ×1.8). Large-breed puppies take the low end of each factor range to avoid growing too fast. The factor is a starting point; body condition and the growth curve are the real test: weigh weekly — ribs should be feelable but not visible, and visible ribs mean you are feeding too much."
+      "body": "A puppy's calorie need ≈ RER × month factor, RER = 70 × expected adult weight^0.7. The table below gives the factor range and meal count for every month from 2 to 12; the last column works it through for an expected adult weight of 20 kg (RER ≈ 570 kcal). After 12 months step down to the adult tier (neutered ×1.6, intact ×1.8). Large-breed puppies take the low end of each factor range to avoid growing too fast. The factor is a starting point; body condition and the growth curve are the real test: weigh weekly — ribs should be feelable but not visible, and visible ribs mean you are feeding too much.",
+      "table": {
+        "caption": "Puppy feeding by month of age — factor ranges apply to RER from expected adult weight",
+        "columns": ["Age", "Meals per day", "Factor (× RER of expected adult weight)", "Daily kcal at 20 kg adult weight"],
+        "rows": [
+          { "cells": ["2 months", "4", "×3.0", "≈1710 kcal"] },
+          { "cells": ["3 months", "4", "×2.5-3.0", "≈1425-1710 kcal"] },
+          { "cells": ["4 months", "3", "×2.0-2.5", "≈1140-1425 kcal"] },
+          { "cells": ["6 months", "3", "×1.6-2.0", "≈910-1140 kcal"] },
+          { "cells": ["9 months", "2-3", "×1.4-1.6", "≈800-910 kcal"] },
+          { "cells": ["12 months", "2", "×1.4-1.6, then the adult tier", "≈800-910 kcal"] }
+        ]
+      }
     },
     {
       "id": "size-diff",
