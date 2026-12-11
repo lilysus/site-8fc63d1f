@@ -58,6 +58,14 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
 .hint{font-size:13px;color:rgba(33,54,43,.75);margin:10px 0 0;}
 .tool-guide-link{font-size:13px;margin:10px 0 0;}
 .tool-guide-link a{color:var(--accent);font-weight:600;}
+/* The capability-actions group (start button + weight-loss preset) is one
+   group, one width: both controls fill the card's column at every width. */
+.capability-actions{display:grid;gap:10px;margin-top:10px;}
+.capability-actions .btn-primary{margin-top:0;}
+.capability-actions .chip{width:100%;}
+/* Tool page lede below the tool (first-screen-text): styled like the
+   page-lead lede it moved from. */
+.tool-band .lede{font-size:18px;margin:0 0 12px;max-width:60ch;}
 /* Helper text and readout annotations are set compact so the whole tool loop
    (inputs, start, result, its controls, download) fits one 1440x900 screen. */
 .field-hint{font-size:12px;line-height:1.5;color:rgba(33,54,43,.75);margin:3px 0 0;}
