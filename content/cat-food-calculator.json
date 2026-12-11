@@ -17,7 +17,7 @@
   "toolNote": "Use the cat food calculator on this page: enter ideal body weight, life stage and the food's bag calories to get daily grams and cups, split into meals.",
   "sections": [
     {
-      "id": "bcs",
+      "id": "cat-specifics",
       "title": "Set your cat's ideal weight with a body condition score",
       "body": "A cat's ideal weight is not just the number on the scale. Use the 1-9 body condition score (BCS): ribs should be feelable like the back of your hand — you can feel them but not see them; a waist shows from above; the belly tucks up from the side. Each BCS point is worth roughly 10% of body weight. Work the ideal weight back from the score: if your cat now scores 6 and weighs 5 kg, the ideal weight is about 4.5 kg; at a score of 9 the drop is bigger, so set the first target at 0.9 times current weight and re-weigh every 2-4 weeks during the weight loss. If you are unsure, weigh your cat and take side-view and top-view photos, then confirm the target with your vet after you calculate."
     },
@@ -37,24 +37,37 @@
       "body": "Dry food runs about 350-400 kcal per 100 g, wet food about 70-100 kcal per 100 g — the same weight of wet food carries roughly a quarter of the calories, so a 'cups' or 'cans' number cannot be copied across. The conversion is one step: read the metabolizable energy (ME) on the bag or can, convert it to kcal per 100 g, divide the day's total kcal by it and multiply by 100 for grams. A cat that needs 220 kcal a day gets about 58 g of a 380 kcal/100 g dry food; on an 80 kcal/100 g wet food, about 275 g — close to three cans. Feeding wet and dry together, just make the two add up to the day's target; no need to guess a ratio."
     },
     {
-      "id": "example",
+      "id": "sample-result",
       "title": "Worked example: how much a 4 kg neutered adult cat eats a day",
       "body": "RER = 70 × 4^0.7 ≈ 70 × 2.64 ≈ 185 kcal. A neutered indoor adult takes 1.2: 185 × 1.2 ≈ 222 kcal/day. On a 380 kcal/100 g dry food that is about 58 g a day; at the universal cup weight of about 110 g per cup, a bit over half a cup. Split it into 3-4 meals (cats naturally eat small and often), say 20 g at breakfast, lunch and dinner plus 15 g before bed. This is the starting point: weigh every 2-4 weeks, cut 5-10 kcal if weight climbs, and add some back if loss runs past 1-2% of body weight a week."
     },
     {
-      "id": "cat-faq",
-      "title": "Cat feeding FAQ",
-      "body": "How many meals a day should a cat eat? Adults do well on 3-4 meals — small portions, more often, match a cat's natural rhythm; free-feeding tends to overfeed, and a cat losing weight must be measured. Can a cat eat dog food? No. Cats are strict carnivores and need taurine and other nutrients dog food lacks; feeding dog food long-term causes illness. Is it normal for a cat to eat little? Once a food change and environmental stress are ruled out, 24-48 hours without eating is a danger sign in cats (overweight cats risk fatty liver disease) — see a vet promptly. Should a senior cat eat less? Most seniors are less active and take the 1.1 factor, but a cat losing muscle actually needs more protein — feed to the calculator's result and have your vet assess body condition."
-    },
-    {
-      "id": "see-guide",
+      "id": "limitations",
       "title": "The general formulas live in the feeding guide",
       "body": "This page covers what is different about cats: body condition scoring, life stages, indoor vs outdoor activity and the wet-to-dry conversion. The general formulas — resting energy, why grams beat measuring cups, how to switch foods — apply to every animal and are maintained in one place, the feeding guide: [See the feeding guide](/how-much-to-feed-my-dog/). Come back to the calculator on this page for your cat's own numbers."
     },
     {
-      "id": "use-tool",
+      "id": "run-your-cat",
       "title": "Run your cat's numbers in the calculator above",
-      "body": "Enter ideal weight (worked back from the body condition score), life stage and the bag's calorie density above, and you get daily calories, grams and cups plus a meal split at once. The result states its assumptions, one click recalculates after you change the calorie density, and the feeding guide has the general formulas to check against."
+      "body": "The calculator reads the bag's energy in either unit a label prints — kcal per kilogram or kcal per cup — so a metric label and a US one both go in unchanged. The result states its assumptions, one click recalculates after you change the calorie density, and the feeding guide has the general formulas to check against."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many meals a day should a cat eat?",
+      "answer": "Adults do well on 3-4 meals — small portions, more often, match a cat's natural rhythm; free-feeding tends to overfeed, and a cat losing weight must be measured."
+    },
+    {
+      "question": "Can a cat eat dog food?",
+      "answer": "No. Cats are strict carnivores and need taurine and other nutrients dog food lacks; feeding dog food long-term causes illness."
+    },
+    {
+      "question": "Is it normal for a cat to eat little?",
+      "answer": "Once a food change and environmental stress are ruled out, 24-48 hours without eating is a danger sign in cats (overweight cats risk fatty liver disease) — see a vet promptly."
+    },
+    {
+      "question": "Should a senior cat eat less?",
+      "answer": "Most seniors are less active and take the 1.1 factor, but a cat losing muscle actually needs more protein — feed to the calculator's result and have your vet assess body condition."
     }
   ]
 }

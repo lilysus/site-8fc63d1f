@@ -58,7 +58,7 @@
     {
       "id": "use-tool",
       "title": "Run your puppy's numbers in the calculator above",
-      "body": "Enter age in months, expected adult weight and the bag's calorie density above, and you get daily calories, grams and cups plus a meal split at once. The result states its assumptions and one click recalculates after you change the calorie density; recalculate with the new month's factor every time your puppy turns another month old."
+      "body": "The calculator takes the bag's energy in kcal per kilogram or kcal per cup, whichever the label prints, and converts it for you. The result states its assumptions and one click recalculates after you change the calorie density; recalculate with the new month's factor every time your puppy turns another month old."
     }
   ],
   "schema": {
