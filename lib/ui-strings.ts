@@ -80,6 +80,11 @@ export type FeedingStrings = {
   lastUpdated: string;
   weightLossPreset: string;
   presetApplied: string;
+  currentWeight: string;
+  currentWeightHint: string;
+  targetWeight: string;
+  targetWeightHint: string;
+  weightLossSectionLink: string;
   guideLink: string;
 };
 
@@ -148,7 +153,12 @@ const en: FeedingStrings = {
   inOz: "oz",
   downloadPlan: "Download the plan (.csv)",
   weightLossPreset: "Weight-loss preset: target = current × 0.8",
-  presetApplied: "Preset applied: target weight set to 80% of the entry above, vet-supervised 0.8 weight-loss factor selected. Aim for a loss of about 1–2% of body weight per week and recheck with your vet.",
+  presetApplied: "Weight-loss preset applied: the ration is computed from the target weight below — prefilled at 80% of the current weight; edit it if your vet set another number — with the 0.8 vet-supervised factor. Aim for a loss of about 1–2% of body weight per week and recheck with your vet.",
+  currentWeight: "Current weight",
+  currentWeightHint: "Your dog's weight today — the ration below is built from the target weight, not this one.",
+  targetWeight: "Target weight (vet-set)",
+  targetWeightHint: "Prefilled at 80% of the current weight — your vet may aim lower for a dog with more to lose.",
+  weightLossSectionLink: "Calculating for a dog on a weight-loss plan? The preset walkthrough is below",
   guideLink: "Feeding an overweight dog? Read the full weight-loss feeding guide",
   lastUpdated: "Last updated",
 };

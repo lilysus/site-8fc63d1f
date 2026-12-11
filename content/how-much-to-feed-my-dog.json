@@ -123,7 +123,7 @@
     {
       "id": "cups-per-day-quick",
       "title": "Quick reference: cups per day by weight (at 400 kcal per cup)",
-      "body": "This table turns the RER chart above into everyday measures. It assumes a neutered adult dog — the ×1.6 line of the chart — eating a dry food at 400 kcal per cup, about 100 g per cup: the same defaults the [home calculator](/) opens with. Find the ideal weight, read across, and if your dog or your bag differs from those assumptions, [re-compute with your own numbers](/) before you fill the bowl.",
+      "body": "How many cups of dog food per day? This table turns the RER chart above into everyday measures. It assumes a neutered adult dog — the ×1.6 line of the chart — eating a dry food at 400 kcal per cup, about 100 g per cup: the same defaults the [home calculator](/) opens with. Find the ideal weight, read across, and if your dog or your bag differs from those assumptions, [re-compute with your own numbers](/) before you fill the bowl.",
       "table": {
         "caption": "Neutered adult dog (×1.6), dry food at 400 kcal per cup ≈ 100 g per cup",
         "columns": [
@@ -171,6 +171,62 @@
               "≈ 1781 kcal",
               "4.45 cups",
               "445 g"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cups-per-day-lb",
+      "title": "Same chart in pounds: cups per day at 5–40 lb",
+      "body": "For owners who weigh their dog in pounds, the same quick reference answers how many cups of dog food per day. It assumes a neutered adult dog (×1.6) eating a typical dry food at 400 kcal per cup — the top of the common 350–400 kcal per cup band, about 100 g per cup — the same assumptions and defaults the [home calculator](/) opens with, and both are adjustable there. Find the ideal weight, read across, and if your bag is 350 or 425 kcal per cup, [re-compute with your own numbers](/) before you fill the bowl.",
+      "table": {
+        "caption": "Neutered adult dog (×1.6), dry food at 400 kcal per cup ≈ 100 g per cup",
+        "columns": [
+          "Ideal weight",
+          "Daily kcal",
+          "Cups per day",
+          "Grams per day"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "5 lb (≈ 2.3 kg)",
+              "≈ 207 kcal",
+              "0.52 cups",
+              "52 g"
+            ]
+          },
+          {
+            "cells": [
+              "10 lb (≈ 4.5 kg)",
+              "≈ 348 kcal",
+              "0.87 cups",
+              "87 g"
+            ]
+          },
+          {
+            "cells": [
+              "20 lb (≈ 9.1 kg)",
+              "≈ 585 kcal",
+              "1.46 cups",
+              "146 g"
+            ]
+          },
+          {
+            "cells": [
+              "30 lb (≈ 13.6 kg)",
+              "≈ 793 kcal",
+              "1.98 cups",
+              "198 g"
+            ]
+          },
+          {
+            "cells": [
+              "40 lb (≈ 18.1 kg)",
+              "≈ 985 kcal",
+              "2.46 cups",
+              "246 g"
             ]
           }
         ]

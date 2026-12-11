@@ -111,7 +111,13 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
     const e = number(energy);
     const label = { energy: e, energyUnit, cupGrams: number(cupGrams) || 100 };
     if (mode === "adult") {
-      return calcAdult({ weight: w, unit, factor: (ov?.factor ?? number(factor)) || 1.6, label, meals: number(meals) || 2, days: number(days) || 7 });
+      // Weight-loss preset: once applied, the ration is built from the
+      // editable target weight, not the current-weight entry — while the
+      // visitor keeps the plain adult path when no preset is applied.
+      const target = number(targetWeight);
+      const factorN = ov?.factor ?? number(factor);
+      const useTarget = presetApplied && factorN === 0.8 && target > 0;
+      return calcAdult({ weight: useTarget ? target : w, unit, factor: factorN || 1.6, label, meals: number(meals) || 2, days: number(days) || 7 });
     }
     if (mode === "puppy") {
       return calcPuppy({ ageMonths: number(ageMonths), adultWeight: w, unit, label, meals: number(meals) || 2 });
@@ -150,6 +156,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
   // 0.8 weight-loss factor and shows daily kcal, grams/cups and the meal
   // split straight away.
   const [presetApplied, setPresetApplied] = useState(false);
+  const [targetWeight, setTargetWeight] = useState("");
   const applyWeightLossPreset = () => {
     if (mode !== "adult") {
       run();
@@ -160,8 +167,11 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
       run();
       return;
     }
+    // The weight field keeps the CURRENT weight; the preset fills the
+    // separate, editable target-weight field (× 0.8) so the visitor can
+    // correct it to the target their vet set.
     const target = Math.round(w * 0.8 * 10) / 10;
-    setWeight(String(target));
+    setTargetWeight(String(target));
     setFactor("0.8");
     setPresetApplied(true);
     run({ weight: target, factor: 0.8 });
@@ -173,7 +183,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
     const out = compute();
     if (!("error" in out)) setResult(out);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weight, unit, factor, ageMonths, stage, space, energy, energyUnit, cupGrams, meals, days, model, density]);
+  }, [weight, targetWeight, presetApplied, unit, factor, ageMonths, stage, space, energy, energyUnit, cupGrams, meals, days, model, density]);
 
   // P17: when the estimate is uncertain or outside the recommended range, show
   // a hint with a suggestion — advisory only, the Calculate button never blocks.
@@ -245,6 +255,10 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
       rows.push(["meals_per_day", meals]);
     }
     if (mode === "adult") rows.push(["days_of_food", days]);
+    // Weight-loss preset: the plan's two weights both land in the CSV.
+    if (mode === "adult" && presetApplied && number(targetWeight) > 0) {
+      rows.push(["target_weight", `${targetWeight} ${unitLabel}`]);
+    }
     if (feed) {
       rows.push(
         ["rer_kcal_day", round(feed.rerKcal)],
@@ -315,8 +329,18 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
             </>
           ) : (
             <>
-              <Field label={strings.weight} hint={strings.weightHint}>
-                <input inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} name={`${prefix}-weight`} data-tool-input={`${prefix}-weight`} aria-label={strings.weight} />
+              <Field
+                label={mode === "adult" && presetApplied ? strings.currentWeight : strings.weight}
+                hint={mode === "adult" && presetApplied ? strings.currentWeightHint : strings.weightHint}
+              >
+                <input
+                  inputMode="decimal"
+                  value={weight}
+                  onChange={(e) => setWeight(e.target.value)}
+                  name={`${prefix}-weight`}
+                  data-tool-input={`${prefix}-weight`}
+                  aria-label={mode === "adult" && presetApplied ? strings.currentWeight : strings.weight}
+                />
               </Field>
               <Field label={strings.unit}>
                 <select value={unit} onChange={(e) => setUnit(e.target.value as Unit)} aria-label={strings.unit} name={`${prefix}-unit`} data-tool-input={`${prefix}-unit`}>
@@ -324,6 +348,17 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
                   <option value="lb">{strings.lb}</option>
                 </select>
               </Field>
+              {mode === "adult" && presetApplied && (
+                <Field label={strings.targetWeight} hint={strings.targetWeightHint}>
+                  <input
+                    inputMode="decimal"
+                    value={targetWeight}
+                    onChange={(e) => setTargetWeight(e.target.value)}
+                    name="dog-target-weight" data-tool-input="dog-target-weight"
+                    aria-label={strings.targetWeight}
+                  />
+                </Field>
+              )}
             </>
           )}
 
