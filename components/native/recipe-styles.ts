@@ -152,6 +152,7 @@ figure.plain figcaption{font-size:13px;color:rgba(33,54,43,.8);padding-top:8px;}
 .tool-fold-open .tool-fold-toggle{margin-bottom:20px;}
 .tool-block{margin:0 0 40px;}
 .tool-block > h3{margin:0 0 10px;font-size:22px;font-weight:600;color:var(--text);}
+.tool-note{max-width:72ch;margin:0;padding:0 0 32px;font-size:14px;color:#5B6B60;}
 @media (min-width:901px){
  /* The tool band's card keeps its white surface on the page edge the wrap's
     other blocks start on: its inner text is not double-indented there. */
