@@ -33,7 +33,7 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
           ) : null}
         </div>
         <div className="wrap tool-band">
-          <section className="tool-block" aria-label="Cat food calculator">
+          <section id="calculator" className="tool-block" aria-label="Cat food calculator">
             <FeedingTool strings={strings} mode="cat" id="cat-tool" />
           </section>
           <p className="lede">
@@ -45,6 +45,7 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
           <ProseSections sections={content.sections ?? []} />
           {content.faq && content.faq.length > 0 ? (
             <section id="faq" className="section">
+              <h2>Cat feeding FAQ</h2>
               <div className="section-flow">
                 <dl className="faq-list">
                   {content.faq.map((f, i) => (

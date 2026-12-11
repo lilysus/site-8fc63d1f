@@ -179,7 +179,7 @@
     {
       "id": "cups-per-day-lb",
       "title": "Same chart in pounds: cups per day at 5–40 lb",
-      "body": "For owners who weigh their dog in pounds, the same quick reference answers how many cups of dog food per day. It assumes a neutered adult dog (×1.6) eating a typical dry food at 400 kcal per cup — the top of the common 350–400 kcal per cup band, about 100 g per cup — the same assumptions and defaults the [home calculator](/) opens with, and both are adjustable there. Find the ideal weight, read across, and if your bag is 350 or 425 kcal per cup, [re-compute with your own numbers](/) before you fill the bowl.",
+      "body": "For owners who weigh their dog in pounds, the same quick reference answers how many cups of dog food per day. It assumes a neutered adult dog (×1.6) eating a typical dry food at 400 kcal per cup — the top of the common 350–400 kcal per cup band, about 100 g per cup — the same assumptions and defaults the [home calculator](/) opens with, and both are adjustable there. The pound chart stops at 40 lb — about 18 kg — so a heavier dog's rows live on the kilogram table above, which runs up to 40 kg.",
       "table": {
         "caption": "Neutered adult dog (×1.6), dry food at 400 kcal per cup ≈ 100 g per cup",
         "columns": [

@@ -116,7 +116,9 @@ main h2{font-size:26px;font-weight:600;line-height:1.25;margin:0 0 14px;letter-s
 .section-fold[open]{padding-bottom:2px;}
 .section-flow dd p,.section-flow li p{margin:0;}
 .section-flow p,.section-flow li,.faq-item details p,.contact-aside p,.terms-list p{max-width:72ch;}
+.table-box{overflow-x:auto;}
 table.plain{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;}
+table.plain th:first-child,table.plain td:first-child{white-space:nowrap;}
 table.plain th,table.plain td{border:1px solid rgba(33,54,43,.35);padding:8px 12px;text-align:left;}
 table.plain th{background:#f1ead9;}
 figure.plain{margin:0;}
