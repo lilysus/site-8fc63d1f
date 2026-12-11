@@ -27,10 +27,13 @@ const CAPABILITY: Record<Mode, string> = {
   raw: "raw-ratio-calculator",
 };
 
+// Prefills the owner asked for: a common dry food (400 kcal per cup) and a
+// typical body weight — both labelled assumptions the visitor can change
+// (strings.weightHint / strings.energyHint / strings.puppyWeightHint).
 const DEFAULTS: Record<Mode, { weight: string; energy: string }> = {
-  adult: { weight: "10", energy: "3800" },
-  puppy: { weight: "15", energy: "3800" },
-  cat: { weight: "4", energy: "3800" },
+  adult: { weight: "10", energy: "400" },
+  puppy: { weight: "15", energy: "400" },
+  cat: { weight: "4", energy: "400" },
   raw: { weight: "20", energy: "3800" },
 };
 
@@ -68,7 +71,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
   const [stage, setStage] = useState("1.2");
   const [space, setSpace] = useState("1.0");
   const [energy, setEnergy] = useState(DEFAULTS[mode].energy);
-  const [energyUnit, setEnergyUnit] = useState<EnergyUnit>("kcal/kg");
+  const [energyUnit, setEnergyUnit] = useState<EnergyUnit>("kcal/cup");
   const [cupGrams, setCupGrams] = useState("100");
   const [meals, setMeals] = useState("2");
   const [days, setDays] = useState("7");
@@ -149,6 +152,31 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
     if (!("error" in out)) setResult(out);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [weight, unit, factor, ageMonths, stage, space, energy, energyUnit, cupGrams, meals, days, model, density]);
+
+  // P17: when the estimate is uncertain or outside the recommended range, show
+  // a hint with a suggestion — advisory only, the Calculate button never blocks.
+  const isCupMode = energyUnit === "kcal/cup";
+  const weightKg = (() => {
+    const w = number(weight);
+    return w > 0 && unit === "lb" ? w / 2.2046 : w;
+  })();
+  const energyPerKg = (() => {
+    const e = number(energy);
+    if (!e || mode === "raw") return 0;
+    return isCupMode ? (e / (number(cupGrams) || 100)) * 1000 : e;
+  })();
+  let uncertainty: string | null = null;
+  if (mode !== "raw" && energyPerKg > 0 && (energyPerKg < 2800 || energyPerKg > 4800)) {
+    uncertainty = strings.hintEnergyUnusual;
+  } else if (weightKg > 0 && (weightKg < 1 || weightKg > 90)) {
+    uncertainty = strings.hintWeightRange;
+  } else if (mode === "adult" && number(factor) === 0.8) {
+    uncertainty = strings.hintWeightLoss;
+  } else if (mode === "puppy") {
+    const m = number(ageMonths);
+    if (m >= 12) uncertainty = strings.hintPuppyNearAdult;
+    else if (m > 0 && m < 4) uncertainty = strings.hintPuppyYoung;
+  }
 
   const r = result;
   const feed = r && !("parts" in r) && "gramsPerDay" in r ? (r as FeedingResult & { factor?: number }) : null;
@@ -238,7 +266,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
         <div className="grid">
           {mode === "puppy" ? (
             <>
-              <Field label={strings.adultWeight}>
+              <Field label={strings.adultWeight} hint={strings.puppyWeightHint}>
                 <input
                   inputMode="decimal"
                   value={weight}
@@ -265,7 +293,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
             </>
           ) : (
             <>
-              <Field label={strings.weight}>
+              <Field label={strings.weight} hint={strings.weightHint}>
                 <input inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} name={`${prefix}-weight`} data-tool-input={`${prefix}-weight`} aria-label={strings.weight} />
               </Field>
               <Field label={strings.unit}>
@@ -317,7 +345,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
               </select>
             </Field>
           ) : (
-            <Field label={strings.energy}>
+            <Field label={strings.energy} hint={strings.energyHint}>
               <input inputMode="numeric" value={energy} onChange={(e) => setEnergy(e.target.value)} name={`${prefix}-energy`} data-tool-input={`${prefix}-energy`} aria-label={strings.energy} />
             </Field>
           )}
@@ -448,6 +476,11 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
               )}
               <p className="disclaimer">{mode === "puppy" ? strings.puppyDisclaimer : strings.disclaimer}</p>
             </>
+          )}
+          {uncertainty && (
+            <p className="hint-line" role="status" aria-live="polite" data-tool-hint="uncertainty">
+              {uncertainty}
+            </p>
           )}
           <p className="treats-line">{strings.treats}</p>
           <button type="button" className="download-plan" onClick={downloadPlan}>

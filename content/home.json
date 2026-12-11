@@ -35,7 +35,7 @@
       "items": [
         {
           "title": "Built for healthy adults",
-          "body": "Puppies are covered: enter age and expected adult weight and the calculator applies a month-by-month growth factor. Pregnant and nursing mothers burn energy on a different curve, and no single multiplier covers them — their portions should come from your veterinarian."
+          "body": "Puppies are covered: enter age and expected adult weight and the calculator applies a month-by-month growth factor — the [puppy food calculator](/puppy-food-calculator/) walks that month table through in full. Pregnant and nursing mothers burn energy on a different curve, and no single multiplier covers them — their portions should come from your veterinarian."
         },
         {
           "title": "Overweight dogs need a plan, not a number",
@@ -80,7 +80,7 @@
     },
     {
       "question": "Can I use this for my puppy?",
-      "answer": "Yes. Enter your puppy's age and expected adult weight, and the calculator selects a growth factor from a built-in month table to output daily kcal, grams and cups, split per meal. Puppies grow on their own curve and their needs change month by month, so re-run the numbers as they grow and confirm the plan at a veterinary checkup."
+      "answer": "Yes. Enter your puppy's age and expected adult weight, and the calculator selects a growth factor from a built-in month table to output daily kcal, grams and cups, split per meal — the [puppy food calculator page](/puppy-food-calculator/) goes through that month table step by step. Puppies grow on their own curve and their needs change month by month, so re-run the numbers as they grow and confirm the plan at a veterinary checkup."
     },
     {
       "question": "Do treats count toward the daily amount?",
