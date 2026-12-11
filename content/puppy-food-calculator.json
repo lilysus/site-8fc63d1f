@@ -11,42 +11,42 @@
       "primary": true
     }
   ],
-  "toolNote": "页内使用幼犬粮计算器：输入月龄、预期成犬体重与袋装热量，得到每日千卡、克数与杯数并分餐。",
+  "toolNote": "Use the puppy food calculator on this page: enter age in months, expected adult weight and the food's bag calories to get daily kcal, grams and cups, split into meals.",
   "sections": [
     {
       "id": "why-not-adult",
-      "title": "幼犬为何不能用成犬系数",
-      "body": "幼犬在生长，热量需求远高于同等体重的成犬，且随月龄快速变化：用成犬系数会长期喂少，影响发育；按幼犬峰值系数喂到 8 个月还在加量，又容易喂多。此外幼犬胃容量小，同样的总量必须分 3-4 餐。所以幼犬要按月龄取系数、按预期成犬体重算静息能量，而不是套用成犬公式，这也是本页计算器和首页成犬计算器分开的原因。"
+      "title": "Why puppies can't use the adult factor",
+      "body": "Puppies are growing: their calorie needs sit far above an adult of the same weight and change quickly month by month. On the adult factor a puppy stays underfed for months and development suffers; carried on the puppy peak factor past 8 months, it is just as easy to overfeed. Puppies also have small stomachs, so the same total must be split into 3-4 meals. So a puppy takes a factor by month of age and computes resting energy from expected adult weight, rather than reusing the adult formula — which is why this page's calculator is separate from the homepage's adult calculator."
     },
     {
       "id": "age-table",
-      "title": "按月龄的热量系数表（2-12月）",
-      "body": "幼犬的热量需求 ≈ RER × 月龄系数，RER = 70 × 预期成犬体重^0.7。常用月龄系数：2-3 个月 × 2.5-3.0；4-5 个月 × 2.0-2.5；6-8 个月 × 1.6-2.0；9-12 个月 × 1.4-1.6，之后过渡到成犬档（已绝育 ×1.6，未绝育 ×1.8）。大型犬幼犬取系数下限，避免生长过快。系数是起点，判断标准是体况和生长曲线：每周称重，肋骨应能摸到但看得见肋骨则喂多了。"
+      "title": "Calorie factor by month of age (2-12 months)",
+      "body": "A puppy's calorie need ≈ RER × month factor, RER = 70 × expected adult weight^0.7. Common month factors: 2-3 months × 2.5-3.0; 4-5 months × 2.0-2.5; 6-8 months × 1.6-2.0; 9-12 months × 1.4-1.6, then step down to the adult tier (neutered ×1.6, intact ×1.8). Large-breed puppies take the low end of each factor range to avoid growing too fast. The factor is a starting point; body condition and the growth curve are the real test: weigh weekly — ribs should be feelable but not visible, and visible ribs mean you are feeding too much."
     },
     {
       "id": "size-diff",
-      "title": "小型犬与大型犬幼犬的差异",
-      "body": "小型犬幼犬（预期成犬 ≤10 公斤）生长快、代谢高，约 10-12 个月就成熟，可以按系数上限喂，但胃小，一餐别超过日量的三分之一，分 4 餐更稳，还要防低血糖。大型犬幼犬（预期成犬 ≥25 公斤）要慢生长：骨骼发育期长得太快会增加髋关节问题风险，取系数下限，选大型犬专用幼犬粮（钙磷比受控），并持续到 14-18 个月再换成犬粮。中型犬居中，按表中值即可。"
+      "title": "Small-breed vs large-breed puppies",
+      "body": "Small-breed puppies (expected adult ≤10 kg) grow fast and run high metabolisms, maturing at about 10-12 months; they can take the top of the factor range, but with small stomachs keep any single meal under a third of the day's total — 4 meals is steadier — and guard against low blood sugar. Large-breed puppies (expected adult ≥25 kg) must grow slowly: growing too fast while the skeleton develops raises the risk of hip problems, so take the low end of the range, choose a large-breed puppy food (controlled calcium-to-phosphorus ratio) and stay on it until 14-18 months before switching to adult food. Medium breeds sit in between; use the table's values."
     },
     {
       "id": "example",
-      "title": "示例：预期成犬 20 公斤、3 个月大的幼犬一天喂多少",
-      "body": "预期成犬体重 20 公斤，RER = 70 × 20^0.7 ≈ 70 × 8.14 ≈ 570 千卡。3 个月大取系数 2.5：570 × 2.5 ≈ 1425 千卡/天。喂 380 kcal/100g 的幼犬粮，约 375 克/天；按每杯约 110 克折算约 3.5 杯。分 4 餐，每餐约 95 克。之后每月按新月龄系数重算：4 个月 ×2.2 ≈ 1250 千卡，6 个月 ×1.8 ≈ 1030 千卡，热量随生长逐月下调，总量变化但分餐节奏不变：每 2-4 周称重一次，按体况微调，肋骨应能摸到但看不见即可。"
+      "title": "Worked example: a 3-month-old puppy with an expected adult weight of 20 kg",
+      "body": "Expected adult weight 20 kg: RER = 70 × 20^0.7 ≈ 70 × 8.14 ≈ 570 kcal. At 3 months the factor is 2.5: 570 × 2.5 ≈ 1425 kcal/day. On a 380 kcal/100 g puppy food that is about 375 g a day; at the universal cup weight of about 110 g, about 3.5 cups. Split into 4 meals of about 95 g each. Recalculate with each new month's factor: 4 months ×2.2 ≈ 1250 kcal, 6 months ×1.8 ≈ 1030 kcal — calories step down month by month as growth slows; the total changes but the meal rhythm does not: weigh every 2-4 weeks and fine-tune on body condition, ribs feelable but not visible."
     },
     {
       "id": "puppy-faq",
-      "title": "幼犬喂食常见问题",
-      "body": "幼犬一天喂几餐？4 个月前建议 3-4 餐，4 个月后 2-3 餐直到成年；幼犬胃容量小，一餐别超过日量的三分之一。预期成犬体重怎么估？看品种平均值，或由繁育者、兽医按父母体型和幼犬当前体重在生长曲线上估；拿不准时往低估，每月复秤修正。什么时候换成犬粮？小型犬约 10-12 个月，大型犬等到 14-18 个月骨骼发育趋稳后再换。零食算不算在内？算——训练零食从当日总量里扣，不超过每日热量的 10%。"
+      "title": "Puppy feeding FAQ",
+      "body": "How many meals a day does a puppy need? 3-4 meals before 4 months, then 2-3 meals until adulthood; puppies have small stomachs, so keep any single meal under a third of the day's total. How do I estimate expected adult weight? Look at breed averages, or have the breeder or vet estimate from the parents' size and the puppy's current weight on a growth curve; when unsure, estimate low and correct at each monthly weigh-in. When to switch to adult food? Small breeds at about 10-12 months; large breeds wait until 14-18 months, once skeletal growth has settled. Do treats count? Yes — subtract training treats from the day's total and keep them under 10% of daily calories."
     },
     {
       "id": "see-guide",
-      "title": "通用公式见喂食指南",
-      "body": "本页讲的是幼犬的差异：月龄系数、大小型犬的生长节奏与逐月重算。静息能量的通用公式、称克比量杯准的原因、换粮过渡步骤这些所有犬只通用的内容，统一放在喂食指南一处维护：[见喂食指南](/how-much-to-feed-my-dog/)。回到本页计算器可以直接得出你家的数字。"
+      "title": "The general formulas live in the feeding guide",
+      "body": "This page covers what is different about puppies: month-by-month factors, how large and small breeds grow differently, and recalculating every month. The general formulas — resting energy, why grams beat measuring cups, how to switch foods — apply to every dog and are maintained in one place, the feeding guide: [See the feeding guide](/how-much-to-feed-my-dog/). Come back to the calculator on this page for your puppy's own numbers."
     },
     {
       "id": "use-tool",
-      "title": "用上方计算器算你家的幼犬",
-      "body": "在上方输入月龄、预期成犬体重与袋装热量，立即得到每日千卡、克数与杯数和分餐建议。结果会标注假设，改热量密度后一键重算；幼犬每过一个月就按新月龄系数重算一次。"
+      "title": "Run your puppy's numbers in the calculator above",
+      "body": "Enter age in months, expected adult weight and the bag's calorie density above, and you get daily calories, grams and cups plus a meal split at once. The result states its assumptions and one click recalculates after you change the calorie density; recalculate with the new month's factor every time your puppy turns another month old."
     }
   ],
   "schema": {

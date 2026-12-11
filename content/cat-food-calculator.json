@@ -14,47 +14,47 @@
       "href": "/"
     }
   ],
-  "toolNote": "页内使用猫粮计算器：输入理想体重、生命阶段与袋装热量，得到每日克数与杯数并分餐。",
+  "toolNote": "Use the cat food calculator on this page: enter ideal body weight, life stage and the food's bag calories to get daily grams and cups, split into meals.",
   "sections": [
     {
       "id": "bcs",
-      "title": "用体况评分定猫的理想体重",
-      "body": "猫咪的理想体重不该只看体重秤上的数字。用 1-9 分体况评分（BCS）：摸肋骨应该像摸手背一样能摸到但不突出；从上方看有腰线；从侧面看腹部上收。BCS 每差 1 分约等于体重差 10%。理想体重按评分倒推：如果现在的猫是 6 分、重 5 公斤，理想体重大约是 4.5 公斤；如果已经是 9 分，降幅更大，先按 0.9 倍定第一目标，减重期间每 2-4 周复秤调整。拿不准时给猫称重并拍下侧视与俯视照片，算完后带照片问兽医确认目标。"
+      "title": "Set your cat's ideal weight with a body condition score",
+      "body": "A cat's ideal weight is not just the number on the scale. Use the 1-9 body condition score (BCS): ribs should be feelable like the back of your hand — you can feel them but not see them; a waist shows from above; the belly tucks up from the side. Each BCS point is worth roughly 10% of body weight. Work the ideal weight back from the score: if your cat now scores 6 and weighs 5 kg, the ideal weight is about 4.5 kg; at a score of 9 the drop is bigger, so set the first target at 0.9 times current weight and re-weigh every 2-4 weeks during the weight loss. If you are unsure, weigh your cat and take side-view and top-view photos, then confirm the target with your vet after you calculate."
     },
     {
       "id": "life-stage",
-      "title": "猫的生命阶段系数（成猫/老年/幼猫）",
-      "body": "猫和狗一样用静息能量（RER = 70 × 体重^0.7）起步，但系数不同：未绝育成猫约 1.4，已绝育成猫约 1.2，老年猫约 1.1，需要减重的猫按理想体重 × 0.8。幼猫处在生长期，约 2.5，3 个月后逐步降到成猫档。猫的绝育状态对系数影响明显，选错了每天会差 15-20% 的热量，所以计算器里一定要选对生命阶段。"
+      "title": "Cat life-stage factors (adult / senior / kitten)",
+      "body": "Cats start from resting energy (RER = 70 × weight^0.7) just like dogs, but the factors differ: an intact adult cat is about 1.4, a neutered adult about 1.2, a senior about 1.1, and a cat that needs to lose weight is fed for ideal weight × 0.8. Kittens are growing: about 2.5, stepping down to the adult tier after 3 months. Neuter status moves a cat's factor noticeably — picking the wrong one changes the day's calories by 15-20%, so always choose the right life stage in the calculator."
     },
     {
       "id": "indoor-outdoor",
-      "title": "室内猫与可外出猫的热量差异",
-      "body": "同样的体重，一天只睡在暖气旁的室内猫和每天遛弯捕猎的可外出猫消耗不一样。室内猫取系数下限并留观察：如果 4 周后体重上升，每天先减 5-10 千卡再观察。可外出猫或活动量大的猫取上限。以湿粮或冻干零食补餐的猫，零食热量要计入当天总量——猫零食很容易占到每日热量的 20% 以上，超出 10% 的建议上限。"
+      "title": "Indoor vs outdoor-access cats: the calorie difference",
+      "body": "At the same weight, an indoor cat that sleeps by the radiator all day and an outdoor-access cat that roams and hunts do not burn the same. Indoor cats take the low end of the factor and get a watch period: if weight climbs after 4 weeks, cut 5-10 kcal a day first and observe again. Outdoor-access or very active cats take the high end. If your cat also gets wet food or freeze-dried treats, count those calories in the day's total — cat treats can easily reach 20% of daily calories, past the recommended 10% cap."
     },
     {
       "id": "wet-dry",
-      "title": "湿粮与干粮的热量密度换算",
-      "body": "干粮热量密度约 350-400 kcal/100g，湿粮约 70-100 kcal/100g，等重的湿粮热量只有干粮的四分之一左右，所以「杯数」或「罐数」不能直接照搬。换算方法只有一步：看袋子或罐头标注的代谢能（ME），统一换算成 kcal/100g，把总千卡除以它再乘 100 就是克数。例如一只猫每天需要 220 千卡：喂 380 kcal/100g 的干粮约 58 克；换成 80 kcal/100g 的湿粮则约 275 克，接近三罐。干湿混喂时把两种的热量加起来等于当日目标即可，不必按比例猜。"
+      "title": "Wet vs dry food: converting calorie density",
+      "body": "Dry food runs about 350-400 kcal per 100 g, wet food about 70-100 kcal per 100 g — the same weight of wet food carries roughly a quarter of the calories, so a 'cups' or 'cans' number cannot be copied across. The conversion is one step: read the metabolizable energy (ME) on the bag or can, convert it to kcal per 100 g, divide the day's total kcal by it and multiply by 100 for grams. A cat that needs 220 kcal a day gets about 58 g of a 380 kcal/100 g dry food; on an 80 kcal/100 g wet food, about 275 g — close to three cans. Feeding wet and dry together, just make the two add up to the day's target; no need to guess a ratio."
     },
     {
       "id": "example",
-      "title": "示例：4公斤绝育成猫一天喂多少",
-      "body": "RER = 70 × 4^0.7 ≈ 70 × 2.64 ≈ 185 千卡。已绝育室内成猫取 1.2：185 × 1.2 ≈ 222 千卡/天。如果喂 380 kcal/100g 的干粮，约 58 克/天；按每杯约 110 克的通用杯密度，约半杯多一点。分 3-4 餐喂（猫的天性是少量多次），例如早、午、晚各 20 克加睡前 15 克。这是起点：每 2-4 周称重一次，体重上升就减 5-10 千卡，下降超过每周体重的 1-2% 就加回去一点。"
+      "title": "Worked example: how much a 4 kg neutered adult cat eats a day",
+      "body": "RER = 70 × 4^0.7 ≈ 70 × 2.64 ≈ 185 kcal. A neutered indoor adult takes 1.2: 185 × 1.2 ≈ 222 kcal/day. On a 380 kcal/100 g dry food that is about 58 g a day; at the universal cup weight of about 110 g per cup, a bit over half a cup. Split it into 3-4 meals (cats naturally eat small and often), say 20 g at breakfast, lunch and dinner plus 15 g before bed. This is the starting point: weigh every 2-4 weeks, cut 5-10 kcal if weight climbs, and add some back if loss runs past 1-2% of body weight a week."
     },
     {
       "id": "cat-faq",
-      "title": "猫喂食常见问题",
-      "body": "猫一天应该喂几餐？成年猫建议 3-4 餐，少量多次更接近猫的自然进食节奏；自由采食容易过量，减重猫必须定量。可以喂狗粮吗？不能。猫是严格的肉食动物，需要牛磺酸等狗粮中不足的营养素，长期喂狗粮会致病。猫吃得少正常吗？排除换粮和环境应激后，连续 24-48 小时不进食对猫是危险信号（尤其超重猫有脂肪肝风险），尽快就医。老年猫要不要减量？多数老年猫活动下降、系数取 1.1，但肌肉流失的猫反而需要更多蛋白质，先按计算器结果喂并让兽医评估体况。"
+      "title": "Cat feeding FAQ",
+      "body": "How many meals a day should a cat eat? Adults do well on 3-4 meals — small portions, more often, match a cat's natural rhythm; free-feeding tends to overfeed, and a cat losing weight must be measured. Can a cat eat dog food? No. Cats are strict carnivores and need taurine and other nutrients dog food lacks; feeding dog food long-term causes illness. Is it normal for a cat to eat little? Once a food change and environmental stress are ruled out, 24-48 hours without eating is a danger sign in cats (overweight cats risk fatty liver disease) — see a vet promptly. Should a senior cat eat less? Most seniors are less active and take the 1.1 factor, but a cat losing muscle actually needs more protein — feed to the calculator's result and have your vet assess body condition."
     },
     {
       "id": "see-guide",
-      "title": "通用公式见喂食指南",
-      "body": "猫页讲的是猫的差异：体况评分、生命阶段、室内外活动和湿干粮换算。静息能量的通用公式、称克比量杯准的原因、换粮过渡步骤这些所有动物通用的内容，统一放在喂食指南一处维护：[见喂食指南](/how-much-to-feed-my-dog/)。回到本页计算器可以直接得出你家的数字。"
+      "title": "The general formulas live in the feeding guide",
+      "body": "This page covers what is different about cats: body condition scoring, life stages, indoor vs outdoor activity and the wet-to-dry conversion. The general formulas — resting energy, why grams beat measuring cups, how to switch foods — apply to every animal and are maintained in one place, the feeding guide: [See the feeding guide](/how-much-to-feed-my-dog/). Come back to the calculator on this page for your cat's own numbers."
     },
     {
       "id": "use-tool",
-      "title": "用上方计算器算你家的猫",
-      "body": "在上方输入理想体重（按体况评分倒推）、生命阶段与袋装热量，立即得到每日千卡、克数与杯数和分餐建议。结果会标注假设，改热量密度后一键重算，再回喂食指南核对通用公式。"
+      "title": "Run your cat's numbers in the calculator above",
+      "body": "Enter ideal weight (worked back from the body condition score), life stage and the bag's calorie density above, and you get daily calories, grams and cups plus a meal split at once. The result states its assumptions, one click recalculates after you change the calorie density, and the feeding guide has the general formulas to check against."
     }
   ]
 }
