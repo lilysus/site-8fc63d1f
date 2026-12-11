@@ -69,7 +69,7 @@
   "faq": [
     {
       "question": "How much should my puppy eat by age?",
-      "answer": "Rule of thumb from the month table: under 4 months, three times resting calories in three or four meals; 4 to 12 months, twice resting calories in two meals; after the first birthday, about 1.6 times, where the [adult calculator](/) takes over. The puppy food calculator turns those factors into grams and cups for your dog's expected adult weight and your food's label."
+      "answer": "Start from the month table above — the calculator applies it for you — then correct for the puppy in front of you. Do a rib check: under a short coat you should feel each rib with light pressure, neither buried in flesh nor visible. Ribs you cannot feel mean serving about a tenth less the following week; ribs, hips and spine that all stand proud mean a tenth more. Hold each change for two weigh-ins before judging it, because puppy weight moves in jumps and one reading is not a trend. The puppy food calculator sets the first number; this adjustment loop keeps it right as your dog grows."
     },
     {
       "question": "How do I know my puppy's expected adult weight?",
@@ -116,7 +116,7 @@
             "name": "How much should my puppy eat by age?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Under 4 months, three times resting calories in three or four meals; 4 to 12 months, twice resting calories in two meals; after the first birthday, about 1.6 times, where the adult estimate takes over. The puppy food calculator turns those factors into grams and cups for your dog's expected adult weight and your food's label."
+              "text": "Start from the month table above — the calculator applies it for you — then correct for the puppy in front of you. Do a rib check: under a short coat you should feel each rib with light pressure, neither buried in flesh nor visible. Ribs you cannot feel mean serving about a tenth less the following week; ribs, hips and spine that all stand proud mean a tenth more. Hold each change for two weigh-ins before judging it, because puppy weight moves in jumps and one reading is not a trend. The puppy food calculator sets the first number; this adjustment loop keeps it right as your dog grows."
             }
           },
           {

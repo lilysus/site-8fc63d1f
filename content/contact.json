@@ -2,6 +2,7 @@
   "title": "Contact Dog Food Calculator",
   "description": "Write to Dog Food Calculator about a result that looks wrong, a missing feature, or a privacy question. Every message reaches the site's owner.",
   "h1": "Contact us",
+  "lastUpdated": "2026-12-11",
   "heroText": "This site is run by its owner, and the form below goes straight to that inbox. Tell us what happened and we will read it.",
   "ctas": [
     {
@@ -52,6 +53,7 @@
     "publisher": {
       "@type": "Organization",
       "name": "Dog Food Calculator"
-    }
+    },
+    "dateModified": "2026-12-11"
   }
 }
