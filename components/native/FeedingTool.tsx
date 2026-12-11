@@ -106,12 +106,12 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
     return null;
   }, [weight, energy, ageMonths, density, mode, strings]);
 
-  const compute = (): Result | { error: string } => {
-    const w = number(weight);
+  const compute = (ov?: { weight?: number; factor?: number }): Result | { error: string } => {
+    const w = ov?.weight ?? number(weight);
     const e = number(energy);
     const label = { energy: e, energyUnit, cupGrams: number(cupGrams) || 100 };
     if (mode === "adult") {
-      return calcAdult({ weight: w, unit, factor: number(factor) || 1.6, label, meals: number(meals) || 2, days: number(days) || 7 });
+      return calcAdult({ weight: w, unit, factor: (ov?.factor ?? number(factor)) || 1.6, label, meals: number(meals) || 2, days: number(days) || 7 });
     }
     if (mode === "puppy") {
       return calcPuppy({ ageMonths: number(ageMonths), adultWeight: w, unit, label, meals: number(meals) || 2 });
@@ -122,7 +122,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
     return calcRaw({ weight: w, unit, factor: number(factor) || 1.6, model, density: number(density) });
   };
 
-  const run = () => {
+  const run = (ov?: { weight?: number; factor?: number }) => {
     // Funnel: every press is a use; the second and later presses of this page
     // load are counted as retries. A result shown is the result step.
     pressesRef.current += 1;
@@ -133,7 +133,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
       trackTaskError("validation_error");
       return;
     }
-    const out = compute();
+    const out = compute(ov);
     if ("error" in out) {
       setError(out.error);
       setResult(null);
@@ -143,6 +143,28 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
       setResult(out);
       trackTaskComplete();
     }
+  };
+
+  // Weight-loss preset (adult mode): the visitor enters the dog's CURRENT
+  // weight; the preset derives the vet-supervised target (× 0.8), selects the
+  // 0.8 weight-loss factor and shows daily kcal, grams/cups and the meal
+  // split straight away.
+  const [presetApplied, setPresetApplied] = useState(false);
+  const applyWeightLossPreset = () => {
+    if (mode !== "adult") {
+      run();
+      return;
+    }
+    const w = number(weight);
+    if (!(w > 0)) {
+      run();
+      return;
+    }
+    const target = Math.round(w * 0.8 * 10) / 10;
+    setWeight(String(target));
+    setFactor("0.8");
+    setPresetApplied(true);
+    run({ weight: target, factor: 0.8 });
   };
 
   // Once a result exists, every setting change follows through to it.
@@ -397,8 +419,25 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
           <button type="submit" className="btn-primary">
             {result ? strings.recalculate : strings.calculate}
           </button>
+          {mode === "adult" && (
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={number(factor) === 0.8}
+              onClick={applyWeightLossPreset}
+              data-tool-input="dog-weight-loss-preset"
+            >
+              {strings.weightLossPreset}
+            </button>
+          )}
         </div>
       </form>
+
+      {mode === "adult" && (
+        <p className="tool-guide-link">
+          <a href="/how-much-to-feed-my-dog/">{strings.guideLink}</a>
+        </p>
+      )}
 
       {error && !result && (
         <p className="error-line" role="status" aria-live="polite" data-tool-output="feeding-error">
@@ -476,6 +515,11 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
               )}
               <p className="disclaimer">{mode === "puppy" ? strings.puppyDisclaimer : strings.disclaimer}</p>
             </>
+          )}
+          {presetApplied && mode === "adult" && number(factor) === 0.8 && (
+            <p className="hint-line" data-tool-hint="preset">
+              {strings.presetApplied}
+            </p>
           )}
           {uncertainty && (
             <p className="hint-line" role="status" aria-live="polite" data-tool-hint="uncertainty">
