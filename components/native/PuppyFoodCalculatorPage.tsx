@@ -25,6 +25,7 @@ export default function PuppyFoodCalculatorPage({ content, config }: NativeRoute
             <section className="tool-block" aria-label="Puppy food calculator">
               <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
             </section>
+            {content.toolNote ? <p className="tool-note">{content.toolNote}</p> : null}
           </div>
           <div className="wrap">
             <ProseSections sections={content.sections ?? []} />

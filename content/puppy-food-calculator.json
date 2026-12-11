@@ -1,7 +1,7 @@
 {
   "title": "Puppy Food Calculator — Feeding by Age in Months",
   "description": "Free puppy food calculator: enter age in months and expected adult weight to get daily calories, grams and cups per meal, with a growth factor for every month. No sign-up.",
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-12",
   "h1": "Puppy food calculator",
   "heroText": "Enter your puppy's age in months and expected adult weight, and the calculator applies the right growth factor for that month of growth — daily calories, grams and cups per meal, no sign-up.",
   "ctas": [
@@ -11,81 +11,42 @@
       "primary": true
     }
   ],
+  "toolNote": "页内使用幼犬粮计算器：输入月龄、预期成犬体重与袋装热量，得到每日千卡、克数与杯数并分餐。",
   "sections": [
     {
-      "id": "how-puppy-math-differs",
-      "title": "How the puppy calculator differs from the adult one",
-      "body": "Puppies do not eat by activity level. Their calories come from how much adult dog they are becoming and how far along they are, so this calculator asks for two inputs the [adult calculator](/) does not use: age in months and expected adult weight. From those it picks a growth factor and applies it to resting calories — RER = 70 × (expected adult weight in kg)^0.75 — the same skeleton every calculator on this site shares, with the [full feeding guide](/how-much-to-feed-my-dog/) walking each step out in detail."
+      "id": "why-not-adult",
+      "title": "幼犬为何不能用成犬系数",
+      "body": "幼犬在生长，热量需求远高于同等体重的成犬，且随月龄快速变化：用成犬系数会长期喂少，影响发育；按幼犬峰值系数喂到 8 个月还在加量，又容易喂多。此外幼犬胃容量小，同样的总量必须分 3-4 餐。所以幼犬要按月龄取系数、按预期成犬体重算静息能量，而不是套用成犬公式，这也是本页计算器和首页成犬计算器分开的原因。"
     },
     {
-      "id": "growth-factors-by-month",
-      "title": "The growth factor for every month",
-      "body": "The calculator reads this built-in month table, so the number it applies changes as your puppy grows. Re-run the sums each month — a factor that was right at twelve weeks overfeeds a nine-month-old.",
-      "items": [
-        {
-          "title": "Under 4 months — factor 3.0",
-          "body": "The fastest growth of a dog's life. Three times resting calories, served in three or four small meals, because a small stomach cannot hold a day's food in two sittings."
-        },
-        {
-          "title": "4 to 12 months — factor 2.0",
-          "body": "Growth steadies but is far from finished. Twice resting calories in two meals; toy breeds reach this stage's end early, giant breeds late."
-        },
-        {
-          "title": "Over 12 months — factor 1.6",
-          "body": "The young-adult transition. From here the puppy factor stops falling and the adult estimate takes over — switch to the [adult calculator](/) and keep weighing your dog, not just the food."
-        }
-      ]
+      "id": "age-table",
+      "title": "按月龄的热量系数表（2-12月）",
+      "body": "幼犬的热量需求 ≈ RER × 月龄系数，RER = 70 × 预期成犬体重^0.7。常用月龄系数：2-3 个月 × 2.5-3.0；4-5 个月 × 2.0-2.5；6-8 个月 × 1.6-2.0；9-12 个月 × 1.4-1.6，之后过渡到成犬档（已绝育 ×1.6，未绝育 ×1.8）。大型犬幼犬取系数下限，避免生长过快。系数是起点，判断标准是体况和生长曲线：每周称重，肋骨应能摸到但看得见肋骨则喂多了。"
     },
     {
-      "id": "worked-example",
-      "title": "A worked example: a 6-month-old Labrador puppy",
-      "body": "Say your pup is 6 months old and you expect an adult weight of 20 kg. Resting calories are 70 × 20^0.75 ≈ 662 kcal. At 6 months the month table applies factor 2.0, so the day's budget is about 1,324 kcal. Against a dry puppy food labeled 3,800 kcal per kg, that is roughly 348 g a day — about 3.5 cups of a food whose level cup weighs 100 g — split into two meals of about 174 g each. Enter the same puppy at 3 months and the calculator returns factor 3.0 and roughly 1,986 kcal for the identical adult weight: that difference is the whole reason puppy feeding runs on age in months."
+      "id": "size-diff",
+      "title": "小型犬与大型犬幼犬的差异",
+      "body": "小型犬幼犬（预期成犬 ≤10 公斤）生长快、代谢高，约 10-12 个月就成熟，可以按系数上限喂，但胃小，一餐别超过日量的三分之一，分 4 餐更稳，还要防低血糖。大型犬幼犬（预期成犬 ≥25 公斤）要慢生长：骨骼发育期长得太快会增加髋关节问题风险，取系数下限，选大型犬专用幼犬粮（钙磷比受控），并持续到 14-18 个月再换成犬粮。中型犬居中，按表中值即可。"
     },
     {
-      "id": "puppy-feeding-tips",
-      "title": "Feeding the number well",
-      "body": "The calculator's output is a starting point, not a growth plan.",
-      "items": [
-        {
-          "title": "Weigh the puppy every two weeks",
-          "body": "Puppies grow in jumps, and the scale is the only feedback loop that keeps the portions honest. A puppy tracking its breed's growth curve on the ration you computed needs no change; one drifting above it does."
-        },
-        {
-          "title": "Feed a food made for growth",
-          "body": "The portion math works for any labeled food, but a puppy ration should be a complete growth or all-life-stages food. Large-breed puppies do best on a large-breed growth formula — the calcium level matters as much as the calories."
-        },
-        {
-          "title": "Keep treats inside the budget",
-          "body": "Training treats come out of the day's number, not on top of it. Under 10% of daily calories is the usual ceiling, and puppy stomachs are small enough that a generous treat day crowds out a balanced meal."
-        }
-      ]
+      "id": "example",
+      "title": "示例：预期成犬 20 公斤、3 个月大的幼犬一天喂多少",
+      "body": "预期成犬体重 20 公斤，RER = 70 × 20^0.7 ≈ 70 × 8.14 ≈ 570 千卡。3 个月大取系数 2.5：570 × 2.5 ≈ 1425 千卡/天。喂 380 kcal/100g 的幼犬粮，约 375 克/天；按每杯约 110 克折算约 3.5 杯。分 4 餐，每餐约 95 克。之后每月按新月龄系数重算：4 个月 ×2.2 ≈ 1250 千卡，6 个月 ×1.8 ≈ 1030 千卡，热量随生长逐月下调，总量变化但分餐节奏不变：每 2-4 周称重一次，按体况微调，肋骨应能摸到但看不见即可。"
     },
     {
-      "id": "faq",
-      "title": "Puppy feeding questions",
-      "body": "The questions that come up right after the first calculation, answered once, with the calculator above for the numbers."
-    }
-  ],
-  "faq": [
-    {
-      "question": "How much should my puppy eat by age?",
-      "answer": "Start from the month table above — the calculator applies it for you — then correct for the puppy in front of you. Do a rib check: under a short coat you should feel each rib with light pressure, neither buried in flesh nor visible. Ribs you cannot feel mean serving about a tenth less the following week; ribs, hips and spine that all stand proud mean a tenth more. Hold each change for two weigh-ins before judging it, because puppy weight moves in jumps and one reading is not a trend. The puppy food calculator sets the first number; this adjustment loop keeps it right as your dog grows."
+      "id": "puppy-faq",
+      "title": "幼犬喂食常见问题",
+      "body": "幼犬一天喂几餐？4 个月前建议 3-4 餐，4 个月后 2-3 餐直到成年；幼犬胃容量小，一餐别超过日量的三分之一。预期成犬体重怎么估？看品种平均值，或由繁育者、兽医按父母体型和幼犬当前体重在生长曲线上估；拿不准时往低估，每月复秤修正。什么时候换成犬粮？小型犬约 10-12 个月，大型犬等到 14-18 个月骨骼发育趋稳后再换。零食算不算在内？算——训练零食从当日总量里扣，不超过每日热量的 10%。"
     },
     {
-      "question": "How do I know my puppy's expected adult weight?",
-      "answer": "Breed averages are the usual guide — your breeder or vet can also estimate from the parents, or from your puppy's current weight and age on a breed growth chart. When in doubt, estimate low and re-check monthly; overfeeding a growing dog does more harm than feeding the low end of right."
+      "id": "see-guide",
+      "title": "通用公式见喂食指南",
+      "body": "本页讲的是幼犬的差异：月龄系数、大小型犬的生长节奏与逐月重算。静息能量的通用公式、称克比量杯准的原因、换粮过渡步骤这些所有犬只通用的内容，统一放在喂食指南一处维护：[见喂食指南](/how-much-to-feed-my-dog/)。回到本页计算器可以直接得出你家的数字。"
     },
     {
-      "question": "When should I switch my puppy to adult food?",
-      "answer": "When growth is done: around 9 to 12 months for toy and small breeds, 12 to 18 months for medium and large breeds, and not before about 18 to 24 months for giant breeds. The calculator's factor falls to 1.6 after 12 months, which is the transition zone — confirm the switch date for your breed with your veterinarian."
-    },
-    {
-      "question": "How many meals a day should a puppy have?",
-      "answer": "Three to four meals from weaning to about 4 months, then two to three until adulthood. The calculator splits the daily grams by the meals you enter, so the portion per bowl is always a third or a quarter of the day's total rather than a guess."
-    },
-    {
-      "question": "Is free-feeding better for puppies?",
-      "answer": "Measured meals win for most puppies: they keep growth steady, make house-training predictable, and mean a skipped meal is noticed the hour it happens. Free-choice feeding suits some slow-growing dogs, but if you try it, weigh what is left in the bowl weekly so the [growth factor math](/how-much-to-feed-my-dog/) still tells you what your puppy actually ate."
+      "id": "use-tool",
+      "title": "用上方计算器算你家的幼犬",
+      "body": "在上方输入月龄、预期成犬体重与袋装热量，立即得到每日千卡、克数与杯数和分餐建议。结果会标注假设，改热量密度后一键重算；幼犬每过一个月就按新月龄系数重算一次。"
     }
   ],
   "schema": {
@@ -96,7 +57,7 @@
         "name": "Puppy Food Calculator",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-12",
         "description": "Free browser-based calculator that applies a month-by-month puppy growth factor to resting calories and returns daily grams and cups per meal from the food label.",
         "offers": {
           "@type": "Offer",
@@ -107,51 +68,6 @@
           "@type": "Organization",
           "name": "Dog Food Calculator"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much should my puppy eat by age?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Start from the month table above — the calculator applies it for you — then correct for the puppy in front of you. Do a rib check: under a short coat you should feel each rib with light pressure, neither buried in flesh nor visible. Ribs you cannot feel mean serving about a tenth less the following week; ribs, hips and spine that all stand proud mean a tenth more. Hold each change for two weigh-ins before judging it, because puppy weight moves in jumps and one reading is not a trend. The puppy food calculator sets the first number; this adjustment loop keeps it right as your dog grows."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I know my puppy's expected adult weight?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Breed averages are the usual guide — your breeder or vet can also estimate from the parents, or from your puppy's current weight and age on a breed growth chart. When in doubt, estimate low and re-check monthly."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When should I switch my puppy to adult food?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "When growth is done: around 9 to 12 months for toy and small breeds, 12 to 18 months for medium and large breeds, and not before about 18 to 24 months for giant breeds. Confirm the switch date for your breed with your veterinarian."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How many meals a day should a puppy have?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Three to four meals from weaning to about 4 months, then two to three until adulthood. The calculator splits the daily grams by the meals you enter."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is free-feeding better for puppies?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Measured meals win for most puppies: they keep growth steady, make house-training predictable, and mean a skipped meal is noticed the hour it happens. If you free-feed, weigh what is left in the bowl weekly."
-            }
-          }
-        ]
       }
     ]
   }
