@@ -78,6 +78,9 @@ export type FeedingStrings = {
   inOz: string;
   downloadPlan: string;
   lastUpdated: string;
+  weightLossPreset: string;
+  presetApplied: string;
+  guideLink: string;
 };
 
 const en: FeedingStrings = {
@@ -144,6 +147,9 @@ const en: FeedingStrings = {
   showGrams: "Grams",
   inOz: "oz",
   downloadPlan: "Download the plan (.csv)",
+  weightLossPreset: "Weight-loss preset: target = current × 0.8",
+  presetApplied: "Preset applied: target weight set to 80% of the entry above, vet-supervised 0.8 weight-loss factor selected. Aim for a loss of about 1–2% of body weight per week and recheck with your vet.",
+  guideLink: "Feeding an overweight dog? Read the full weight-loss feeding guide",
   lastUpdated: "Last updated",
 };
 

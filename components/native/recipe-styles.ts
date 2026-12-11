@@ -60,6 +60,8 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
 .download-plan:focus-visible{outline:2.5px solid var(--text);outline-offset:2px;}
 .error-line{color:#8a2d12;font-size:14px;font-weight:700;margin:10px 0 0;}
 .hint{font-size:13px;color:rgba(33,54,43,.75);margin:10px 0 0;}
+.tool-guide-link{font-size:13px;margin:10px 0 0;}
+.tool-guide-link a{color:var(--accent);font-weight:600;}
 /* Helper text and readout annotations are set compact so the whole tool loop
    (inputs, start, result, its controls, download) fits one 1440x900 screen. */
 .field-hint{font-size:12px;line-height:1.5;color:rgba(33,54,43,.75);margin:3px 0 0;}

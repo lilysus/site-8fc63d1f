@@ -1,7 +1,7 @@
 {
   "title": "Dog Food Calculator — Cups & Grams Per Day",
   "description": "Free dog food calculator: enter your dog's ideal weight, activity level and the calories on the bag to get daily calories, grams and cups, split into two meals a day.",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-12",
   "h1": "Dog food calculator",
   "heroText": "Enter your dog's ideal body weight and activity level, read the calories from your bag, and get today's feeding amount in grams and cups, split into the meals you serve.",
   "heroNote": "Dog Food Calculator is free and runs entirely in your browser. Nothing about your dog is uploaded — there is no sign-up and no [tracking cookies](/cookies/) to decline.",
@@ -67,6 +67,143 @@
       "id": "get-started",
       "title": "Ready to weigh dinner",
       "body": "Scroll up, enter your dog's numbers, and tonight's portions are waiting — the button is one line above."
+    },
+    {
+      "id": "weight-loss-what",
+      "title": "What this calculator does for a dog losing weight",
+      "body": "If you have been searching for how much to feed an overweight dog, this page is the overweight dog food calculator that answers it with your own numbers. A dog weight loss feeding calculator works on a different principle from an ordinary maintenance calculator: the daily ration is built from the dog's target weight, not today's weight, so the portions shrink from day one rather than after the pounds come off. Asked plainly — how much should my overweight dog eat — the honest answer is a target-weight ration your vet has approved, weighed in grams and split into meals, and that is exactly what the weight-loss preset on this calculator computes."
+    },
+    {
+      "id": "weight-loss-preset",
+      "title": "Weight-loss feeding calculator (preset: target weight × 0.8)",
+      "body": "The calculator at the top of this page carries a weight-loss preset. Enter your dog's current weight, press the preset, and it sets the target weight to 80% of that entry — a common first target for a mildly overweight dog — selects the 0.8 vet-supervision feeding factor, and shows the daily kcal, the grams and cups, and the per-meal split on screen. The 0.8 factor is the multiplier veterinary nutritionists use for supervised weight loss: it feeds about 80% of the target weight's resting requirement, and it is meant to be confirmed by your vet, not chosen instead of them."
+    },
+    {
+      "id": "weight-loss-steps",
+      "title": "Three steps: set the target weight, choose vet supervision, read the bag's calories",
+      "body": "The whole reducing plan fits the three inputs the calculator already asks for.",
+      "steps": [
+        {
+          "title": "Set the target weight.",
+          "body": "Enter your dog's current weight and press the weight-loss preset, or type the target your vet gave you straight into the weight field. The preset uses 80% of the current weight as a first target; your vet may aim lower for a dog with more to lose."
+        },
+        {
+          "title": "Choose the vet-supervision weight-loss factor.",
+          "body": "The preset selects the 0.8 factor — the weight-loss multiplier. It stands for a plan your vet supervises: weighed food, regular weigh-ins, and an adjustment whenever the pace is off."
+        },
+        {
+          "title": "Read the bag's calories.",
+          "body": "Find kcal per cup (or kcal per kg) on the bag's feeding chart or guaranteed analysis and enter your own number. Weight-loss rations are small enough that a 10% calorie error moves the daily grams noticeably."
+        }
+      ]
+    },
+    {
+      "id": "weight-loss-example",
+      "title": "Example: feeding a 10 kg dog down to 9 kg",
+      "body": "Take a 10 kg dog whose vet agrees 9 kg is the first target. The calculator works from the target weight: the resting energy requirement (RER) at 9 kg is 70 × 9^0.75 ≈ 364 kcal, and the 0.8 weight-loss factor brings the daily ration to about 291 kcal. With a typical dry food at 400 kcal per cup (about 100 g per cup) that is roughly 0.73 cups — about 73 grams — a day, split into two meals of about 36 g (0.36 cups) each. Press the preset with 10 kg in the weight field and the readout shows exactly these numbers for your bag's calories.",
+      "table": {
+        "caption": "Worked example — 10 kg dog, first target 9 kg, dry food at 400 kcal per cup",
+        "columns": [
+          "Quantity",
+          "Value"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Current weight",
+              "10 kg"
+            ]
+          },
+          {
+            "cells": [
+              "Target weight (preset: current × 0.8, vet-set)",
+              "9 kg"
+            ]
+          },
+          {
+            "cells": [
+              "RER at target weight: 70 × 9^0.75",
+              "≈ 364 kcal/day"
+            ]
+          },
+          {
+            "cells": [
+              "Weight-loss ration (× 0.8, vet-supervised)",
+              "≈ 291 kcal/day"
+            ]
+          },
+          {
+            "cells": [
+              "At 400 kcal per cup",
+              "≈ 0.73 cups/day"
+            ]
+          },
+          {
+            "cells": [
+              "Same ration in grams (≈ 100 g per cup)",
+              "≈ 73 g/day"
+            ]
+          },
+          {
+            "cells": [
+              "Meal split (2 meals)",
+              "≈ 36 g / 0.36 cups per meal"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "weight-loss-why-target",
+      "title": "Why the target weight, not today's weight",
+      "body": "Feeding the current weight of an overweight dog feeds the weight you are trying to lose. Resting energy requirement scales with metabolic mass, so a 10 kg dog eating a 10 kg ration stays a 10 kg dog — it is the 9 kg ration that moves the scale. Every maintenance chart hides this choice; the weight-loss preset makes the target explicit, and it is the same arithmetic your vet uses when they write a reducing plan."
+    },
+    {
+      "id": "weight-loss-pace",
+      "title": "Weight-loss pace and recheck points",
+      "body": "A plan is judged by its pace, not by the bowl.",
+      "items": [
+        {
+          "title": "A safe pace is about 1–2% of body weight per week.",
+          "body": "For a 10 kg dog that is roughly 100–200 g a week. Faster loss risks muscle and nutrient shortfalls; no loss for two to three weeks means the ration needs adjusting, not abandoning."
+        },
+        {
+          "title": "Weigh your dog every two weeks.",
+          "body": "Same scale, same time of day, logged next to the grams of food. The trend matters more than any single weigh-in."
+        },
+        {
+          "title": "Recheck with your vet at 4–6 weeks and at each target.",
+          "body": "The vet confirms the pace, re-checks the target — most dogs need it lowered once the first target is reached — and screens for causes of a stalled plan, such as hypothyroidism."
+        }
+      ]
+    },
+    {
+      "id": "weight-loss-vs-bag",
+      "title": "How this differs from the bag's feeding chart",
+      "body": "A bag chart has one column per weight range and one assumption: a neutered adult at maintenance. It cannot know your dog is reducing, your vet's target, or that your treats come out of the same budget. The weight-loss preset computes from the target weight and the 0.8 supervised factor, in your bag's calories, and shows the meal split. Use the chart for the bag's own numbers and the preset for the reducing plan — and where the two disagree, the plan built from your dog's target and your vet's sign-off wins."
+    },
+    {
+      "id": "weight-loss-faq",
+      "title": "Weight-loss feeding FAQ",
+      "body": "The questions owners ask most about feeding an overweight dog.",
+      "items": [
+        {
+          "title": "How much should my overweight dog eat to lose weight safely?",
+          "body": "A vet-supervised reducing ration — in practice the target-weight RER × 0.8. For the 10 kg → 9 kg example above that is about 291 kcal a day, with treats kept inside the total, usually under 10% of it."
+        },
+        {
+          "title": "Is 0.8 × RER right for every overweight dog?",
+          "body": "It is the standard starting point for supervised loss, but dogs on low-calorie weight-loss diets, seniors, and dogs with medical conditions often need a different figure. Your vet sets it and adjusts it."
+        },
+        {
+          "title": "How long does a weight-loss plan take?",
+          "body": "At 1–2% of body weight a week, a dog going from 10 kg to 9 kg reaches the first target in roughly 5–10 weeks, then is re-targeted. Most plans run several months across two or three targets."
+        },
+        {
+          "title": "Can I just feed less of the normal food?",
+          "body": "Sometimes, with the vet's blessing — but weight-loss diets add protein and fibre so a hungry dog keeps muscle and stays satisfied. The calculator handles either bag: enter its kcal per cup or per kg."
+        }
+      ]
     }
   ],
   "faq": [
@@ -103,7 +240,7 @@
         "name": "Dog Food Calculator",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
-        "dateModified": "2026-12-10",
+        "dateModified": "2026-12-12",
         "description": "Free browser-based calculator that converts a dog's ideal weight, activity level and food label calories into daily grams and cups per meal.",
         "offers": {
           "@type": "Offer",

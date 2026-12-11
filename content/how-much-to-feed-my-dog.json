@@ -121,6 +121,77 @@
       }
     },
     {
+      "id": "cups-per-day-quick",
+      "title": "Quick reference: cups per day by weight (at 400 kcal per cup)",
+      "body": "This table turns the RER chart above into everyday measures. It assumes a neutered adult dog — the ×1.6 line of the chart — eating a dry food at 400 kcal per cup, about 100 g per cup: the same defaults the [home calculator](/) opens with. Find the ideal weight, read across, and if your dog or your bag differs from those assumptions, [re-compute with your own numbers](/) before you fill the bowl.",
+      "table": {
+        "caption": "Neutered adult dog (×1.6), dry food at 400 kcal per cup ≈ 100 g per cup",
+        "columns": [
+          "Ideal weight",
+          "Daily kcal",
+          "Cups per day",
+          "Grams per day"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "5 kg",
+              "≈ 374 kcal",
+              "0.94 cups",
+              "94 g"
+            ]
+          },
+          {
+            "cells": [
+              "10 kg",
+              "≈ 630 kcal",
+              "1.57 cups",
+              "158 g"
+            ]
+          },
+          {
+            "cells": [
+              "20 kg",
+              "≈ 1059 kcal",
+              "2.65 cups",
+              "265 g"
+            ]
+          },
+          {
+            "cells": [
+              "30 kg",
+              "≈ 1436 kcal",
+              "3.59 cups",
+              "359 g"
+            ]
+          },
+          {
+            "cells": [
+              "40 kg",
+              "≈ 1781 kcal",
+              "4.45 cups",
+              "445 g"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cups-conversion",
+      "title": "Your bag isn't 400? One-step conversion",
+      "body": "Daily kcal ÷ your bag's kcal per cup = cups per day. A dog who needs 630 kcal a day eats 630 ÷ 350 ≈ 1.8 cups of a 350 kcal-per-cup food, and 630 ÷ 425 ≈ 1.5 cups of a 425 one — same dog, different cups. Enter your bag's number in the [home calculator](/) and it does this conversion, plus the grams, for you."
+    },
+    {
+      "id": "grams-vs-cups",
+      "title": "Why weighing grams beats measuring cups",
+      "body": "A \"cup\" of kibble can weigh anywhere from about 80 to 120 g depending on kibble shape and how full you scoop — a swing of a third of the ration on a small dog. Grams do not swing: the same 70 g ration is 70 g whoever scoops it, which is why the [home calculator](/) leads in grams and shows cups as the conversion. A $10 kitchen scale on the counter does more for portion accuracy than any chart."
+    },
+    {
+      "id": "quick-ref-mismatch",
+      "title": "When the quick table and the calculator disagree",
+      "body": "Check three things before distrusting either. The weight: match the dog's ideal weight, not today's. The bag: the table is fixed at 400 kcal per cup, the [home calculator](/) uses yours. The life stage: the table is a neutered adult, while the calculator carries the weight-loss (×0.8), intact (×1.8), active (×2.0) and working (×3.0) lines of the chart above. The calculator's answer is the one built from your dog and your bag, so [let it win](/) and treat the table as the quick sanity check."
+    },
+    {
       "id": "feeding-by-age",
       "title": "How age changes the answer",
       "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect.",
