@@ -284,11 +284,13 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
     const a = document.createElement("a");
     a.href = url;
     a.download = `${CAPABILITY[mode]}-plan.csv`;
+    // Report before the click: the beacon is queued first, so the download
+    // is always in the event log even if the click is interrupted.
+    track("export", { tool: CAPABILITY[mode], format: "csv" });
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    track("export", { tool: CAPABILITY[mode], format: "csv" });
   };
 
   return (
