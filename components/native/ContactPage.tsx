@@ -5,8 +5,15 @@ import { InlineText, ProseSections } from "./PageSections";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { useState } from "react";
+import { uiStringsFor } from "../../lib/ui-strings";
+
+const formatDate = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+};
 
 export default function ContactPage({ content, config }: NativeRouteProps) {
+  const strings = uiStringsFor("en");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -49,6 +56,13 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         <div className="wrap page-lead">
           <h1>{content.h1}</h1>
           <p className="lede"><InlineText text={content.heroText} as="span" /></p>
+          {content.lastUpdated ? (
+            <p className="last-updated">
+              <time dateTime={content.lastUpdated}>
+                {strings.lastUpdated}: {formatDate(content.lastUpdated)}
+              </time>
+            </p>
+          ) : null}
         </div>
         <div className="wrap contact-grid">
           <form
