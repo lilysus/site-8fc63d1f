@@ -370,7 +370,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
           )}
 
           {(mode === "adult" || mode === "raw") && (
-            <Field label={strings.dogActivity}>
+            <Field label={strings.dogActivity} hidden={mode === "adult" && !moreOpen}>
               <select value={factor} onChange={(e) => setFactor(e.target.value)} aria-label={strings.dogActivity} name={`${prefix}-activity`} data-tool-input={`${prefix}-activity`}>
                 {(mode === "adult" ? ACTIVITY_OPTIONS : RAW_ACTIVITY_OPTIONS).map((o) => (
                   <option key={o.key} value={String(o.value)}>
@@ -392,7 +392,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
                   ))}
                 </select>
               </Field>
-              <Field label={strings.catLifestyle}>
+              <Field label={strings.catLifestyle} hidden={!moreOpen}>
                 <select value={space} onChange={(e) => setSpace(e.target.value)} aria-label={strings.catLifestyle} name="cat-space" data-tool-input="cat-space">
                   <option value="1.0">{strings.indoor}</option>
                   <option value="1.2">{strings.outdoor}</option>
@@ -419,7 +419,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
               <input inputMode="numeric" value={density} onChange={(e) => setDensity(e.target.value)} name="raw-density" data-tool-input="raw-density" aria-label={strings.rawDensity} />
             </Field>
           ) : (
-            <Field label={strings.energyUnit} hidden={mode === "adult" && !moreOpen}>
+            <Field label={strings.energyUnit} hidden={!moreOpen}>
               <select
                 value={energyUnit}
                 onChange={(e) => setEnergyUnit(e.target.value as EnergyUnit)}
@@ -432,12 +432,12 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
             </Field>
           )}
           {mode !== "raw" && energyUnit === "kcal/kg" && (
-            <Field label={strings.cupWeight} hint={strings.cupWeightHint} hidden={mode === "adult" && !moreOpen}>
+            <Field label={strings.cupWeight} hint={strings.cupWeightHint} hidden={!moreOpen}>
               <input inputMode="numeric" value={cupGrams} onChange={(e) => setCupGrams(e.target.value)} name={`${prefix}-cup-size`} data-tool-input={`${prefix}-cup-size`} aria-label={strings.cupWeight} />
             </Field>
           )}
           {mode !== "raw" && (
-            <Field label={strings.meals} hidden={mode === "adult" && !moreOpen}>
+            <Field label={strings.meals} hidden={!moreOpen}>
               <select value={meals} onChange={(e) => setMeals(e.target.value)} aria-label={strings.meals} name={`${prefix}-meals`} data-tool-input={`${prefix}-meals`}>
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <option key={n} value={String(n)}>
@@ -472,7 +472,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
               {strings.weightLossPreset}
             </button>
           )}
-          {mode === "adult" && (
+          {mode !== "raw" && (
             <button type="button" className="more-options" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>
               {strings.moreOptions}
             </button>
