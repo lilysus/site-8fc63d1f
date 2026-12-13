@@ -63,6 +63,11 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
 .capability-actions{display:grid;gap:10px;margin-top:10px;}
 .capability-actions .btn-primary{margin-top:0;}
 .capability-actions .chip{width:100%;}
+/* Quiet folded-settings toggle (More options): a quiet link-styled control,
+   never a second accent button. */
+.more-options{justify-self:start;background:transparent;border:none;padding:2px 0;font:inherit;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+.more-options:hover{filter:brightness(1.08);}
+.more-options:focus-visible{outline:2.5px solid var(--text);outline-offset:2px;}
 /* Tool page lede below the tool (first-screen-text): styled like the
    page-lead lede it moved from. */
 .tool-band .lede{font-size:18px;margin:0 0 12px;max-width:60ch;}
