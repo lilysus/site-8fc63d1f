@@ -1,4 +1,5 @@
 {
+  "lastUpdated": "2026-12-13",
   "title": "Terms of Use | Dog Food Calculator",
   "description": "Terms for using the Dog Food Calculator: what the resting energy requirement and maintenance formulas estimate, and what this free feeding tool does not replace.",
   "h1": "Terms of use",
@@ -56,6 +57,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Use",
-    "url": "https://site.example/terms/"
+    "url": "https://site.example/terms/",
+    "dateModified": "2026-12-13"
   }
 }
