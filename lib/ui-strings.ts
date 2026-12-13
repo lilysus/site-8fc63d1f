@@ -48,6 +48,7 @@ export type FeedingStrings = {
   // action
   calculate: string;
   recalculate: string;
+  moreOptions: string;
   // errors
   errorWeight: string;
   errorEnergy: string;
@@ -126,6 +127,7 @@ const en: FeedingStrings = {
   toolRaw: "Raw ratio calculator",
   calculate: "Calculate daily portions",
   recalculate: "Recalculate portions",
+  moreOptions: "More options",
   errorWeight: "Enter an ideal weight above zero",
   errorEnergy: "Enter the food energy from the bag label",
   errorAge: "Enter your puppy's age in months",

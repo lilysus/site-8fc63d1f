@@ -75,6 +75,11 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
   const [cupGrams, setCupGrams] = useState("100");
   const [meals, setMeals] = useState("2");
   const [days, setDays] = useState("7");
+  // P5/P23: on the adult (home) tool the advanced settings fold behind one
+  // "More options" toggle so the first screen keeps six decisions. The folded
+  // fields stay in the DOM (hidden attribute), so acceptance samples still
+  // apply and no default changes.
+  const [moreOpen, setMoreOpen] = useState(false);
   const [model, setModel] = useState<RawModel>("pmr");
   const [density, setDensity] = useState("1500");
   const [result, setResult] = useState<Result | null>(null);
@@ -414,7 +419,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
               <input inputMode="numeric" value={density} onChange={(e) => setDensity(e.target.value)} name="raw-density" data-tool-input="raw-density" aria-label={strings.rawDensity} />
             </Field>
           ) : (
-            <Field label={strings.energyUnit}>
+            <Field label={strings.energyUnit} hidden={mode === "adult" && !moreOpen}>
               <select
                 value={energyUnit}
                 onChange={(e) => setEnergyUnit(e.target.value as EnergyUnit)}
@@ -427,12 +432,12 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
             </Field>
           )}
           {mode !== "raw" && energyUnit === "kcal/kg" && (
-            <Field label={strings.cupWeight} hint={strings.cupWeightHint}>
+            <Field label={strings.cupWeight} hint={strings.cupWeightHint} hidden={mode === "adult" && !moreOpen}>
               <input inputMode="numeric" value={cupGrams} onChange={(e) => setCupGrams(e.target.value)} name={`${prefix}-cup-size`} data-tool-input={`${prefix}-cup-size`} aria-label={strings.cupWeight} />
             </Field>
           )}
           {mode !== "raw" && (
-            <Field label={strings.meals}>
+            <Field label={strings.meals} hidden={mode === "adult" && !moreOpen}>
               <select value={meals} onChange={(e) => setMeals(e.target.value)} aria-label={strings.meals} name={`${prefix}-meals`} data-tool-input={`${prefix}-meals`}>
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <option key={n} value={String(n)}>
@@ -443,7 +448,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
             </Field>
           )}
           {mode === "adult" && (
-            <Field label={strings.daysSupply}>
+            <Field label={strings.daysSupply} hidden={!moreOpen}>
               <input inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value)} name="dog-days" data-tool-input="dog-days" aria-label={strings.daysSupply} />
             </Field>
           )}
@@ -465,6 +470,11 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
               data-tool-input="dog-weight-loss-preset"
             >
               {strings.weightLossPreset}
+            </button>
+          )}
+          {mode === "adult" && (
+            <button type="button" className="more-options" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>
+              {strings.moreOptions}
             </button>
           )}
         </div>
@@ -573,12 +583,12 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
   );
 }
 
-function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+function Field({ label, hint, hidden, children }: { label: string; hint?: string; hidden?: boolean; children: ReactNode }) {
   const id = useId();
   const hintId = useId();
   const child = Children.only(children) as ReactElement<{ id?: string; "aria-describedby"?: string }>;
   return (
-    <div className="field">
+    <div className="field" hidden={hidden}>
       <label htmlFor={id}>{label}</label>
       {cloneElement(child, hint ? { id, "aria-describedby": hintId } : { id })}
       {hint && (

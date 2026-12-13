@@ -1,7 +1,7 @@
 {
   "title": "Puppy Food Calculator — Feeding by Age in Months",
   "description": "Free puppy food calculator: enter age in months and expected adult weight to get daily calories, grams and cups per meal, with a growth factor for every month. No sign-up.",
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-13",
   "h1": "Puppy food calculator",
   "heroText": "Enter your puppy's age in months and expected adult weight, and the calculator applies the right growth factor for that month of growth — daily calories, grams and cups per meal, no sign-up.",
   "ctas": [
@@ -16,34 +16,35 @@
     {
       "id": "why-not-adult",
       "title": "Why puppies can't use the adult factor",
-      "body": "Puppies are growing: their calorie needs sit far above an adult of the same weight and change quickly month by month. On the adult factor a puppy stays underfed for months and development suffers; carried on the puppy peak factor past 8 months, it is just as easy to overfeed. Puppies also have small stomachs, so the same total must be split into 3-4 meals. So a puppy takes a factor by month of age and computes resting energy from expected adult weight, rather than reusing the adult formula — which is why this page's calculator is separate from the homepage's adult calculator."
+      "body": "Puppies are growing: their calorie needs sit far above an adult of the same weight and change quickly month by month. Fed on the adult factor, a puppy stays underfed for months and development suffers; carried on the highest growth factor past 12 months, it is just as easy to overfeed. Puppies also have small stomachs, so the same total must be split into 3-4 meals. That is why this page's calculator asks for age in months and expected adult weight, steps the factor down as your puppy grows, and is separate from the homepage's adult calculator."
     },
     {
       "id": "age-table",
-      "title": "Calorie factor by month of age (2-12 months)",
-      "body": "A puppy's calorie need ≈ RER × month factor, RER = 70 × expected adult weight^0.7. The table below gives the factor range and meal count for every month from 2 to 12; the last column works it through for an expected adult weight of 20 kg (RER ≈ 570 kcal). After 12 months step down to the adult tier (neutered ×1.6, intact ×1.8). Large-breed puppies take the low end of each factor range to avoid growing too fast. The factor is a starting point; body condition and the growth curve are the real test: weigh weekly — ribs should be feelable but not visible, and visible ribs mean you are feeding too much.",
+      "title": "Feeding by month of age: 2-12 months",
+      "body": "One formula drives every row: daily calories ≈ RER × month factor, where RER = 70 × expected adult weight in kg^0.75. The calculator on this page applies three tiers of that factor — ×3.0 under 4 months, ×2.0 from 4 to 12 months, then the adult tier ×1.6 after the first birthday — and the table below returns exactly its numbers, worked through for a puppy with an expected adult weight of 20 kg (RER ≈ 662 kcal) on a 380 kcal/100 g food. The factor is a starting point; body condition and the growth curve are the real test: weigh weekly — ribs should be feelable but not visible, and visible ribs mean you are feeding too much, so step the tier down a month early.",
       "table": {
-        "caption": "Puppy feeding by month of age — factor ranges apply to RER from expected adult weight",
-        "columns": ["Age", "Meals per day", "Factor (× RER of expected adult weight)", "Daily kcal at 20 kg adult weight"],
+        "caption": "Puppy feeding by month of age — the calculator's own factors, worked at a 20 kg expected adult weight (RER ≈ 662 kcal)",
+        "columns": ["Age", "Meals per day", "Factor (× RER)", "Daily kcal at 20 kg", "Grams at 20 kg"],
         "rows": [
-          { "cells": ["2 months", "4", "×3.0", "≈1710 kcal"] },
-          { "cells": ["3 months", "4", "×2.5-3.0", "≈1425-1710 kcal"] },
-          { "cells": ["4 months", "3", "×2.0-2.5", "≈1140-1425 kcal"] },
-          { "cells": ["6 months", "3", "×1.6-2.0", "≈910-1140 kcal"] },
-          { "cells": ["9 months", "2-3", "×1.4-1.6", "≈800-910 kcal"] },
-          { "cells": ["12 months", "2", "×1.4-1.6, then the adult tier", "≈800-910 kcal"] }
+          { "cells": ["2 months", "4", "×3.0", "≈1986 kcal", "≈523 g"] },
+          { "cells": ["3 months", "4", "×3.0", "≈1986 kcal", "≈523 g"] },
+          { "cells": ["4 months", "3", "×2.0", "≈1324 kcal", "≈348 g"] },
+          { "cells": ["6 months", "3", "×2.0", "≈1324 kcal", "≈348 g"] },
+          { "cells": ["9 months", "2-3", "×2.0", "≈1324 kcal", "≈348 g"] },
+          { "cells": ["12 months", "2", "×2.0", "≈1324 kcal", "≈348 g"] },
+          { "cells": ["After 12 months", "2", "adult tier ×1.6 (intact ×1.8)", "≈1059 kcal", "≈279 g"] }
         ]
       }
     },
     {
       "id": "size-diff",
       "title": "Small-breed vs large-breed puppies",
-      "body": "Small-breed puppies (expected adult ≤10 kg) grow fast and run high metabolisms, maturing at about 10-12 months; they can take the top of the factor range, but with small stomachs keep any single meal under a third of the day's total — 4 meals is steadier — and guard against low blood sugar. Large-breed puppies (expected adult ≥25 kg) must grow slowly: growing too fast while the skeleton develops raises the risk of hip problems, so take the low end of the range, choose a large-breed puppy food (controlled calcium-to-phosphorus ratio) and stay on it until 14-18 months before switching to adult food. Medium breeds sit in between; use the table's values."
+      "body": "Small-breed puppies (expected adult ≤10 kg) grow fast and run high metabolisms, maturing at about 10-12 months; the ×2.0 tier stays right up to that point, but with small stomachs keep any single meal under a third of the day's total — 4 meals is steadier — and guard against low blood sugar. Large-breed puppies (expected adult ≥25 kg) must grow slowly: growing too fast while the skeleton develops raises the risk of hip problems, so start from the lean end of the calculator's portion — ribs feelable but not visible, never sharp — choose a large-breed puppy food (controlled calcium-to-phosphorus ratio) and stay on it until 14-18 months before switching to adult food. Medium breeds sit in between; use the table's values."
     },
     {
       "id": "example",
-      "title": "Worked example: a 3-month-old puppy with an expected adult weight of 20 kg",
-      "body": "Expected adult weight 20 kg: RER = 70 × 20^0.7 ≈ 70 × 8.14 ≈ 570 kcal. At 3 months the factor is 2.5: 570 × 2.5 ≈ 1425 kcal/day. On a 380 kcal/100 g puppy food that is about 375 g a day; at the universal cup weight of about 110 g, about 3.5 cups. Split into 4 meals of about 95 g each. Recalculate with each new month's factor: 4 months ×2.2 ≈ 1250 kcal, 6 months ×1.8 ≈ 1030 kcal — calories step down month by month as growth slows; the total changes but the meal rhythm does not: weigh every 2-4 weeks and fine-tune on body condition, ribs feelable but not visible."
+      "title": "Worked example: a 5 kg puppy at 3 months, by hand",
+      "body": "Say your puppy is 3 months old and expected to reach 5 kg as an adult. Resting energy: RER = 70 × 5^0.75 ≈ 70 × 3.34 ≈ 234 kcal. At 3 months the calculator's factor is ×3.0: 234 × 3.0 ≈ 702 kcal a day. On a 380 kcal/100 g puppy food that is about 185 g a day (702 ÷ 3.8); at about 110 g per cup, roughly 1.7 cups; split into 4 meals of about 46 g each. The factor steps down as your puppy grows: from 4 months the ×2.0 tier gives 234 × 2.0 ≈ 468 kcal — about 123 g — and after the first birthday the adult tier ×1.6 gives about 374 kcal, about 99 g. The meal rhythm does not change, only the total: weigh every 2-4 weeks and fine-tune on body condition, ribs feelable but not visible."
     },
     {
       "id": "puppy-faq",
@@ -69,7 +70,7 @@
         "name": "Puppy Food Calculator",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
-        "dateModified": "2026-12-12",
+        "dateModified": "2026-12-13",
         "description": "Free browser-based calculator that applies a month-by-month puppy growth factor to resting calories and returns daily grams and cups per meal from the food label.",
         "offers": {
           "@type": "Offer",
