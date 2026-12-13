@@ -370,7 +370,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
           )}
 
           {(mode === "adult" || mode === "raw") && (
-            <Field label={strings.dogActivity}>
+            <Field label={strings.dogActivity} hidden={mode === "adult" && !moreOpen}>
               <select value={factor} onChange={(e) => setFactor(e.target.value)} aria-label={strings.dogActivity} name={`${prefix}-activity`} data-tool-input={`${prefix}-activity`}>
                 {(mode === "adult" ? ACTIVITY_OPTIONS : RAW_ACTIVITY_OPTIONS).map((o) => (
                   <option key={o.key} value={String(o.value)}>
