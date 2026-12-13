@@ -32,9 +32,24 @@
       "body": "At the same weight, an indoor cat that sleeps by the radiator all day and an outdoor-access cat that roams and hunts do not burn the same. Indoor cats take the low end of the factor and get a watch period: if weight climbs after 4 weeks, cut 5-10 kcal a day first and observe again. Outdoor-access or very active cats take the high end. If your cat also gets wet food or freeze-dried treats, count those calories in the day's total — cat treats can easily reach 20% of daily calories, past the recommended 10% cap."
     },
     {
+      "id": "kittens",
+      "title": "Kittens: the first-year feeding plan",
+      "body": "A kitten burns roughly twice as many calories per kilogram as an adult, and its stomach holds very little — hence 4 meals a day and a food built for growth: kitten diets run about 4,200-4,800 kcal per kg, against the 3,500-4,000 of adult maintenance formulas. Up to about 4 months, feed to appetite at measured meals; from 4 months on, switch to the adult tier of portions and keep weighing every 2 weeks. Move to adult food at 10-12 months for most cats — a slow-maturing large breed such as a Maine Coon stays on kitten food closer to 15 months. The swap itself is a calorie step down: kitten food at 4,500 kcal/kg serves visibly smaller grams than an indoor adult formula at 3,600, so re-enter the new bag's energy in the calculator on the day you change."
+    },
+    {
       "id": "wet-dry",
       "title": "Wet vs dry food: converting calorie density",
       "body": "Dry food runs about 350-400 kcal per 100 g, wet food about 70-100 kcal per 100 g — the same weight of wet food carries roughly a quarter of the calories, so a 'cups' or 'cans' number cannot be copied across. The conversion is one step: read the metabolizable energy (ME) on the bag or can, convert it to kcal per 100 g, divide the day's total kcal by it and multiply by 100 for grams. A cat that needs 220 kcal a day gets about 58 g of a 380 kcal/100 g dry food; on an 80 kcal/100 g wet food, about 275 g — close to three cans. Feeding wet and dry together, just make the two add up to the day's target; no need to guess a ratio."
+    },
+    {
+      "id": "label-energy",
+      "title": "Reading a cat food label: kcal per kilogram vs per cup",
+      "body": "Cat food labels print metabolizable energy (ME) in kcal per kilogram of food, and often also per cup or per can — but the guaranteed analysis printed beside it is not energy: 32% protein and 12% fat are recipe facts, not calories, and two foods with near-identical percentages can differ by several hundred kcal/kg once fibre and ash differ. Work the label number before you feed: 4,020 kcal/kg with roughly 110 g of kibble to the cup is about 442 kcal per cup, so a 'one cup a day' habit is nearly twice a small cat's whole day. The spread across formulas is wide, too — kitten diets run about 4,200-4,800 kcal/kg, light or indoor formulas about 3,300-3,700 — so the same scoop changes meaning with every new bag. Enter the kcal per kilogram in the calculator above each time you open one."
+    },
+    {
+      "id": "hydration",
+      "title": "Water, wet food and urinary health",
+      "body": "Cats carry a desert ancestor's weak thirst drive: they drink far less per kilogram than dogs do, which makes the moisture in food matter. Wet food is about 75-80% water; dry kibble about 10%. A cat fed only dry food will drink more from the bowl, but feline water-balance studies still find a cat on wet food ends the day better hydrated overall — and chronic mild dehydration is a known contributor to feline lower urinary tract disease (FLUTD), the crystal-and-blockage risk that lands mostly on male cats. Help the water along: a wide, shallow bowl away from the food, several of them, or a fountain, since many cats prefer moving water. Calories are untouched by all of this: swapping part of the day's ration from dry to wet changes grams, not energy — the wet-dry conversion above keeps the day's total at the calculator's number."
     },
     {
       "id": "sample-result",
@@ -45,6 +60,11 @@
       "id": "senior-cats",
       "title": "Senior cats: fewer calories, not less protein",
       "body": "From about 11 years on, most cats are less active and take the 1.1 factor — but senior is not a synonym for eat less. The risk that matters is muscle: a senior cat's protein need stays at adult levels or higher, so the cut goes into total calories, never into protein quality, and a senior who loses weight quickly is losing muscle, not fat. Ageing also moves appetite from both ends — dental pain and kidney disease suppress it, an overactive thyroid raises it, which is why a hyperthyroid cat can eat more and still shrink. If a senior's weight drifts in either direction at unchanged portions, that is a vet visit, not a portion change."
+    },
+    {
+      "id": "switching-foods",
+      "title": "Switching cat foods without a hunger strike",
+      "body": "Cats learn what food is by smell early in life, and most meet a new brand with suspicion — a cat that refuses a new food twice will often refuse the bowl outright. Change over a week: roughly 25% new food for two days, half for two, three-quarters for two, then all new; a sensitive stomach or a prescription diet earns an even slower curve. Two cautions. Never introduce a new food while a cat is ill or just home from the vet — a cat that feels sick while eating a food can bond that smell to the sickness and starve itself rather than touch it again. And the swap is a calorie change: even the same 'chicken formula' can move from 3,600 to 4,100 kcal/kg between brands, so re-enter the new bag's energy in the calculator the day the new food becomes the whole ration."
     }
   ],
   "faq": [
