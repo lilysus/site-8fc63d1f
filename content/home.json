@@ -16,7 +16,17 @@
     {
       "id": "how-it-works",
       "title": "How the feeding math works",
-      "body": "The calculator starts from resting calories — RER = 70 × (ideal weight in kg)^0.75 — multiplies by a life-stage factor, then reads cups and grams off your bag's kcal-per-cup figure. The [daily feeding guide](/how-much-to-feed-my-dog/) walks each step out in full, with a worked example you can check by hand."
+      "body": "The calculator starts from resting calories — RER = 70 × (ideal weight in kg)^0.75 — multiplies by a life-stage factor, then reads cups and grams off your bag's kcal-per-cup figure. The [daily feeding guide](/how-much-to-feed-my-dog/) walks each step out in full, with a worked example you can check by hand.",
+      "table": {
+        "caption": "The four steps the calculator runs, in order",
+        "columns": ["Step", "What happens"],
+        "rows": [
+          { "cells": ["1. Resting calories (RER)", "70 × (ideal weight in kg)^0.75"] },
+          { "cells": ["2. Life-stage factor", "RER × factor gives the daily calories"] },
+          { "cells": ["3. Your bag's label", "kcal per cup read off the bag"] },
+          { "cells": ["4. Your result", "Daily grams and cups, split into the meals you serve"] }
+        ]
+      }
     },
     {
       "id": "daily-calorie-needs",
@@ -76,7 +86,17 @@
     {
       "id": "weight-loss-preset",
       "title": "Weight-loss feeding calculator (preset: target weight × 0.8)",
-      "body": "The calculator at the top of this page carries a weight-loss preset. Enter your dog's current weight, press the preset, and it fills the target-weight field with 80% of that entry — a common first target for a mildly overweight dog, editable if your vet set another number, and your current-weight entry stays exactly as you typed it — then selects the 0.8 vet-supervision feeding factor and shows the daily kcal, the grams and cups, and the per-meal split on screen. The 0.8 factor is the multiplier veterinary nutritionists use for supervised weight loss: it feeds about 80% of the target weight's resting requirement, and it is meant to be confirmed by your vet, not chosen instead of them."
+      "body": "The calculator at the top of this page carries a weight-loss preset. Enter your dog's current weight, press the preset, and it fills the target-weight field with 80% of that entry — a common first target for a mildly overweight dog, editable if your vet set another number, and your current-weight entry stays exactly as you typed it — then selects the 0.8 vet-supervision feeding factor and shows the daily kcal, the grams and cups, and the per-meal split on screen. The 0.8 factor is the multiplier veterinary nutritionists use for supervised weight loss: it feeds about 80% of the target weight's resting requirement, and it is meant to be confirmed by your vet, not chosen instead of them.",
+      "table": {
+        "caption": "What the weight-loss preset does with your entries",
+        "columns": ["You enter or press", "What the calculator does"],
+        "rows": [
+          { "cells": ["Current weight", "Your entry stays exactly as you typed it"] },
+          { "cells": ["Weight-loss preset", "Fills the target-weight field with 80% of that entry — editable if your vet set another number"] },
+          { "cells": ["Preset factor", "Selects the 0.8 vet-supervision feeding factor"] },
+          { "cells": ["Your bag's kcal per cup", "Shows daily kcal, grams, cups and the per-meal split on screen"] }
+        ]
+      }
     },
     {
       "id": "weight-loss-steps",
@@ -180,7 +200,25 @@
     {
       "id": "weight-loss-vs-bag",
       "title": "How this differs from the bag's feeding chart",
-      "body": "A bag chart has one column per weight range and one assumption: a neutered adult at maintenance. It cannot know your dog is reducing, your vet's target, or that your treats come out of the same budget. That maintenance assumption is why generic bag feeding charts overfeed many dogs: an overweight dog fed from today's weight on a maintenance chart keeps receiving the calories that hold the excess weight in place. The weight-loss preset computes from the target weight and the 0.8 supervised factor, in your bag's calories, and shows the meal split. Use the chart for the bag's own numbers and the preset for the reducing plan — and where the two disagree, the plan built from your dog's target and your vet's sign-off wins."
+      "body": "A bag chart has one column per weight range and one assumption: a neutered adult at maintenance.",
+      "items": [
+        {
+          "title": "What the chart cannot know",
+          "body": "It cannot know your dog is reducing, your vet's target, or that your treats come out of the same budget."
+        },
+        {
+          "title": "Why generic charts overfeed many dogs",
+          "body": "That maintenance assumption is why generic bag feeding charts overfeed many dogs: an overweight dog fed from today's weight on a maintenance chart keeps receiving the calories that hold the excess weight in place."
+        },
+        {
+          "title": "What the preset does instead",
+          "body": "The weight-loss preset computes from the target weight and the 0.8 supervised factor, in your bag's calories, and shows the meal split."
+        },
+        {
+          "title": "Where the two disagree",
+          "body": "Use the chart for the bag's own numbers and the preset for the reducing plan — and where the two disagree, the plan built from your dog's target and your vet's sign-off wins."
+        }
+      ]
     },
     {
       "id": "weight-loss-faq",

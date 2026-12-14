@@ -27,10 +27,19 @@ footer.site a{color:var(--text);text-decoration:underline;text-underline-offset:
 footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;max-width:72ch;}
 /* ---------- hero + tool ---------- */
 .hero{background:var(--field);}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding-top:12px;align-items:start;}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:24px;padding-top:12px;align-items:start;}
 .hero-copy h1{font-size:42px;line-height:1.08;margin:4px 0 8px;letter-spacing:-0.01em;}
-.hero-copy .lede{font-size:18px;margin:0 0 12px;max-width:46ch;}
-.tool-card{background:var(--surface);border-radius:var(--rc);padding:22px 24px;max-width:640px;}
+.hero-copy .lede{font-size:18px;margin:0 0 12px;max-width:685px;}
+/* HeroTool: h1, then the tool itself, then the lead, notes and links — the
+   tool is the page's subject on the first screen at every width. */
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;}
+.hero-copy h1{order:0;}
+.hero-copy .tool-card{order:1;}
+.hero-copy .lede{order:2;}
+.hero-copy .hero-note{order:3;}
+.hero-copy .tool-guide-link{order:4;}
+.hero-copy .last-updated{order:5;}
+.tool-card{background:var(--surface);border-radius:var(--rc);padding:22px 24px;max-width:760px;}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
 .chip{border:1.5px solid rgba(33,54,43,.35);border-radius:999px;background:var(--surface);padding:8px 18px;min-height:44px;font:inherit;font-weight:400;cursor:pointer;transition:background .15s ease,color .15s ease;}
 .chip:hover{background:#f1ead9;}
@@ -70,7 +79,7 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
 .more-options:focus-visible{outline:2.5px solid var(--text);outline-offset:2px;}
 /* Tool page lede below the tool (first-screen-text): styled like the
    page-lead lede it moved from. */
-.tool-band .lede{font-size:18px;margin:0 0 12px;max-width:60ch;}
+.tool-band .lede{font-size:18px;margin:0 0 12px;max-width:685px;}
 /* Helper text and readout annotations are set compact so the whole tool loop
    (inputs, start, result, its controls, download) fits one 1440x900 screen. */
 .field-hint{font-size:12px;line-height:1.5;color:rgba(33,54,43,.75);margin:3px 0 0;}
@@ -92,20 +101,38 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
 .hero-photo img{width:100%;height:100%;object-fit:cover;display:block;}
 .hero-photo figcaption{font-size:13px;color:var(--text);padding:10px 2px 0;}
 /* ---------- prose sections ---------- */
-.section-flow p,.section-flow li,.faq-item dd,.contact-aside p,.terms-list p{max-width:72ch;}
-main p{max-width:72ch;}
-.section-flow{max-width:72ch;}
+/* One measure for reading text and one for headings, everywhere: the cap is
+   in px so every font size lands on the same right edge. */
+.section-flow p,.section-flow li,.faq-item dd,.contact-aside p,.terms-list p{max-width:685px;}
+main p{max-width:685px;}
 .section{margin-top:44px;}
-main h2{font-size:26px;font-weight:600;line-height:1.25;margin:0 0 14px;letter-spacing:-0.01em;}
+/* Nothing sits beside a plain reading section, so its column is centred in
+   the container — no half of any screen is left empty on one side. */
+.section-flow{max-width:685px;margin:0 auto;}
+.tool-band .lede,.tool-band .tool-note{margin-left:auto;margin-right:auto;}
+#calculator.tool-block{max-width:760px;margin:0 auto;}
+main h2{font-size:26px;font-weight:600;line-height:1.25;margin:0 auto 14px;letter-spacing:-0.01em;max-width:685px;}
+.section-flow dd{max-width:685px;}
+/* A section that pairs its prose with a visual aside never leaves an empty
+   half: the aside carries the key numbers, a worked example or a diagram. */
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start;}
+.section-aside{background:#f1ead9;border-radius:var(--rk);padding:18px 20px;}
+.section-aside h3{margin:0 0 10px;font-size:17px;font-weight:700;}
+.section-aside .points{display:grid;gap:10px;margin:0;}
+.section-aside .point dd{margin:0;font-size:15px;color:rgba(33,54,43,.85);}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:24px;}}
 .section-flow ul,.section-flow ol{margin:0 0 12px;padding-left:22px;display:grid;gap:8px;}
 .section-flow dl{margin:0 0 12px;display:grid;gap:10px;}
 .section-flow dt{font-weight:700;}
 .section-flow dd{margin:0;}
-.steps li{padding-left:2px;}
+/* Steps read as cards: one numbered block per step, scannable at a glance. */
+ol.steps{list-style:none;counter-reset:step;margin:0 0 12px;padding:0;display:grid;gap:10px;}
+.steps li{counter-increment:step;position:relative;background:var(--surface);border:1px solid rgba(33,54,43,.25);border-radius:var(--rk);padding:12px 14px 12px 50px;}
+.steps li::before{content:counter(step);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
 .table-note{font-size:13px;color:rgba(33,54,43,.8);margin:8px 0 0;}
 .section-flow p{margin:0 0 12px;}
-.faq-list{display:grid;gap:10px;margin:0;}
-.faq-item summary{font-weight:700;font-size:17px;cursor:pointer;padding:8px 0;list-style:none;}
+.faq-list{display:grid;gap:10px;margin:0 auto;max-width:685px;}
+.faq-item summary{font-weight:700;font-size:17px;cursor:pointer;padding:8px 0;list-style:none;max-width:685px;}
 .faq-item summary::-webkit-details-marker{display:none;}
 .faq-item summary::before{content:"+";display:inline-block;width:1.1em;color:var(--accent,#2f6b4f);font-weight:700;}
 .faq-item details[open] summary::before{content:"–";}
@@ -120,7 +147,7 @@ main h2{font-size:26px;font-weight:600;line-height:1.25;margin:0 0 14px;letter-s
 .section-fold[open] summary::before{content:"–";}
 .section-fold[open]{padding-bottom:2px;}
 .section-flow dd p,.section-flow li p{margin:0;}
-.section-flow p,.section-flow li,.faq-item details p,.contact-aside p,.terms-list p{max-width:72ch;}
+.section-flow p,.section-flow li,.faq-item details p,.contact-aside p,.terms-list p{max-width:685px;}
 .table-box{overflow-x:auto;}
 table.plain{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;}
 table.plain th:first-child,table.plain td:first-child{white-space:nowrap;}
@@ -131,13 +158,13 @@ figure.plain img{width:100%;border-radius:12px;display:block;}
 figure.plain figcaption{font-size:13px;color:rgba(33,54,43,.8);padding-top:8px;}
 /* ---------- prose pages ---------- */
 .page-lead{padding:40px 32px 0;}
-.page-lead h1{font-size:40px;line-height:1.1;margin:0 0 10px;letter-spacing:-0.01em;}
-.page-lead .lede{font-size:18px;margin:0;max-width:60ch;}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:20px 0 0;}
+.page-lead h1{font-size:40px;line-height:1.1;margin:0 auto 10px;letter-spacing:-0.01em;max-width:685px;}
+.page-lead .lede{font-size:18px;margin:0 auto;max-width:685px;}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;margin:20px 0 0;}
 .cta-row .btn-primary{width:auto;margin-top:0;min-height:44px;display:inline-flex;align-items:center;color:#fff;}
 .cta-row .cta-secondary{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;}
 .cta-row .cta-secondary:hover{color:#0f2a1d;}
-.terms-list{list-style:none;counter-reset:clause;margin:36px 0 0;padding:0;max-width:72ch;}
+.terms-list{list-style:none;counter-reset:clause;margin:36px 0 0;padding:0;max-width:685px;}
 .terms-list li{counter-increment:clause;margin:0;}
 .terms-list li h2::before{content:counter(clause) ".\00a0";color:var(--accent);}
 .terms-list p{margin:0 0 12px;}
@@ -154,16 +181,16 @@ figure.plain figcaption{font-size:13px;color:rgba(33,54,43,.8);padding-top:8px;}
 .contact-form textarea{font:inherit;color:var(--text);background:var(--surface);border:1.5px solid rgba(33,54,43,.55);border-radius:var(--rk);padding:10px 12px;width:100%;min-height:140px;}
 .contact-form textarea:hover{border-color:rgba(33,54,43,.6);}
 .contact-form textarea:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;}
-.hero-note{font-size:13px;color:rgba(33,54,43,.8);margin:12px 0 0;max-width:60ch;}
+.hero-note{font-size:13px;color:rgba(33,54,43,.8);margin:12px 0 0;max-width:685px;}
 /* the sibling calculators band on home */
 .tool-band{padding:36px 32px 8px;}/* Page-length: the three sibling calculators fold behind one disclosure. */
 .tool-fold-head{display:flex;align-items:center;gap:12px;min-height:48px;}
-.tool-fold-head h2{margin:0;font-size:22px;font-weight:600;color:var(--accent);flex:1;}
+.tool-fold-head h2{margin:0;font-size:22px;font-weight:600;color:var(--accent);flex:1;max-width:none;}
 .tool-fold-toggle{cursor:pointer;min-height:44px;padding:8px 18px;border:1.5px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font-size:15px;font-weight:600;}
 .tool-fold-open .tool-fold-toggle{margin-bottom:20px;}
 .tool-block{margin:0 0 40px;}
 .tool-block > h3{margin:0 0 10px;font-size:22px;font-weight:600;color:var(--text);}
-.tool-note{max-width:72ch;margin:0;padding:0 0 32px;font-size:14px;color:#5B6B60;}
+.tool-note{max-width:685px;margin:0;padding:0 0 32px;font-size:14px;color:#5B6B60;}
 @media (min-width:901px){
  /* The tool band's card keeps its white surface on the page edge the wrap's
     other blocks start on: its inner text is not double-indented there. */
@@ -185,10 +212,5 @@ figure.plain figcaption{font-size:13px;color:rgba(33,54,43,.8);padding-top:8px;}
  .links[hidden]{display:none;}
  form .btn-primary{position:sticky;bottom:12px;box-shadow:0 4px 18px rgba(33,54,43,.25);}
  .hero-copy{display:flex;flex-direction:column;}
- .hero-copy h1{order:0;}
- .hero-copy .tool-card{order:1;}
- .hero-copy .lede{order:2;}
- .hero-copy .hero-note{order:3;}
- .hero-copy .last-updated{order:4;}
  html{scroll-behavior:smooth;}
 }

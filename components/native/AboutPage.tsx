@@ -4,9 +4,16 @@
 // end, the way the prose pages do it.
 import { InlineText, ProseSections } from "./PageSections";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
+const formatDate = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+};
+
 export default function AboutPage({ content, config }: NativeRouteProps) {
+  const strings = uiStringsFor("en");
   return (
     <>
       <SiteHeader config={config} />
@@ -29,6 +36,13 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
                   </a>
                 ))}
               </div>
+            ) : null}
+            {content.lastUpdated ? (
+              <p className="last-updated">
+                <time dateTime={content.lastUpdated}>
+                  {strings.lastUpdated}: {formatDate(content.lastUpdated)}
+                </time>
+              </p>
             ) : null}
           </div>
           <div className="wrap">
