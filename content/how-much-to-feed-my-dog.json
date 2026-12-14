@@ -240,7 +240,21 @@
     {
       "id": "by-food-type",
       "title": "From calories to cups: reading your food's label",
-      "body": "Somewhere on or near the guaranteed analysis panel, every complete food states its calorie content. Look for two numbers: kcal ME per kilogram and kcal ME per cup (or per can, for wet food). The per-cup figure is what you feed by; the per-kilogram figure is a useful cross-check, because the two describe the same food and should be consistent. Divide your dog's daily calorie target by the kcal per cup and the answer is cups per day. If you weigh food on a kitchen scale instead of scooping it, the same total works in grams — the calculator gives both from one entry, so whichever measure matches your scoop, the plan is the same. Dry and wet foods differ mainly in density: a cup of one is not a cup of the other, which is why the label's own numbers, not a generic chart, must be the source.",
+      "body": "Somewhere on or near the guaranteed analysis panel, every complete food states its calorie content. What to do with the two numbers it prints:",
+      "items": [
+        {
+          "title": "Find both figures",
+          "body": "kcal ME per kilogram and kcal ME per cup (or per can, for wet food). The per-cup figure is what you feed by; the per-kilogram figure is a useful cross-check, because the two describe the same food and should be consistent."
+        },
+        {
+          "title": "Divide the daily calorie target by the kcal per cup",
+          "body": "the answer is cups per day. If you weigh food on a kitchen scale instead of scooping it, the same total works in grams — the calculator gives both from one entry, so whichever measure matches your scoop, the plan is the same."
+        },
+        {
+          "title": "Trust the label's own numbers, not a generic chart",
+          "body": "dry and wet foods differ mainly in density: a cup of one is not a cup of the other, which is why the label's own numbers must be the source."
+        }
+      ],
       "image": {
         "src": "/images/how-it-works-scale.png",
         "alt": "Kitchen scale weighing out a portion",

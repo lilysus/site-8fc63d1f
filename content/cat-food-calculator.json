@@ -69,7 +69,35 @@
     {
       "id": "switching-foods",
       "title": "Switching cat foods without a hunger strike",
-      "body": "Cats learn what food is by smell early in life, and most meet a new brand with suspicion — a cat that refuses a new food twice will often refuse the bowl outright. Change over a week: roughly 25% new food for two days, half for two, three-quarters for two, then all new; a sensitive stomach or a prescription diet earns an even slower curve. Two cautions. Never introduce a new food while a cat is ill or just home from the vet — a cat that feels sick while eating a food can bond that smell to the sickness and starve itself rather than touch it again. And the swap is a calorie change: even the same 'chicken formula' can move from 3,600 to 4,100 kcal/kg between brands, so re-enter the new bag's energy in the calculator the day the new food becomes the whole ration."
+      "body": "Cats learn what food is by smell early in life, and most meet a new brand with suspicion — a cat that refuses a new food twice will often refuse the bowl outright. Change over a week, then mind two cautions:",
+      "steps": [
+        {
+          "title": "Days 1-2.",
+          "body": "Roughly 25% new food, the rest the old food."
+        },
+        {
+          "title": "Days 3-4.",
+          "body": "Half new food, half old."
+        },
+        {
+          "title": "Days 5-6.",
+          "body": "Three-quarters new food."
+        },
+        {
+          "title": "Day 7.",
+          "body": "All new. A sensitive stomach or a prescription diet earns an even slower curve."
+        }
+      ],
+      "items": [
+        {
+          "title": "Never introduce a new food while a cat is ill or just home from the vet",
+          "body": "a cat that feels sick while eating a food can bond that smell to the sickness and starve itself rather than touch it again."
+        },
+        {
+          "title": "The swap is a calorie change",
+          "body": "even the same 'chicken formula' can move from 3,600 to 4,100 kcal/kg between brands, so re-enter the new bag's energy in the calculator the day the new food becomes the whole ration."
+        }
+      ]
     },
     {
       "id": "limitations",
