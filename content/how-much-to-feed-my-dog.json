@@ -2,7 +2,7 @@
   "title": "How Much to Feed My Dog — Daily Guide by Weight & Age",
   "description": "A daily feeding guide by ideal weight, life stage and kcal per cup: the RER formula, cups and grams, worked examples — with the free calculator.",
   "h1": "How Much to Feed My Dog: A Daily Feeding Guide by Weight, Age and Calories",
-  "heroText": "The honest answer first: how much to feed your dog depends on three things — your dog's ideal body weight, its life stage, and the calorie density printed on your bag of food. Not on appetite, and not on the bag's one-size chart alone. This page walks through each of the three, shows the formula behind them, and works a full example you can check by hand before running your own dog's numbers in the calculator.",
+  "heroText": "The honest answer first: how much to feed your dog depends on three things — your dog's ideal body weight, its life stage, and the calorie density printed on your bag of food. Not on appetite, and not on the bag's one-size chart alone. This page walks through each of the three, and ends by handing your numbers to the site's dog food calculator for an item-by-item check.",
   "ctas": [
     {
       "label": "Get your dog's feeding amount",
@@ -22,108 +22,19 @@
   },
   "sections": [
     {
-      "id": "what-shapes-the-amount",
-      "title": "Three factors decide the daily amount",
-      "body": "Every reliable feeding calculation comes down to the same three inputs, in this order:",
-      "items": [
-        {
-          "title": "Ideal body weight",
-          "body": "The weight your dog should be, not necessarily the weight on today's scale. If your vet has set a target weight, that number is the one the calculation is built on."
-        },
-        {
-          "title": "Life stage",
-          "body": "Puppy, spayed or neutered adult, or a dog on a weight-management plan. The stage sets how much energy your dog burns above its bare resting need."
-        },
-        {
-          "title": "The food's calorie density",
-          "body": "Two bags can take up the same space in a bowl and carry very different calories. The kcal per cup on your specific label is what turns a calorie target into an actual scoop."
-        }
-      ]
+      "id": "target-weight-by-size",
+      "title": "Estimating target weight by size: the rule of thumb",
+      "body": "The calculation is built on the ideal weight — the weight your dog should be, not today's scale number; if your vet has set a target, that is the one. Without it, estimate from the hands and the size class: ribs you can feel but not see, a waist from above and a tuck from the side put a dog near ideal. Size classes give the ballpark — a chihuahua near 2-3 kg, a beagle 10-13, a labrador 25-34 — and the breed chart narrows it. Set the target, then let the weigh-ins below correct it."
     },
     {
-      "id": "daily-amounts-by-weight",
-      "title": "From weight to calories: the RER formula",
-      "body": "The starting point is the resting energy requirement — the calories a dog burns simply keeping itself going: RER = 70 × (ideal weight in kg)^0.75. Daily calories are that number multiplied by a life-stage factor. Notice the 0.75 exponent: a dog twice the weight does not need twice the calories, which is exactly why the wide ranges on bag charts so often overshoot for big dogs and undershoot for small ones. For a dog on a weight-loss plan, the calculation runs from the target weight instead of the current one, so the plan feeds the dog it is becoming. The calculator on the home page applies all of this in one step — you enter the weight and life stage, it does the math — and the about page lists the formulas and where their coefficients come from if you want to check the work yourself.",
-      "table": {
-        "caption": "Resting energy requirement by body weight",
-        "columns": [
-          "Dog's weight",
-          "RER (kcal per day)"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "5 kg / 11 lb",
-              "234 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-5kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://calcupaw.com/guides/resting-energy-requirement-dogs/"
-          },
-          {
-            "cells": [
-              "10 kg / 22 lb",
-              "394 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-10kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://calcupaw.com/guides/resting-energy-requirement-dogs/"
-          },
-          {
-            "cells": [
-              "20 kg / 44 lb",
-              "662 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-20kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://calcupaw.com/guides/resting-energy-requirement-dogs/"
-          },
-          {
-            "cells": [
-              "30 kg / 66 lb",
-              "897 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-30kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://calcupaw.com/guides/resting-energy-requirement-dogs/"
-          },
-          {
-            "cells": [
-              "40 kg / 88 lb",
-              "1,113 kcal"
-            ],
-            "status": "working",
-            "recordKey": "rer-40kg",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://calcupaw.com/guides/resting-energy-requirement-dogs/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-09"
-      }
+      "id": "bag-chart-reading",
+      "title": "Reading the bag's feeding chart, and converting it",
+      "body": "Every bag prints a feeding chart — rows of weight, columns of cups. It cannot know your dog's ideal weight or life stage, and it assumes one calorie density, while two bags can fill the same bowl space with very different calories. Read the row for the ideal weight as a starting range only; the kcal per cup on your specific label is what turns a calorie target into a scoop: daily kcal ÷ kcal per cup. The tables below work that at 400 kcal per cup; the calculator at your bag's number."
     },
     {
       "id": "cups-per-day-quick",
       "title": "Quick reference: cups per day by weight (at 400 kcal per cup)",
-      "body": "How many cups of dog food per day? This table turns the RER chart above into everyday measures. It assumes a neutered adult dog — the ×1.6 line of the chart — eating a dry food at 400 kcal per cup, about 100 g per cup: the same defaults the [home calculator](/) opens with. Find the ideal weight, read across, and if your dog or your bag differs from those assumptions, [re-compute with your own numbers](/) before you fill the bowl.",
+      "body": "How many cups of dog food per day? This table turns the resting-energy requirement into everyday measures. It assumes a neutered adult dog — the ×1.6 multiplier in the life-stage table below — eating a dry food at 400 kcal per cup, about 100 g per cup: the same defaults the [home calculator](/) opens with. Find the ideal weight, read across, and if your dog or your bag differs from those assumptions, [re-compute with your own numbers](/) before you fill the bowl.",
       "table": {
         "caption": "Neutered adult dog (×1.6), dry food at 400 kcal per cup ≈ 100 g per cup",
         "columns": [
@@ -245,7 +156,7 @@
     {
       "id": "quick-ref-mismatch",
       "title": "When the quick table and the calculator disagree",
-      "body": "Check three things before distrusting either. The weight: match the dog's ideal weight, not today's. The bag: the table is fixed at 400 kcal per cup, the [home calculator](/) uses yours. The life stage: the table is a neutered adult, while the calculator carries the weight-loss (×0.8), intact (×1.8), active (×2.0) and working (×3.0) lines of the chart above. The calculator's answer is the one built from your dog and your bag, so [let it win](/) and treat the table as the quick sanity check."
+      "body": "Check three things before distrusting either. The weight: match the dog's ideal weight, not today's. The bag: the table is fixed at 400 kcal per cup, the [home calculator](/) uses yours. The life stage: the table is a neutered adult, while the calculator carries the weight-loss (×0.8), intact (×1.8), active (×2.0) and working (×3.0) lines in the life-stage table below. The calculator's answer is the one built from your dog and your bag, so [let it win](/) and treat the table as the quick sanity check."
     },
     {
       "id": "feeding-by-age",
@@ -253,15 +164,53 @@
       "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect. Each row of the table at the end of this section is the exact factor the calculator on this site applies to RER.",
       "table": {
         "caption": "Life-stage multipliers used by the dog food calculator",
-        "columns": ["Life stage", "Factor × RER"],
+        "columns": [
+          "Life stage",
+          "Factor × RER"
+        ],
         "rows": [
-          { "cells": ["Puppy under 4 months (on expected adult weight)", "×3.0"] },
-          { "cells": ["Puppy 4–12 months", "×2.0"] },
-          { "cells": ["Neutered adult", "×1.6"] },
-          { "cells": ["Intact adult", "×1.8"] },
-          { "cells": ["Active adult", "×2.0"] },
-          { "cells": ["Working dog", "×3.0"] },
-          { "cells": ["Weight loss (vet-supervised, fed to ideal weight)", "×0.8"] }
+          {
+            "cells": [
+              "Puppy under 4 months (on expected adult weight)",
+              "×3.0"
+            ]
+          },
+          {
+            "cells": [
+              "Puppy 4–12 months",
+              "×2.0"
+            ]
+          },
+          {
+            "cells": [
+              "Neutered adult",
+              "×1.6"
+            ]
+          },
+          {
+            "cells": [
+              "Intact adult",
+              "×1.8"
+            ]
+          },
+          {
+            "cells": [
+              "Active adult",
+              "×2.0"
+            ]
+          },
+          {
+            "cells": [
+              "Working dog",
+              "×3.0"
+            ]
+          },
+          {
+            "cells": [
+              "Weight loss (vet-supervised, fed to ideal weight)",
+              "×0.8"
+            ]
+          }
         ]
       },
       "items": [
@@ -271,7 +220,7 @@
         },
         {
           "title": "Adults",
-          "body": "A spayed or neutered adult runs on a moderate multiplier over RER. This is the most common case, and the one the worked example below follows end to end."
+          "body": "A spayed or neutered adult runs on a moderate multiplier over RER. This is the most common case, and the preset the calculator opens with."
         },
         {
           "title": "Seniors and weight-management dogs",
@@ -292,27 +241,29 @@
       }
     },
     {
-      "id": "worked-example",
-      "title": "A worked example: 20 kg neutered adult at 350 kcal per cup",
-      "body": "Here is the whole calculation, exactly as the calculator on this site produces it — entered: a 20 kg dog, adult and neutered, eating a dry food at 350 kcal per cup.",
-      "items": [
-        {
-          "title": "Resting energy requirement",
-          "body": "RER = 70 × 20^0.75 ≈ 662 kcal per day."
-        },
-        {
-          "title": "Daily calories",
-          "body": "At the 1.6 multiplier for a neutered adult, that lands near 1,059 kcal per day."
-        },
-        {
-          "title": "Cups and grams per day",
-          "body": "1,059 ÷ 350 ≈ 3 cups of this food per day — roughly 300 grams on a kitchen scale."
-        },
-        {
-          "title": "Split by meals",
-          "body": "Feeding twice a day puts about 1½ cups in the bowl at each meal."
-        }
-      ]
+      "id": "meals-per-day",
+      "title": "Two meals a day or several small ones: laying out the day",
+      "body": "For a healthy adult, twice a day, eight to twelve hours apart, is the workable default, and the daily total splits evenly: a 2.6-cup day is about 1¼ cups per meal. Puppies need the same calories spread thinner — three to four meals until six months — and deep-chested large breeds should not take a whole day's food in one meal. Keep the pattern consistent; the weigh-ins below only mean something against a steady routine."
+    },
+    {
+      "id": "exercise-rest-days",
+      "title": "Active days and rest days: how far the amount should move",
+      "body": "Pick the factor for the week your dog usually has, not its hardest day — that is what the multiplier table above encodes: neutered companion ×1.6, genuinely active ×2.0, real job days ×3.0. Day to day the amount should barely move: feed the same ration on rest days, and on an unusually hard day add a snack of the same food rather than doubling dinner. If busy days are now most days, that is a new life stage — change the factor and re-run, don't wing it."
+    },
+    {
+      "id": "treat-quota",
+      "title": "How treats count against the daily quota",
+      "body": "Treats are part of the day's calories, not extra on top, and the cap is 10%: a dog on 630 kcal gets at most about 63 kcal of treats, and the food drops to about 567 to make room — 1.6 cups at a 350 kcal-per-cup food, instead of 1.8. Pick treats whose kcal per piece the label states, count the day's pieces, and shave the meals deliberately rather than discovering it at the next weigh-in."
+    },
+    {
+      "id": "underweight-signals",
+      "title": "When weight misses the target: the adjustment signals",
+      "body": "Give a correct calculation two to four weeks before judging it, then read the signals. Ribs sharpening, hips standing out, appetite up while weight falls: check the factor first — an intact dog fed on the neutered line is underfed by design — then step the ration up and hold it while the weigh-ins catch up. Weight still falling on a correct plan is not a feeding problem: parasites, dental pain and diabetes show up as weight loss first, so that is a vet visit. And a dog gaining on a correct ration was given the wrong ideal weight — re-set the target rather than cutting arbitrarily."
+    },
+    {
+      "id": "two-week-log",
+      "title": "Log the weight for two weeks, then recalibrate",
+      "body": "The estimate is the starting point; the scale is the correction. Weigh on the same scale, same time of day, once a week — two or three weigh-ins give the trend, one gives nothing. Hold the ration steady while you watch: past about 1-2% of body weight a week is too fast either way, and the fix is a step of roughly 10% of daily calories, held another two weeks before judging again. Write the numbers down — it is also what your vet will ask for."
     },
     {
       "id": "treats-and-adjustments",
@@ -323,6 +274,11 @@
       "id": "vet-check",
       "title": "Where the estimate ends and your vet begins",
       "body": "This guide, like the calculator, produces an estimate for healthy dogs. It is a starting point, not a diagnosis: confirm the plan with your vet, especially for puppies, seniors, dogs on a prescription diet, and any dog whose weight-loss is being supervised for a medical reason. If your dog is gaining or losing weight on a plan that was calculated correctly, that observation belongs in your next vet conversation — the numbers set the frame, and the checkups keep it honest. When you're ready, the calculator is one screen away and asks only the three questions this page covered. The same method works for cats: the [cat food calculator](/cat-food-calculator/) applies it to feline life stages, from kitten to senior."
+    },
+    {
+      "id": "verify-in-calculator",
+      "title": "Hand the result to the dog food calculator",
+      "body": "This guide taught the estimates: a target weight, cups from your bag's kcal per cup, the quota treats come out of, and the weigh-ins that recalibrate it. The dog food calculator checks each item: enter the ideal weight, pick the life stage from the table above, put in your bag's kcal per cup, and it returns the daily calories, grams and cups — split by your meal count — from the same arithmetic this page walked through. Where your estimate and the calculator disagree, take the calculator's: it is built from your exact inputs."
     }
   ],
   "faq": [
