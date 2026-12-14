@@ -20,6 +20,7 @@ export type FeedingStrings = {
   cupWeight: string;
   cupWeightHint: string;
   weightHint: string;
+  catWeightHint: string;
   puppyWeightHint: string;
   energyHint: string;
   // dog mode
@@ -66,6 +67,7 @@ export type FeedingStrings = {
   portionBarLabel: string;
   treats: string;
   disclaimer: string;
+  catDisclaimer: string;
   puppyDisclaimer: string;
   rawDisclaimer: string;
   hintEnergyUnusual: string;
@@ -104,6 +106,7 @@ const en: FeedingStrings = {
   cupWeight: "One cup weighs (g)",
   cupWeightHint: "Most dry foods: 90–120 g per cup",
   weightHint: "Assumed a typical adult dog — change it to yours.",
+  catWeightHint: "Assumed a typical adult cat — change it to yours.",
   puppyWeightHint: "Assumed a medium-size dog — change it to your puppy's expected adult weight.",
   energyHint: "Assumed a typical dry food, 400 kcal/cup — copy yours from the bag.",
   dogActivity: "Activity level",
@@ -143,6 +146,7 @@ const en: FeedingStrings = {
   portionBarLabel: "Per-meal portions",
   treats: "Treats stay under a tenth of these calories.",
   disclaimer: "An estimate for healthy adult dogs, not veterinary advice. Nothing you enter leaves your browser.",
+  catDisclaimer: "An estimate for healthy adult cats, not veterinary advice. Nothing you enter leaves your browser.",
   puppyDisclaimer: "Puppies grow fast — re-run this as they gain weight. Not veterinary advice; nothing you enter leaves your browser.",
   rawDisclaimer: "Raw diets need complete ratios and safe handling — discuss the plan with your vet. Nothing you enter leaves your browser.",
   hintEnergyUnusual: "Most dry foods sit between 3,000 and 4,500 kcal/kg (about 300–500 kcal per cup). Your number is outside that band — double-check the label.",
