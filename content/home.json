@@ -16,22 +16,45 @@
     {
       "id": "how-it-works",
       "title": "How the feeding math works",
-      "body": "The calculator starts from resting calories — RER = 70 × (ideal weight in kg)^0.75 — multiplies by a life-stage factor, then reads cups and grams off your bag's kcal-per-cup figure. The [daily feeding guide](/how-much-to-feed-my-dog/) walks each step out in full, with a worked example you can check by hand.",
+      "body": "The calculator starts from resting calories — RER = 70 × (ideal weight in kg)^0.75 — multiplies by a life-stage factor, then reads cups and grams off your bag's kcal-per-cup figure. The [daily feeding guide](/how-much-to-feed-my-dog/) walks each step out in full, then hands your numbers to the dog food calculator to check.",
       "table": {
         "caption": "The four steps the calculator runs, in order",
-        "columns": ["Step", "What happens"],
+        "columns": [
+          "Step",
+          "What happens"
+        ],
         "rows": [
-          { "cells": ["1. Resting calories (RER)", "70 × (ideal weight in kg)^0.75"] },
-          { "cells": ["2. Life-stage factor", "RER × factor gives the daily calories"] },
-          { "cells": ["3. Your bag's label", "kcal per cup read off the bag"] },
-          { "cells": ["4. Your result", "Daily grams and cups, split into the meals you serve"] }
+          {
+            "cells": [
+              "1. Resting calories (RER)",
+              "70 × (ideal weight in kg)^0.75"
+            ]
+          },
+          {
+            "cells": [
+              "2. Life-stage factor",
+              "RER × factor gives the daily calories"
+            ]
+          },
+          {
+            "cells": [
+              "3. Your bag's label",
+              "kcal per cup read off the bag"
+            ]
+          },
+          {
+            "cells": [
+              "4. Your result",
+              "Daily grams and cups, split into the meals you serve"
+            ]
+          }
         ]
       }
     },
     {
       "id": "daily-calorie-needs",
       "title": "Daily calorie needs, worked out",
-      "body": "RER times the activity factor gives the calories that hold your dog steady — the calculator picks the factor from the activity level you choose, so a couch companion and a weekend hiker at the same weight get different numbers. The [guide's RER table](/how-much-to-feed-my-dog/#daily-amounts-by-weight) lists resting calories for every weight from 5 kg to 40 kg."
+      "body": "RER times the activity factor gives the calories that hold your dog steady — the calculator picks the factor from the activity level you choose, so a couch companion and a weekend hiker at the same weight get different numbers. The [about page](/about/) lists the formulas and factors behind the arithmetic."
     },
     {
       "id": "raw-dog-food",
@@ -89,12 +112,35 @@
       "body": "The calculator at the top of this page carries a weight-loss preset. Enter your dog's current weight, press the preset, and it fills the target-weight field with 80% of that entry — a common first target for a mildly overweight dog, editable if your vet set another number, and your current-weight entry stays exactly as you typed it — then selects the 0.8 vet-supervision feeding factor and shows the daily kcal, the grams and cups, and the per-meal split on screen. The 0.8 factor is the multiplier veterinary nutritionists use for supervised weight loss: it feeds about 80% of the target weight's resting requirement, and it is meant to be confirmed by your vet, not chosen instead of them.",
       "table": {
         "caption": "What the weight-loss preset does with your entries",
-        "columns": ["You enter or press", "What the calculator does"],
+        "columns": [
+          "You enter or press",
+          "What the calculator does"
+        ],
         "rows": [
-          { "cells": ["Current weight", "Your entry stays exactly as you typed it"] },
-          { "cells": ["Weight-loss preset", "Fills the target-weight field with 80% of that entry — editable if your vet set another number"] },
-          { "cells": ["Preset factor", "Selects the 0.8 vet-supervision feeding factor"] },
-          { "cells": ["Your bag's kcal per cup", "Shows daily kcal, grams, cups and the per-meal split on screen"] }
+          {
+            "cells": [
+              "Current weight",
+              "Your entry stays exactly as you typed it"
+            ]
+          },
+          {
+            "cells": [
+              "Weight-loss preset",
+              "Fills the target-weight field with 80% of that entry — editable if your vet set another number"
+            ]
+          },
+          {
+            "cells": [
+              "Preset factor",
+              "Selects the 0.8 vet-supervision feeding factor"
+            ]
+          },
+          {
+            "cells": [
+              "Your bag's kcal per cup",
+              "Shows daily kcal, grams, cups and the per-meal split on screen"
+            ]
+          }
         ]
       }
     },
