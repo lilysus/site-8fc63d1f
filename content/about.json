@@ -56,7 +56,34 @@
           "title": "Grams from the label",
           "body": "Daily kcal ÷ the food's kcal per kg (×1,000 for grams), or ÷ kcal per cup for cups. Nothing else enters the result."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The two formulas, in order",
+        "columns": [
+          "Step",
+          "Formula or example"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Resting energy requirement (RER)",
+              "70 × (ideal weight in kg)^0.75 — the energy a healthy dog burns at complete rest"
+            ]
+          },
+          {
+            "cells": [
+              "Daily calories (MER)",
+              "RER × your activity multiplier — a 10 kg dog at the neutered-adult level: RER ≈ 394 kcal, MER ≈ 630 kcal per day"
+            ]
+          },
+          {
+            "cells": [
+              "Grams from the label",
+              "Daily kcal ÷ the food's kcal per kg (×1,000 for grams), or ÷ kcal per cup for cups"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "what-it-recommends",
@@ -88,7 +115,46 @@
     {
       "id": "what-a-result-gives",
       "title": "What one result card gives you",
-      "body": "The result shows the resting energy requirement (RER = 70 × body weight in kg^0.75), the daily calories after the life-stage multiplier is applied, the daily amount in both cups and grams, and how much of that goes into each meal based on how many times a day you feed. The card always carries the estimate's disclaimer and a note to confirm the plan with your vet, so the limits are visible where the numbers are."
+      "body": "The result shows the resting energy requirement (RER = 70 × body weight in kg^0.75), the daily calories after the life-stage multiplier is applied, the daily amount in both cups and grams, and how much of that goes into each meal based on how many times a day you feed. The card always carries the estimate's disclaimer and a note to confirm the plan with your vet, so the limits are visible where the numbers are.",
+      "table": {
+        "caption": "One result card, line by line",
+        "columns": [
+          "What it shows",
+          "What it is"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Resting energy requirement",
+              "RER = 70 × body weight in kg^0.75"
+            ]
+          },
+          {
+            "cells": [
+              "Daily calories",
+              "After the life-stage multiplier is applied"
+            ]
+          },
+          {
+            "cells": [
+              "Daily amount",
+              "In both cups and grams"
+            ]
+          },
+          {
+            "cells": [
+              "Per-meal split",
+              "Based on how many times a day you feed"
+            ]
+          },
+          {
+            "cells": [
+              "Disclaimer and vet note",
+              "Always on the card, so the limits are visible where the numbers are"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "what-it-does-not",

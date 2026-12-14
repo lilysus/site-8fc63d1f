@@ -24,27 +24,149 @@
       "body": "One formula drives every row: daily calories ≈ RER × month factor, where RER = 70 × expected adult weight in kg^0.75. The calculator on this page applies three tiers of that factor — ×3.0 under 4 months, ×2.0 from 4 to 12 months, then the adult tier ×1.6 after the first birthday — and the table below returns exactly its numbers, worked through for a puppy with an expected adult weight of 20 kg (RER ≈ 662 kcal) on a 380 kcal/100 g food. The factor is a starting point; body condition and the growth curve are the real test: weigh weekly — ribs should be feelable but not visible, and visible ribs mean you are feeding too much, so step the tier down a month early.",
       "table": {
         "caption": "Puppy feeding by month of age — the calculator's own factors, worked at a 20 kg expected adult weight (RER ≈ 662 kcal)",
-        "columns": ["Age", "Meals per day", "Factor (× RER)", "Daily kcal at 20 kg", "Grams at 20 kg"],
+        "columns": [
+          "Age",
+          "Meals per day",
+          "Factor (× RER)",
+          "Daily kcal at 20 kg",
+          "Grams at 20 kg"
+        ],
         "rows": [
-          { "cells": ["2 months", "4", "×3.0", "≈1986 kcal", "≈523 g"] },
-          { "cells": ["3 months", "4", "×3.0", "≈1986 kcal", "≈523 g"] },
-          { "cells": ["4 months", "3", "×2.0", "≈1324 kcal", "≈348 g"] },
-          { "cells": ["6 months", "3", "×2.0", "≈1324 kcal", "≈348 g"] },
-          { "cells": ["9 months", "2-3", "×2.0", "≈1324 kcal", "≈348 g"] },
-          { "cells": ["12 months", "2", "×2.0", "≈1324 kcal", "≈348 g"] },
-          { "cells": ["After 12 months", "2", "adult tier ×1.6 (intact ×1.8)", "≈1059 kcal", "≈279 g"] }
+          {
+            "cells": [
+              "2 months",
+              "4",
+              "×3.0",
+              "≈1986 kcal",
+              "≈523 g"
+            ]
+          },
+          {
+            "cells": [
+              "3 months",
+              "4",
+              "×3.0",
+              "≈1986 kcal",
+              "≈523 g"
+            ]
+          },
+          {
+            "cells": [
+              "4 months",
+              "3",
+              "×2.0",
+              "≈1324 kcal",
+              "≈348 g"
+            ]
+          },
+          {
+            "cells": [
+              "6 months",
+              "3",
+              "×2.0",
+              "≈1324 kcal",
+              "≈348 g"
+            ]
+          },
+          {
+            "cells": [
+              "9 months",
+              "2-3",
+              "×2.0",
+              "≈1324 kcal",
+              "≈348 g"
+            ]
+          },
+          {
+            "cells": [
+              "12 months",
+              "2",
+              "×2.0",
+              "≈1324 kcal",
+              "≈348 g"
+            ]
+          },
+          {
+            "cells": [
+              "After 12 months",
+              "2",
+              "adult tier ×1.6 (intact ×1.8)",
+              "≈1059 kcal",
+              "≈279 g"
+            ]
+          }
         ]
       }
     },
     {
       "id": "size-diff",
       "title": "Small-breed vs large-breed puppies",
-      "body": "Small-breed puppies (expected adult ≤10 kg) grow fast and run high metabolisms, maturing at about 10-12 months; the ×2.0 tier stays right up to that point, but with small stomachs keep any single meal under a third of the day's total — 4 meals is steadier — and guard against low blood sugar. Large-breed puppies (expected adult ≥25 kg) must grow slowly: growing too fast while the skeleton develops raises the risk of hip problems, so start from the lean end of the calculator's portion — ribs feelable but not visible, never sharp — choose a large-breed puppy food (controlled calcium-to-phosphorus ratio) and stay on it until 14-18 months before switching to adult food. Medium breeds sit in between; use the table's values."
+      "body": "Small-breed puppies (expected adult ≤10 kg) grow fast and run high metabolisms, maturing at about 10-12 months; the ×2.0 tier stays right up to that point, but with small stomachs keep any single meal under a third of the day's total — 4 meals is steadier — and guard against low blood sugar. Large-breed puppies (expected adult ≥25 kg) must grow slowly: growing too fast while the skeleton develops raises the risk of hip problems, so start from the lean end of the calculator's portion — ribs feelable but not visible, never sharp — choose a large-breed puppy food (controlled calcium-to-phosphorus ratio) and stay on it until 14-18 months before switching to adult food. Medium breeds sit in between; use the table's values.",
+      "table": {
+        "caption": "Feeding by expected adult size",
+        "columns": [
+          "Expected adult size",
+          "How to feed it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Small breed (≤ 10 kg)",
+              "Fast growth, high metabolism, mature at about 10–12 months: ×2.0 tier to that point, 4 meals with any single meal under a third of the day's total, guarding against low blood sugar"
+            ]
+          },
+          {
+            "cells": [
+              "Medium breed",
+              "Sits in between — use the month table's values"
+            ]
+          },
+          {
+            "cells": [
+              "Large breed (≥ 25 kg)",
+              "Grow slowly — fast growth raises hip risk: lean end of the portion (ribs feelable, never sharp), a large-breed food with a controlled calcium-to-phosphorus ratio, adult food at 14–18 months"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "puppy-label",
       "title": "Reading a puppy food label: why puppy formulas run hotter",
-      "body": "Puppy formulas run hotter than adult food on purpose: growth diets typically print 4,000-4,500 kcal per kilogram against the 3,500-3,800 of adult maintenance, because every calorie has to fund bone, muscle and brain on a small stomach. Check the nutritional adequacy statement on the bag: it should name growth, or all life stages — a statement for adult maintenance alone is not a puppy food, whatever the front of the bag says. For a large-breed puppy the statement should go further and name large size, meaning the calcium-to-phosphorus ratio is held in the narrow window a large-breed skeleton needs, and DHA should appear in any puppy diet for brain and eye development. Hotter energy also means smaller grams than you would serve of an adult food at the same calories — enter the puppy bag's own kcal per kilogram in the calculator rather than reusing an adult food's number."
+      "body": "Puppy formulas run hotter than adult food on purpose: growth diets typically print 4,000-4,500 kcal per kilogram against the 3,500-3,800 of adult maintenance, because every calorie has to fund bone, muscle and brain on a small stomach. Check the nutritional adequacy statement on the bag: it should name growth, or all life stages — a statement for adult maintenance alone is not a puppy food, whatever the front of the bag says. For a large-breed puppy the statement should go further and name large size, meaning the calcium-to-phosphorus ratio is held in the narrow window a large-breed skeleton needs, and DHA should appear in any puppy diet for brain and eye development. Hotter energy also means smaller grams than you would serve of an adult food at the same calories — enter the puppy bag's own kcal per kilogram in the calculator rather than reusing an adult food's number.",
+      "table": {
+        "caption": "Reading a puppy bag's label",
+        "columns": [
+          "What to look for",
+          "What it means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Energy density",
+              "Growth diets typically print 4,000–4,500 kcal per kg against the 3,500–3,800 of adult maintenance"
+            ]
+          },
+          {
+            "cells": [
+              "Nutritional adequacy statement",
+              "Should name growth or all life stages — a statement for adult maintenance alone is not a puppy food"
+            ]
+          },
+          {
+            "cells": [
+              "Large-breed statement",
+              "Names large size: the calcium-to-phosphorus ratio is held in the narrow window a large-breed skeleton needs"
+            ]
+          },
+          {
+            "cells": [
+              "DHA",
+              "Should appear in any puppy diet, for brain and eye development"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "recalculate",
@@ -54,7 +176,52 @@
     {
       "id": "example",
       "title": "Worked example: a 5 kg puppy at 3 months, by hand",
-      "body": "Say your puppy is 3 months old and expected to reach 5 kg as an adult. Resting energy: RER = 70 × 5^0.75 ≈ 70 × 3.34 ≈ 234 kcal. At 3 months the calculator's factor is ×3.0: 234 × 3.0 ≈ 702 kcal a day. On a 380 kcal/100 g puppy food that is about 185 g a day (702 ÷ 3.8); at about 110 g per cup, roughly 1.7 cups; split into 4 meals of about 46 g each. The factor steps down as your puppy grows: from 4 months the ×2.0 tier gives 234 × 2.0 ≈ 468 kcal — about 123 g — and after the first birthday the adult tier ×1.6 gives about 374 kcal, about 99 g. The meal rhythm does not change, only the total: weigh every 2-4 weeks and fine-tune on body condition, ribs feelable but not visible."
+      "body": "Say your puppy is 3 months old and expected to reach 5 kg as an adult. Resting energy: RER = 70 × 5^0.75 ≈ 70 × 3.34 ≈ 234 kcal. At 3 months the calculator's factor is ×3.0: 234 × 3.0 ≈ 702 kcal a day. On a 380 kcal/100 g puppy food that is about 185 g a day (702 ÷ 3.8); at about 110 g per cup, roughly 1.7 cups; split into 4 meals of about 46 g each. The factor steps down as your puppy grows: from 4 months the ×2.0 tier gives 234 × 2.0 ≈ 468 kcal — about 123 g — and after the first birthday the adult tier ×1.6 gives about 374 kcal, about 99 g. The meal rhythm does not change, only the total: weigh every 2-4 weeks and fine-tune on body condition, ribs feelable but not visible.",
+      "table": {
+        "caption": "Worked example — 3-month puppy, 5 kg expected adult, 380 kcal/100 g (≈110 g per cup)",
+        "columns": [
+          "Quantity",
+          "Value"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "RER at 5 kg expected adult",
+              "70 × 5^0.75 ≈ 234 kcal/day"
+            ]
+          },
+          {
+            "cells": [
+              "3 months, ×3.0 tier",
+              "≈ 702 kcal ≈ 185 g ≈ 1.7 cups a day"
+            ]
+          },
+          {
+            "cells": [
+              "Meal split (4 meals)",
+              "≈ 46 g each"
+            ]
+          },
+          {
+            "cells": [
+              "From 4 months, ×2.0 tier",
+              "≈ 468 kcal ≈ 123 g a day"
+            ]
+          },
+          {
+            "cells": [
+              "After the first birthday, ×1.6 tier",
+              "≈ 374 kcal ≈ 99 g a day"
+            ]
+          },
+          {
+            "cells": [
+              "Check-in rhythm",
+              "Weigh every 2–4 weeks; ribs feelable but not visible"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "puppy-faq",
@@ -64,7 +231,40 @@
     {
       "id": "puppy-treats",
       "title": "Treats during growth: training rewards that don't unbalance the diet",
-      "body": "Puppy months are training months, and training is paid in treats — which is exactly how a well-measured puppy ends up overfed. Keep the whole day's treat budget under 10% of daily calories, and the easiest way to hold that line is to train with the puppy's own kibble, portioned out of the day's ration before meals rather than on top of them. The cap matters more for a puppy than an adult, because a puppy food is engineered as a whole: calcium, phosphorus and DHA are balanced across everything the puppy eats, so a fifth of the day arriving as adult dog biscuits dilutes the mineral profile the skeleton is counting on even when total calories stay right. The worked example's 5 kg puppy at 702 kcal a day has about 70 kcal of treat budget — roughly seventeen pieces of its own kibble, paid one at a time, which is plenty for a training session."
+      "body": "Puppy months are training months, and training is paid in treats — which is exactly how a well-measured puppy ends up overfed. Keep the whole day's treat budget under 10% of daily calories, and the easiest way to hold that line is to train with the puppy's own kibble, portioned out of the day's ration before meals rather than on top of them. The cap matters more for a puppy than an adult, because a puppy food is engineered as a whole: calcium, phosphorus and DHA are balanced across everything the puppy eats, so a fifth of the day arriving as adult dog biscuits dilutes the mineral profile the skeleton is counting on even when total calories stay right. The worked example's 5 kg puppy at 702 kcal a day has about 70 kcal of treat budget — roughly seventeen pieces of its own kibble, paid one at a time, which is plenty for a training session.",
+      "table": {
+        "caption": "The treat budget on the example puppy",
+        "columns": [
+          "Rule",
+          "On the 5 kg puppy at 702 kcal a day"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cap",
+              "Under 10% of daily calories — about 70 kcal"
+            ]
+          },
+          {
+            "cells": [
+              "Easiest currency",
+              "Its own kibble, portioned out of the day's ration before meals rather than on top of them"
+            ]
+          },
+          {
+            "cells": [
+              "Roughly",
+              "About seventeen pieces of its own kibble, paid one at a time"
+            ]
+          },
+          {
+            "cells": [
+              "Why the cap bites harder",
+              "A puppy food's calcium, phosphorus and DHA are balanced across everything it eats — a fifth of the day as adult biscuits dilutes the mineral profile the skeleton is counting on"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "see-guide",

@@ -17,14 +17,14 @@ export default function PuppyFoodCalculatorPage({ content, config }: NativeRoute
         <article>
           <div className="wrap page-lead">
             <h1>{content.h1}</h1>
-            <p className="lede">
-              <InlineText text={content.heroText} as="span" />
-            </p>
           </div>
           <div className="wrap tool-band">
             <section className="tool-block" aria-label="Puppy food calculator">
               <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
             </section>
+            <p className="lede">
+              <InlineText text={content.heroText} as="span" />
+            </p>
             {content.toolNote ? <p className="tool-note">{content.toolNote}</p> : null}
           </div>
           <div className="wrap">

@@ -72,6 +72,9 @@ export function ProseSections({ sections, faq }: { sections: PageSection[]; faq?
     <>
       {sections.map((s) => (
         <section key={s.id} id={s.id} className="section">
+          {s.anchors?.map((a) => (
+            <span key={a} id={a} className="anchor-alias" />
+          ))}
           {s.id === "raw-dog-food" ? (
             /* Page-length: the raw-feeding depth folds under its own heading,
                 one click away; every word of the copy stays on the page. */

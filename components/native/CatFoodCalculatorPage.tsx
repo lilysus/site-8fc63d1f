@@ -5,10 +5,15 @@
 // prose (BCS, life stage, wet/dry conversion) renders verbatim below.
 // Not an article that embeds an instrument: the tool lives here, once.
 import FeedingTool from "./FeedingTool";
-import { InlineText, ProseSections } from "./PageSections";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { InlineText, ProseSections } from "./PageSections";
 import type { NativeRouteProps } from "./registry";
+
+const formatDate = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+};
 
 export default function CatFoodCalculatorPage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor("en");
@@ -18,6 +23,15 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
       <main id="main" tabIndex={-1}>
         <div className="wrap page-lead">
           <h1>{content.h1}</h1>
+        </div>
+        <div className="wrap tool-band">
+          <section id="calculator" className="tool-block" aria-label="Cat food calculator">
+            <FeedingTool strings={strings} mode="cat" id="cat-tool" />
+          </section>
+          <p className="lede">
+            <InlineText text={content.heroText} as="span" />
+          </p>
+          {content.toolNote ? <p className="tool-note">{content.toolNote}</p> : null}
           {content.ctas?.length ? (
             <div className="cta-row">
               {content.ctas.map((cta) => (
@@ -31,15 +45,13 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
               ))}
             </div>
           ) : null}
-        </div>
-        <div className="wrap tool-band">
-          <section id="calculator" className="tool-block" aria-label="Cat food calculator">
-            <FeedingTool strings={strings} mode="cat" id="cat-tool" />
-          </section>
-          <p className="lede">
-            <InlineText text={content.heroText} as="span" />
-          </p>
-          {content.toolNote ? <p className="tool-note">{content.toolNote}</p> : null}
+          {content.lastUpdated ? (
+            <p className="last-updated">
+              <time dateTime={content.lastUpdated}>
+                {strings.lastUpdated}: {formatDate(content.lastUpdated)}
+              </time>
+            </p>
+          ) : null}
         </div>
         <div className="wrap">
           <ProseSections sections={content.sections ?? []} />
