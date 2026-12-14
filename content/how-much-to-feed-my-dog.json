@@ -250,7 +250,20 @@
     {
       "id": "feeding-by-age",
       "title": "How age changes the answer",
-      "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect.",
+      "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect. Each row of the table at the end of this section is the exact factor the calculator on this site applies to RER.",
+      "table": {
+        "caption": "Life-stage multipliers used by the dog food calculator",
+        "columns": ["Life stage", "Factor × RER"],
+        "rows": [
+          { "cells": ["Puppy under 4 months (on expected adult weight)", "×3.0"] },
+          { "cells": ["Puppy 4–12 months", "×2.0"] },
+          { "cells": ["Neutered adult", "×1.6"] },
+          { "cells": ["Intact adult", "×1.8"] },
+          { "cells": ["Active adult", "×2.0"] },
+          { "cells": ["Working dog", "×3.0"] },
+          { "cells": ["Weight loss (vet-supervised, fed to ideal weight)", "×0.8"] }
+        ]
+      },
       "items": [
         {
           "title": "Puppies",

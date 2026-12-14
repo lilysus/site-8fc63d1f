@@ -24,7 +24,7 @@
     {
       "id": "life-stage",
       "title": "The feline RER formula: 70 × weight^0.67",
-      "body": "Cats have their own resting-energy formula: RER = 70 × ideal weight in kg^0.67. The 0.67 exponent is the feline-specific form — a cat burns less per kilogram than a dog of the same weight — and at a 4 kg cat it gives about 177 kcal of resting need. The calculator on this page applies the universal 70 × kg^0.75 form, the same arithmetic the [feeding guide](/how-much-to-feed-my-dog/) keeps for dogs, which reads about 198 kcal at 4 kg — the two published forms sit roughly 12% apart at house-cat weights. What moves a cat's number far more than the exponent is the life-stage multiplier: an intact adult cat takes about 1.4, a neutered adult about 1.2, a senior about 1.1, a cat that needs to lose weight is fed at ideal weight × 0.8, and a growing kitten about 2.5, stepping down to the adult tier after 3 months. Neuter status alone swings the day's calories by 15-20%, so pick the right life stage in the calculator before you read the result."
+      "body": "Cats have their own resting-energy formula: RER = 70 × ideal weight in kg^0.67. The 0.67 exponent is the feline-specific form — a cat burns less per kilogram than a dog of the same weight — and at a 4 kg cat it gives about 177 kcal of resting need. The calculator on this page applies the universal 70 × kg^0.75 form, the same arithmetic the [feeding guide](/how-much-to-feed-my-dog/) keeps for dogs, which reads about 198 kcal at 4 kg — the two published forms sit roughly 12% apart at house-cat weights. What moves a cat's number far more than the exponent is the life-stage multiplier: an intact adult cat takes about 1.4, a neutered adult about 1.2, a senior about 0.9, a cat that needs to lose weight is fed at ideal weight × 0.8, and a growing kitten about 2.5, stepping down to the adult tier after 3 months. Neuter status alone swings the day's calories by 15-20%, so pick the right life stage in the calculator before you read the result."
     },
     {
       "id": "indoor-outdoor",
@@ -57,14 +57,29 @@
       "body": "The calculator runs RER = 70 × 4^0.75 ≈ 198 kcal. A neutered indoor adult takes 1.2: 198 × 1.2 ≈ 238 kcal/day. On a 380 kcal/100 g dry food that is about 63 g a day; at about 110 g per cup, a bit over half a cup. Split it into 3-4 meals (cats naturally eat small and often): 20 g at breakfast, lunch and dinner and the last few grams before bed. This is the starting point: weigh every 2-4 weeks, cut 5-10 kcal if weight climbs, and add some back if loss runs past 1-2% of body weight a week."
     },
     {
+      "id": "free-feeding",
+      "title": "Free-feeding vs measured meals for cats",
+      "body": "Leaving dry food down all day feels kind and matches the cat's natural small-and-often pattern, but in practice most free-fed cats drift over their calorie line: there is no record of what went in, and boredom eating — a cat returning to the bowl for something to do — stays invisible until the weight is on. Measured meals turn this page's number into something you can act on: split the daily grams into 3–4 portions, weigh each one, and a gain or a loss shows in the portions before it shows on the cat. Measured meals are also the only workable route for the cases above — wet food spoils within hours, in a multi-cat home one cat quietly eats two shares, and a weight-loss plan cannot run on an unmeasured bowl. If you free-feed today, switch over two weeks: set measured meals at the times your cat already visits the bowl, and take the all-day bowl up on day one so the habits do not compete."
+    },
+    {
       "id": "senior-cats",
       "title": "Senior cats: fewer calories, not less protein",
-      "body": "From about 11 years on, most cats are less active and take the 1.1 factor — but senior is not a synonym for eat less. The risk that matters is muscle: a senior cat's protein need stays at adult levels or higher, so the cut goes into total calories, never into protein quality, and a senior who loses weight quickly is losing muscle, not fat. Ageing also moves appetite from both ends — dental pain and kidney disease suppress it, an overactive thyroid raises it, which is why a hyperthyroid cat can eat more and still shrink. If a senior's weight drifts in either direction at unchanged portions, that is a vet visit, not a portion change."
+      "body": "From about 11 years on, most cats are less active and take the 0.9 factor — but senior is not a synonym for eat less. The risk that matters is muscle: a senior cat's protein need stays at adult levels or higher, so the cut goes into total calories, never into protein quality, and a senior who loses weight quickly is losing muscle, not fat. Ageing also moves appetite from both ends — dental pain and kidney disease suppress it, an overactive thyroid raises it, which is why a hyperthyroid cat can eat more and still shrink. If a senior's weight drifts in either direction at unchanged portions, that is a vet visit, not a portion change."
     },
     {
       "id": "switching-foods",
       "title": "Switching cat foods without a hunger strike",
       "body": "Cats learn what food is by smell early in life, and most meet a new brand with suspicion — a cat that refuses a new food twice will often refuse the bowl outright. Change over a week: roughly 25% new food for two days, half for two, three-quarters for two, then all new; a sensitive stomach or a prescription diet earns an even slower curve. Two cautions. Never introduce a new food while a cat is ill or just home from the vet — a cat that feels sick while eating a food can bond that smell to the sickness and starve itself rather than touch it again. And the swap is a calorie change: even the same 'chicken formula' can move from 3,600 to 4,100 kcal/kg between brands, so re-enter the new bag's energy in the calculator the day the new food becomes the whole ration."
+    },
+    {
+      "id": "limitations",
+      "title": "What the cat calculator cannot do",
+      "body": "The numbers here are estimates, not prescriptions. The calculator applies one universal formula (70 × kg^0.75) with published life-stage multipliers, so it cannot see your cat's body condition score, muscle condition, pregnancy or lactation, or a medical condition that changes energy needs — kidney disease, hyperthyroidism and diabetes all do. It also trusts the calorie entry to match the bag: use either unit a label prints, kcal per kilogram or kcal per cup, and re-enter it whenever the food changes. Treat the result as a starting point to confirm with your vet, and read the [feeding guide](/how-much-to-feed-my-dog/) for the general formulas behind the arithmetic."
+    },
+    {
+      "id": "run-your-cat",
+      "title": "Run your cat's numbers in the calculator above",
+      "body": "Enter your cat's ideal weight, pick the life stage, and put in your bag's calories. The result states its assumptions, one click recalculates after you change the calorie density, and the feeding guide has the general formulas to check against."
     }
   ],
   "faq": [
@@ -82,7 +97,7 @@
     },
     {
       "question": "Should a senior cat eat less?",
-      "answer": "Most seniors are less active and take the 1.1 factor, but a cat losing muscle actually needs more protein — feed to the calculator's result and have your vet assess body condition."
+      "answer": "Most seniors are less active and take the 0.9 factor, but a cat losing muscle actually needs more protein — feed to the calculator's result and have your vet assess body condition."
     }
   ]
 }

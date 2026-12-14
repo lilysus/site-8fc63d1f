@@ -338,7 +338,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
             <>
               <Field
                 label={mode === "adult" && presetApplied ? strings.currentWeight : strings.weight}
-                hint={mode === "adult" && presetApplied ? strings.currentWeightHint : strings.weightHint}
+                hint={mode === "adult" && presetApplied ? strings.currentWeightHint : mode === "cat" ? strings.catWeightHint : strings.weightHint}
               >
                 <input
                   inputMode="decimal"
@@ -560,7 +560,7 @@ export default function FeedingTool({ strings, mode, id }: { strings: FeedingStr
                   {round(feed!.gramsTotal)} g {strings.forDays.replace("{days}", String(number(days) || 7))}
                 </p>
               )}
-              <p className="disclaimer">{mode === "puppy" ? strings.puppyDisclaimer : strings.disclaimer}</p>
+              <p className="disclaimer">{mode === "puppy" ? strings.puppyDisclaimer : mode === "cat" ? strings.catDisclaimer : strings.disclaimer}</p>
             </>
           )}
           {presetApplied && mode === "adult" && number(factor) === 0.8 && (
