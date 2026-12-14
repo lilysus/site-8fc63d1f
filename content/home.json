@@ -109,7 +109,7 @@
     {
       "id": "weight-loss-preset",
       "title": "Weight-loss feeding calculator (preset: target weight × 0.8)",
-      "body": "The calculator at the top of this page carries a weight-loss preset. Enter your dog's current weight, press the preset, and it fills the target-weight field with 80% of that entry — a common first target for a mildly overweight dog, editable if your vet set another number, and your current-weight entry stays exactly as you typed it — then selects the 0.8 vet-supervision feeding factor and shows the daily kcal, the grams and cups, and the per-meal split on screen. The 0.8 factor is the multiplier veterinary nutritionists use for supervised weight loss: it feeds about 80% of the target weight's resting requirement, and it is meant to be confirmed by your vet, not chosen instead of them.",
+      "body": "The calculator at the top of this page carries a weight-loss preset.",
       "table": {
         "caption": "What the weight-loss preset does with your entries",
         "columns": [
@@ -142,7 +142,21 @@
             ]
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "title": "Press the preset after typing the current weight.",
+          "body": "It fills the target-weight field with 80% of that entry — a common first target for a mildly overweight dog, editable if your vet set another number — and your current-weight entry stays exactly as you typed it."
+        },
+        {
+          "title": "The preset selects the 0.8 vet-supervision factor.",
+          "body": "It then shows the daily kcal, the grams and cups, and the per-meal split on screen."
+        },
+        {
+          "title": "The factor is the vet's to confirm.",
+          "body": "0.8 is the multiplier veterinary nutritionists use for supervised weight loss: it feeds about 80% of the target weight's resting requirement, and it is meant to be confirmed by your vet, not chosen instead of them."
+        }
+      ]
     },
     {
       "id": "weight-loss-steps",
@@ -166,7 +180,7 @@
     {
       "id": "weight-loss-example",
       "title": "Example: feeding a 10 kg dog down to 9 kg",
-      "body": "Take a 10 kg dog whose vet agrees 9 kg is the first target. The calculator works from the target weight: the resting energy requirement (RER) at 9 kg is 70 × 9^0.75 ≈ 364 kcal, and the 0.8 weight-loss factor brings the daily ration to about 291 kcal. With a typical dry food at 400 kcal per cup (about 100 g per cup) that is roughly 0.73 cups — about 73 grams — a day, split into two meals of about 36 g (0.36 cups) each. Press the preset with 10 kg in the current-weight field, then type 9 into the target-weight field it prefills at 8, and the readout shows exactly these numbers for your bag's calories.",
+      "body": "Take a 10 kg dog whose vet agrees 9 kg is the first target. The calculator works from the target weight:",
       "table": {
         "caption": "Worked example — 10 kg dog, first target 9 kg, dry food at 400 kcal per cup",
         "columns": [
@@ -217,12 +231,53 @@
             ]
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "title": "RER and the reducing ration.",
+          "body": "The resting energy requirement (RER) at 9 kg is 70 × 9^0.75 ≈ 364 kcal, and the 0.8 weight-loss factor brings the daily ration to about 291 kcal."
+        },
+        {
+          "title": "In the bowl.",
+          "body": "With a typical dry food at 400 kcal per cup (about 100 g per cup) that is roughly 0.73 cups — about 73 grams — a day, split into two meals of about 36 g (0.36 cups) each."
+        },
+        {
+          "title": "Run it yourself.",
+          "body": "Press the preset with 10 kg in the current-weight field, then type 9 into the target-weight field it prefills at 8, and the readout shows exactly these numbers for your bag's calories."
+        }
+      ]
     },
     {
       "id": "weight-loss-why-target",
       "title": "Why the target weight, not today's weight",
-      "body": "Feeding the current weight of an overweight dog feeds the weight you are trying to lose. Resting energy requirement scales with metabolic mass, so a 10 kg dog eating a 10 kg ration stays a 10 kg dog — it is the 9 kg ration that moves the scale. Every maintenance chart hides this choice; the weight-loss preset makes the target explicit, and it is the same arithmetic your vet uses when they write a reducing plan."
+      "body": "Feeding the current weight of an overweight dog feeds the weight you are trying to lose. Resting energy requirement scales with metabolic mass, so a 10 kg dog eating a 10 kg ration stays a 10 kg dog — it is the 9 kg ration that moves the scale. Every maintenance chart hides this choice; the weight-loss preset makes the target explicit, and it is the same arithmetic your vet uses when they write a reducing plan.",
+      "table": {
+        "caption": "The same 10 kg dog, fed by today's weight or by the target",
+        "columns": [
+          "Ration",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "10 kg ration (today's weight)",
+              "Feeds the excess weight — the dog stays a 10 kg dog"
+            ]
+          },
+          {
+            "cells": [
+              "9 kg ration (the target)",
+              "RER ≈ 364 kcal; × 0.8 vet-supervised factor ≈ 291 kcal — it is the 9 kg ration that moves the scale"
+            ]
+          },
+          {
+            "cells": [
+              "Made explicit",
+              "The weight-loss preset states the target; every maintenance chart keeps the choice hidden"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "weight-loss-pace",
@@ -264,7 +319,34 @@
           "title": "Where the two disagree",
           "body": "Use the chart for the bag's own numbers and the preset for the reducing plan — and where the two disagree, the plan built from your dog's target and your vet's sign-off wins."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Bag chart vs the weight-loss preset",
+        "columns": [
+          "Feeding by",
+          "What it assumes and produces"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The bag's chart",
+              "One column per weight range; assumes a neutered adult at maintenance; cannot know your dog is reducing, your vet's target, or that treats share the budget"
+            ]
+          },
+          {
+            "cells": [
+              "The weight-loss preset",
+              "Computes from the target weight and the 0.8 supervised factor, in your bag's calories, and shows the meal split"
+            ]
+          },
+          {
+            "cells": [
+              "When the two disagree",
+              "The plan built from your dog's target and your vet's sign-off wins"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "weight-loss-faq",

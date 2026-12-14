@@ -24,7 +24,10 @@
     {
       "id": "target-weight-by-size",
       "title": "Estimating target weight by size: the rule of thumb",
-      "body": "The calculation is built on the ideal weight — the weight your dog should be, not today's scale number; if your vet has set a target, that is the one. Without it, estimate from the hands and the size class: ribs you can feel but not see, a waist from above and a tuck from the side put a dog near ideal. Size classes give the ballpark — a chihuahua near 2-3 kg, a beagle 10-13, a labrador 25-34 — and the breed chart narrows it. Set the target, then let the weigh-ins below correct it."
+      "body": "The calculation is built on the ideal weight — the weight your dog should be, not today's scale number; if your vet has set a target, that is the one. Without it, estimate from the hands and the size class: ribs you can feel but not see, a waist from above and a tuck from the side put a dog near ideal. Size classes give the ballpark — a chihuahua near 2-3 kg, a beagle 10-13, a labrador 25-34 — and the breed chart narrows it. Set the target, then let the weigh-ins below correct it.",
+      "anchors": [
+        "what-shapes-the-amount"
+      ]
     },
     {
       "id": "bag-chart-reading",
@@ -85,7 +88,10 @@
             ]
           }
         ]
-      }
+      },
+      "anchors": [
+        "daily-amounts-by-weight"
+      ]
     },
     {
       "id": "cups-per-day-lb",
@@ -146,7 +152,10 @@
     {
       "id": "cups-conversion",
       "title": "Your bag isn't 400? One-step conversion",
-      "body": "Daily kcal ÷ your bag's kcal per cup = cups per day. A dog who needs 630 kcal a day eats 630 ÷ 350 ≈ 1.8 cups of a 350 kcal-per-cup food, and 630 ÷ 425 ≈ 1.5 cups of a 425 one — same dog, different cups. Enter your bag's number in the [home calculator](/) and it does this conversion, plus the grams, for you."
+      "body": "Daily kcal ÷ your bag's kcal per cup = cups per day. A dog who needs 630 kcal a day eats 630 ÷ 350 ≈ 1.8 cups of a 350 kcal-per-cup food, and 630 ÷ 425 ≈ 1.5 cups of a 425 one — same dog, different cups. Enter your bag's number in the [home calculator](/) and it does this conversion, plus the grams, for you.",
+      "anchors": [
+        "worked-example"
+      ]
     },
     {
       "id": "grams-vs-cups",
@@ -248,7 +257,34 @@
     {
       "id": "exercise-rest-days",
       "title": "Active days and rest days: how far the amount should move",
-      "body": "Pick the factor for the week your dog usually has, not its hardest day — that is what the multiplier table above encodes: neutered companion ×1.6, genuinely active ×2.0, real job days ×3.0. Day to day the amount should barely move: feed the same ration on rest days, and on an unusually hard day add a snack of the same food rather than doubling dinner. If busy days are now most days, that is a new life stage — change the factor and re-run, don't wing it."
+      "body": "Pick the factor for the week your dog usually has, not its hardest day — that is what the multiplier table above encodes: neutered companion ×1.6, genuinely active ×2.0, real job days ×3.0. Day to day the amount should barely move: feed the same ration on rest days, and on an unusually hard day add a snack of the same food rather than doubling dinner. If busy days are now most days, that is a new life stage — change the factor and re-run, don't wing it.",
+      "table": {
+        "caption": "The factor for the week, the same bowl most days",
+        "columns": [
+          "When",
+          "What to feed"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Rest day",
+              "The same ration as any other day"
+            ]
+          },
+          {
+            "cells": [
+              "Unusually hard day",
+              "A snack of the same food rather than doubling dinner"
+            ]
+          },
+          {
+            "cells": [
+              "Busy days are now most days",
+              "A new life stage: change the factor and re-run, don't wing it"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "treat-quota",
@@ -258,7 +294,34 @@
     {
       "id": "underweight-signals",
       "title": "When weight misses the target: the adjustment signals",
-      "body": "Give a correct calculation two to four weeks before judging it, then read the signals. Ribs sharpening, hips standing out, appetite up while weight falls: check the factor first — an intact dog fed on the neutered line is underfed by design — then step the ration up and hold it while the weigh-ins catch up. Weight still falling on a correct plan is not a feeding problem: parasites, dental pain and diabetes show up as weight loss first, so that is a vet visit. And a dog gaining on a correct ration was given the wrong ideal weight — re-set the target rather than cutting arbitrarily."
+      "body": "Give a correct calculation two to four weeks before judging it, then read the signals. Ribs sharpening, hips standing out, appetite up while weight falls: check the factor first — an intact dog fed on the neutered line is underfed by design — then step the ration up and hold it while the weigh-ins catch up. Weight still falling on a correct plan is not a feeding problem: parasites, dental pain and diabetes show up as weight loss first, so that is a vet visit. And a dog gaining on a correct ration was given the wrong ideal weight — re-set the target rather than cutting arbitrarily.",
+      "table": {
+        "caption": "Reading the weigh-ins",
+        "columns": [
+          "Signal",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Ribs sharpening, hips standing out, appetite up while weight falls",
+              "Check the factor first — an intact dog fed on the neutered line is underfed by design — then step the ration up and hold it while the weigh-ins catch up"
+            ]
+          },
+          {
+            "cells": [
+              "Weight still falling on a correct plan",
+              "Not a feeding problem: parasites, dental pain and diabetes show up as weight loss first — a vet visit"
+            ]
+          },
+          {
+            "cells": [
+              "Gaining on a correct ration",
+              "The dog was given the wrong ideal weight — re-set the target rather than cutting arbitrarily"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "two-week-log",
@@ -268,7 +331,40 @@
     {
       "id": "treats-and-adjustments",
       "title": "Treats, and when to adjust the plan",
-      "body": "One rule keeps treats from quietly breaking the plan: they should stay under 10% of your dog's daily calories, with the calculated food making up the rest. If treat-giving is a regular habit, shave the meal amounts accordingly rather than adding treats on top of a full ration. Beyond that, the plan only needs adjusting when one of its three inputs changes — a new target weight from the vet, a move into a new life stage, or a new bag with a different kcal per cup. Any of those is a moment to run the numbers again rather than eyeball it."
+      "body": "One rule keeps treats from quietly breaking the plan: they should stay under 10% of your dog's daily calories, with the calculated food making up the rest. If treat-giving is a regular habit, shave the meal amounts accordingly rather than adding treats on top of a full ration. Beyond that, the plan only needs adjusting when one of its three inputs changes — a new target weight from the vet, a move into a new life stage, or a new bag with a different kcal per cup. Any of those is a moment to run the numbers again rather than eyeball it.",
+      "table": {
+        "caption": "When the plan needs running again",
+        "columns": [
+          "Changed input",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A regular treat habit",
+              "Keep treats under 10% of daily calories and shave the meal amounts rather than adding treats on top of a full ration"
+            ]
+          },
+          {
+            "cells": [
+              "A new target weight from the vet",
+              "Run the numbers again"
+            ]
+          },
+          {
+            "cells": [
+              "A move into a new life stage",
+              "Run the numbers again"
+            ]
+          },
+          {
+            "cells": [
+              "A new bag with a different kcal per cup",
+              "Run the numbers again"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "vet-check",

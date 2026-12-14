@@ -63,6 +63,8 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Extra anchor ids the section answers to, in addition to `id`. */
+  anchors?: string[];
 };
 
 export type PageContent = {

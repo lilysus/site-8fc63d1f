@@ -8,6 +8,7 @@ a{color:var(--accent);}
 /* ---------- chrome ---------- */
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:10px 16px;border-radius:0 0 8px 0;z-index:60;font-weight:700;}
 .skip-link:focus-visible{left:0;}
+.anchor-alias{display:block;height:0;}
 header.site{background:var(--field);}
 .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
 nav.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px 16px;flex-wrap:wrap;}
@@ -27,8 +28,8 @@ footer.site a{color:var(--text);text-decoration:underline;text-underline-offset:
 footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;max-width:72ch;}
 /* ---------- hero + tool ---------- */
 .hero{background:var(--field);}
-.hero .wrap{display:grid;grid-template-columns:1fr;gap:24px;padding-top:12px;align-items:start;}
-.hero-copy h1{font-size:42px;line-height:1.08;margin:4px 0 8px;letter-spacing:-0.01em;}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:18px;padding-top:6px;align-items:start;}
+.hero-copy h1{font-size:42px;line-height:1.08;margin:4px 0 6px;letter-spacing:-0.01em;}
 .hero-copy .lede{font-size:18px;margin:0 0 12px;max-width:685px;}
 /* HeroTool: h1, then the tool itself, then the lead, notes and links — the
    tool is the page's subject on the first screen at every width. */
@@ -103,6 +104,10 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
 /* ---------- prose sections ---------- */
 /* One measure for reading text and one for headings, everywhere: the cap is
    in px so every font size lands on the same right edge. */
+/* Balanced headline breaks and pretty-wrapped prose: no heading or lead
+   ends on a short orphan line at the reading width. */
+main h1,main h2,main h3,.lede{text-wrap:balance;}
+main p,main li,main dd{text-wrap:pretty;}
 .section-flow p,.section-flow li,.faq-item dd,.contact-aside p,.terms-list p{max-width:685px;}
 main p{max-width:685px;}
 .section{margin-top:44px;}
@@ -140,10 +145,12 @@ ol.steps{list-style:none;counter-reset:step;margin:0 0 12px;padding:0;display:gr
 .faq-item details p{margin:2px 0 8px;font-size:15px;}
 .faq-item details{border-bottom:1px solid rgba(33,54,43,.18);}
 .faq-item details[open]{padding-bottom:4px;}
-.section-fold summary{list-style:none;cursor:pointer;}
+.section-fold summary{list-style:none;cursor:pointer;position:relative;}
 .section-fold summary::-webkit-details-marker{display:none;}
 .section-fold summary h2{display:inline;}
-.section-fold summary::before{content:"+";display:inline-block;width:1.1em;color:var(--accent,#2f6b4f);font-weight:700;}
+/* The +/– marker hangs in the container's own padding so the fold's heading
+   starts on the same left edge every other block on the page uses. */
+.section-fold summary::before{content:"+";position:absolute;left:-1.55em;top:.08em;color:var(--accent,#2f6b4f);font-weight:700;}
 .section-fold[open] summary::before{content:"–";}
 .section-fold[open]{padding-bottom:2px;}
 .section-flow dd p,.section-flow li p{margin:0;}
@@ -183,7 +190,7 @@ figure.plain figcaption{font-size:13px;color:rgba(33,54,43,.8);padding-top:8px;}
 .contact-form textarea:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;}
 .hero-note{font-size:13px;color:rgba(33,54,43,.8);margin:12px 0 0;max-width:685px;}
 /* the sibling calculators band on home */
-.tool-band{padding:36px 32px 8px;}/* Page-length: the three sibling calculators fold behind one disclosure. */
+.tool-band{padding:16px 32px 8px;}/* Page-length: the three sibling calculators fold behind one disclosure. */
 .tool-fold-head{display:flex;align-items:center;gap:12px;min-height:48px;}
 .tool-fold-head h2{margin:0;font-size:22px;font-weight:600;color:var(--accent);flex:1;max-width:none;}
 .tool-fold-toggle{cursor:pointer;min-height:44px;padding:8px 18px;border:1.5px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font-size:15px;font-weight:600;}
