@@ -15,8 +15,11 @@ export const round = (value: number, digits = 0) => {
   return Math.round(value * f) / f;
 };
 
-/** RER (resting energy requirement) in kcal: 70 × kg^0.75. */
+/** RER (resting energy requirement) in kcal: 70 × kg^0.75 — the dog form. */
 export const rer = (kg: number) => 70 * kg ** 0.75;
+
+/** Feline RER: cats burn less per kilogram than dogs — 70 × kg^0.67. */
+export const catRer = (kg: number) => 70 * kg ** 0.67;
 
 /** Puppy growth factors by age in months (fixed constants compiled in). */
 export function puppyGrowthFactor(ageMonths: number): number {
@@ -131,7 +134,7 @@ export type CatInput = {
 export function calcCat(input: CatInput): FeedingResult | { error: string } {
   if (!(input.weight > 0)) return { error: "Enter an ideal weight above zero" };
   const kg = toKg(input.weight, input.unit);
-  const rerKcal = rer(kg);
+  const rerKcal = catRer(kg);
   const dailyKcal = rerKcal * input.stageFactor * input.spaceFactor;
   const { grams, cups } = portionFor(dailyKcal, input.label);
   const meals = Math.max(1, input.meals || 1);
