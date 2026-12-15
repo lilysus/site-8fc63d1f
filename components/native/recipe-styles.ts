@@ -115,6 +115,10 @@ main p,main li,main dd{text-wrap:pretty;}
 .section-flow p,.section-flow li,.faq-item dd,.contact-aside p,.terms-list p{max-width:685px;}
 main p{max-width:685px;}
 .section{margin-top:44px;}
+/* One rhythm under every section's edge on every page: the heading sits the
+   same 20px below the section's top whether the page is the home, a tool
+   page or a guide, so the gap above each section's content never drifts. */
+.section > .section-flow{margin-top:20px;}
 /* Nothing sits beside a plain reading section, so its column is centred in
    the container — no half of any screen is left empty on one side. */
 .section-flow{max-width:685px;margin:0 auto;}

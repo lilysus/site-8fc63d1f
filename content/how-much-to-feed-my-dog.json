@@ -24,7 +24,7 @@
     {
       "id": "target-weight-by-size",
       "title": "Estimating target weight by size: the rule of thumb",
-      "body": "The calculation is built on the ideal weight — the weight your dog should be, not today's scale number; if your vet has set a target, that is the one. Without it, estimate from the hands and the size class: ribs you can feel but not see, a waist from above and a tuck from the side put a dog near ideal. Size classes give the ballpark — a chihuahua near 2-3 kg, a beagle 10-13, a labrador 25-34 — and the breed chart narrows it. Set the target, then let the weigh-ins below correct it. Every number downstream hangs off that target: how much to feed my dog is a question you answer about the weight your dog should be, and today's scale number is just the distance left to travel.",
+      "body": "The calculation is built on the ideal weight — the weight your dog should be, not today's scale number; if your vet has set a target, that is the one. Without it, estimate from the hands and the size class: ribs you can feel but not see, a waist from above and a tuck from the side put a dog near ideal — the [nine-point body condition score chart](https://vmc.vet.osu.edu/sites/default/files/documents/wsava-bcs-chart-dogs-cats.pdf) pictures exactly that. Size classes give the ballpark — a chihuahua near 2-3 kg, a beagle 10-13, a labrador 25-34 — and the breed chart narrows it. Set the target, then let the weigh-ins below correct it. Every number downstream hangs off that target: how much to feed my dog is a question you answer about the weight your dog should be, and today's scale number is just the distance left to travel.",
       "anchors": [
         "what-shapes-the-amount"
       ]
@@ -32,7 +32,21 @@
     {
       "id": "bag-chart-reading",
       "title": "Reading the bag's feeding chart, and converting it",
-      "body": "Every bag prints a feeding chart — rows of weight, columns of cups. It cannot know your dog's ideal weight or life stage, and it assumes one calorie density, while two bags can fill the same bowl space with very different calories. Read the row for the ideal weight as a starting range only; the kcal per cup on your specific label is what turns a calorie target into a scoop: daily kcal ÷ kcal per cup. The tables below work that at 400 kcal per cup; the calculator at your bag's number. The chart also has no line for treats, so a chart-fed dog's biscuit quota comes straight off the top of a total that never made room for it — one more reason how much to feed my dog has to start from kcal, not rows of cups."
+      "body": "Every bag prints a feeding chart — rows of weight, columns of cups. Read it as a starting range, not an answer, for three reasons:",
+      "items": [
+        {
+          "title": "The chart can't know your dog",
+          "body": "It cannot know your dog's ideal weight or life stage, and it assumes one calorie density, while two bags can fill the same bowl space with very different calories."
+        },
+        {
+          "title": "The row is a range, not a ration",
+          "body": "Read the row for the ideal weight as a starting range only; the kcal per cup on your specific label is what turns a calorie target into a scoop: daily kcal ÷ kcal per cup. The tables below work that at 400 kcal per cup; the calculator at your bag's number."
+        },
+        {
+          "title": "There's no line for treats",
+          "body": "The chart also has no line for treats, so a chart-fed dog's biscuit quota comes straight off the top of a total that never made room for it — one more reason how much to feed my dog has to start from kcal, not rows of cups."
+        }
+      ]
     },
     {
       "id": "cups-per-day-quick",
@@ -170,7 +184,7 @@
     {
       "id": "feeding-by-age",
       "title": "How age changes the answer",
-      "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect. Each row of the table at the end of this section is the exact factor the calculator on this site applies to RER. Age moves the total more than any input except the target weight: how much to feed my dog at eight months can be nearly twice the answer for a neutered senior of the same size, because the puppy line carries growth on top of maintenance.",
+      "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect. Each row of the table at the end of this section is the exact factor the calculator on this site applies to RER — the same RER-times-factor method behind the [university veterinary calorie calculator](https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service), which cautions that individual dogs can vary by as much as 50% from the calculated value. Age moves the total more than any input except the target weight: how much to feed my dog at eight months can be nearly twice the answer for a neutered senior of the same size, because the puppy line carries growth on top of maintenance.",
       "table": {
         "caption": "Life-stage multipliers used by the dog food calculator",
         "columns": [
@@ -240,7 +254,7 @@
     {
       "id": "by-food-type",
       "title": "From calories to cups: reading your food's label",
-      "body": "Somewhere on or near the guaranteed analysis panel, every complete food states its calorie content. What to do with the two numbers it prints:",
+      "body": "Somewhere on or near the guaranteed analysis panel, every complete food states its calorie content, under the same [complete-and-balanced standard](https://sites.tufts.edu/petfoodology/2023/05/09/what-nutrients-are-essential-for-my-pet/) the rest of the panel is held to. What to do with the two numbers it prints:",
       "items": [
         {
           "title": "Find both figures",
