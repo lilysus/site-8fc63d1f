@@ -24,7 +24,7 @@
     {
       "id": "target-weight-by-size",
       "title": "Estimating target weight by size: the rule of thumb",
-      "body": "The calculation is built on the ideal weight — the weight your dog should be, not today's scale number; if your vet has set a target, that is the one. Without it, estimate from the hands and the size class: ribs you can feel but not see, a waist from above and a tuck from the side put a dog near ideal. Size classes give the ballpark — a chihuahua near 2-3 kg, a beagle 10-13, a labrador 25-34 — and the breed chart narrows it. Set the target, then let the weigh-ins below correct it.",
+      "body": "The calculation is built on the ideal weight — the weight your dog should be, not today's scale number; if your vet has set a target, that is the one. Without it, estimate from the hands and the size class: ribs you can feel but not see, a waist from above and a tuck from the side put a dog near ideal. Size classes give the ballpark — a chihuahua near 2-3 kg, a beagle 10-13, a labrador 25-34 — and the breed chart narrows it. Set the target, then let the weigh-ins below correct it. Every number downstream hangs off that target: how much to feed my dog is a question you answer about the weight your dog should be, and today's scale number is just the distance left to travel.",
       "anchors": [
         "what-shapes-the-amount"
       ]
@@ -32,7 +32,7 @@
     {
       "id": "bag-chart-reading",
       "title": "Reading the bag's feeding chart, and converting it",
-      "body": "Every bag prints a feeding chart — rows of weight, columns of cups. It cannot know your dog's ideal weight or life stage, and it assumes one calorie density, while two bags can fill the same bowl space with very different calories. Read the row for the ideal weight as a starting range only; the kcal per cup on your specific label is what turns a calorie target into a scoop: daily kcal ÷ kcal per cup. The tables below work that at 400 kcal per cup; the calculator at your bag's number."
+      "body": "Every bag prints a feeding chart — rows of weight, columns of cups. It cannot know your dog's ideal weight or life stage, and it assumes one calorie density, while two bags can fill the same bowl space with very different calories. Read the row for the ideal weight as a starting range only; the kcal per cup on your specific label is what turns a calorie target into a scoop: daily kcal ÷ kcal per cup. The tables below work that at 400 kcal per cup; the calculator at your bag's number. The chart also has no line for treats, so a chart-fed dog's biscuit quota comes straight off the top of a total that never made room for it — one more reason how much to feed my dog has to start from kcal, not rows of cups."
     },
     {
       "id": "cups-per-day-quick",
@@ -160,7 +160,7 @@
     {
       "id": "grams-vs-cups",
       "title": "Why weighing grams beats measuring cups",
-      "body": "A \"cup\" of kibble can weigh anywhere from about 80 to 120 g depending on kibble shape and how full you scoop — a swing of a third of the ration on a small dog. Grams do not swing: the same 70 g ration is 70 g whoever scoops it, which is why the [home calculator](/) leads in grams and shows cups as the conversion. A $10 kitchen scale on the counter does more for portion accuracy than any chart."
+      "body": "A \"cup\" of kibble can weigh anywhere from about 80 to 120 g depending on kibble shape and how full you scoop — a swing of a third of the ration on a small dog. Grams do not swing: the same 70 g ration is 70 g whoever scoops it, which is why the [home calculator](/) leads in grams and shows cups as the conversion. A $10 kitchen scale on the counter does more for portion accuracy than any chart. This is also the quiet source of wrong answers to how much to feed my dog: a ration correct in calories, served in a heaping cup, drifts ten to twenty percent over before anything looks different."
     },
     {
       "id": "quick-ref-mismatch",
@@ -170,7 +170,7 @@
     {
       "id": "feeding-by-age",
       "title": "How age changes the answer",
-      "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect. Each row of the table at the end of this section is the exact factor the calculator on this site applies to RER.",
+      "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect. Each row of the table at the end of this section is the exact factor the calculator on this site applies to RER. Age moves the total more than any input except the target weight: how much to feed my dog at eight months can be nearly twice the answer for a neutered senior of the same size, because the puppy line carries growth on top of maintenance.",
       "table": {
         "caption": "Life-stage multipliers used by the dog food calculator",
         "columns": [
@@ -266,7 +266,7 @@
     {
       "id": "meals-per-day",
       "title": "Two meals a day or several small ones: laying out the day",
-      "body": "For a healthy adult, twice a day, eight to twelve hours apart, is the workable default, and the daily total splits evenly: a 2.6-cup day is about 1¼ cups per meal. Puppies need the same calories spread thinner — three to four meals until six months — and deep-chested large breeds should not take a whole day's food in one meal. Keep the pattern consistent; the weigh-ins below only mean something against a steady routine."
+      "body": "For a healthy adult, twice a day, eight to twelve hours apart, is the workable default, and the daily total splits evenly: a 2.6-cup day is about 1¼ cups per meal. Puppies need the same calories spread thinner — three to four meals until six months — and deep-chested large breeds should not take a whole day's food in one meal. Keep the pattern consistent; the weigh-ins below only mean something against a steady routine. Splitting is arithmetic, not a second estimate: once the daily total is set, how much to feed my dog at each sitting is that total divided by the meal count — weighed out, not eyeballed."
     },
     {
       "id": "exercise-rest-days",
@@ -303,7 +303,7 @@
     {
       "id": "treat-quota",
       "title": "How treats count against the daily quota",
-      "body": "Treats are part of the day's calories, not extra on top, and the cap is 10%: a dog on 630 kcal gets at most about 63 kcal of treats, and the food drops to about 567 to make room — 1.6 cups at a 350 kcal-per-cup food, instead of 1.8. Pick treats whose kcal per piece the label states, count the day's pieces, and shave the meals deliberately rather than discovering it at the next weigh-in."
+      "body": "Treats are part of the day's calories, not extra on top, and the cap is 10%: a dog on 630 kcal gets at most about 63 kcal of treats, and the food drops to about 567 to make room — 1.6 cups at a 350 kcal-per-cup food, instead of 1.8. Pick treats whose kcal per piece the label states, count the day's pieces, and shave the meals deliberately rather than discovering it at the next weigh-in. Watch the quota hardest when hands other than yours feed the dog: the most common way how much to feed my dog drifts over is not the math but an undercounted hand-out at the counter."
     },
     {
       "id": "underweight-signals",
@@ -340,7 +340,7 @@
     {
       "id": "two-week-log",
       "title": "Log the weight for two weeks, then recalibrate",
-      "body": "The estimate is the starting point; the scale is the correction. Weigh on the same scale, same time of day, once a week — two or three weigh-ins give the trend, one gives nothing. Hold the ration steady while you watch: past about 1-2% of body weight a week is too fast either way, and the fix is a step of roughly 10% of daily calories, held another two weeks before judging again. Write the numbers down — it is also what your vet will ask for."
+      "body": "The first answer to how much to feed my dog is a starting point; the scale is the correction. Weigh on the same scale, same time of day, once a week — two or three weigh-ins give the trend, one gives nothing. Hold the ration steady while you watch: past about 1-2% of body weight a week is too fast either way, and the fix is a step of roughly 10% of daily calories, held another two weeks before judging again. Write the numbers down — it is also what your vet will ask for."
     },
     {
       "id": "treats-and-adjustments",
@@ -383,12 +383,12 @@
     {
       "id": "vet-check",
       "title": "Where the estimate ends and your vet begins",
-      "body": "This guide, like the calculator, produces an estimate for healthy dogs. It is a starting point, not a diagnosis: confirm the plan with your vet, especially for puppies, seniors, dogs on a prescription diet, and any dog whose weight-loss is being supervised for a medical reason. If your dog is gaining or losing weight on a plan that was calculated correctly, that observation belongs in your next vet conversation — the numbers set the frame, and the checkups keep it honest. When you're ready, the calculator is one screen away and asks only the three questions this page covered. The same method works for cats: the [cat food calculator](/cat-food-calculator/) applies it to feline life stages, from kitten to senior."
+      "body": "This guide, like the calculator, answers how much to feed my dog with an estimate for healthy dogs — a starting point, not a diagnosis: confirm the plan with your vet, especially for puppies, seniors, dogs on a prescription diet, and any dog whose weight-loss is being supervised for a medical reason. If your dog is gaining or losing weight on a plan that was calculated correctly, that observation belongs in your next vet conversation — the numbers set the frame, and the checkups keep it honest. When you're ready, the calculator is one screen away and asks only the three questions this page covered. The same method works for cats: the [cat food calculator](/cat-food-calculator/) applies it to feline life stages, from kitten to senior."
     },
     {
       "id": "verify-in-calculator",
       "title": "Hand the result to the dog food calculator",
-      "body": "This guide taught the estimates: a target weight, cups from your bag's kcal per cup, the quota treats come out of, and the weigh-ins that recalibrate it. The dog food calculator checks each item: enter the ideal weight, pick the life stage from the table above, put in your bag's kcal per cup, and it returns the daily calories, grams and cups — split by your meal count — from the same arithmetic this page walked through. Where your estimate and the calculator disagree, take the calculator's: it is built from your exact inputs."
+      "body": "How much to feed my dog, worked out properly, comes down to four estimates: a target weight, cups from your bag's kcal per cup, the quota treats come out of, and the weigh-ins that recalibrate it. The dog food calculator checks each item: enter the ideal weight, pick the life stage from the table above, put in your bag's kcal per cup, and it returns the daily calories, grams and cups — split by your meal count — from the same arithmetic this page walked through. Where your estimate and the calculator disagree, take the calculator's: it is built from your exact inputs."
     }
   ],
   "faq": [
