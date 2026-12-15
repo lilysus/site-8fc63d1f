@@ -1108,7 +1108,7 @@
     {
       "id": "cat-food-calculator",
       "title": "Cat food calculator",
-      "jtbd": "From a cat's ideal weight (lb/kg), life stage and indoor/outdoor activity level, compute RER = 70 x kg^0.75 and MER = RER x factor, and from the label's kcal/cup or kcal/kg output daily kcal, grams and cups per day and per meal.",
+      "jtbd": "From a cat's ideal weight (lb/kg), life stage and indoor/outdoor activity level, compute RER = 70 x kg^0.67 and MER = RER x factor, and from the label's kcal/cup or kcal/kg output daily kcal, grams and cups per day and per meal.",
       "inputs": [
         {
           "id": "cat-weight",
@@ -1353,7 +1353,7 @@
     "toolPromises": [
       "From the dog's ideal weight (lb/kg) and activity level compute RER = 70 x kg^0.75, MER = RER x factor; from the label kcal/cup or kcal/kg output daily kcal, grams, cups, per-meal split, and food for N days.",
       "From a puppy's age and expected adult weight (lb/kg), select a growth factor from a built-in month table and output daily kcal, grams and cups per day and per meal from the label's kcal/cup or kcal/kg.",
-      "From a cat's ideal weight (lb/kg), life stage and indoor/outdoor activity level, compute RER = 70 x kg^0.75 and MER = RER x factor, and from the label's kcal/cup or kcal/kg output daily kcal, grams and cups per day and per meal.",
+      "From a cat's ideal weight (lb/kg), life stage and indoor/outdoor activity level compute RER = 70 x kg^0.67 and MER = RER x factor, and from the label's kcal/cup or kcal/kg output daily kcal, grams and cups per day and per meal.",
       "From the daily kcal computed for a dog and a chosen raw ratio model (PMR 80/10/10 or BARF 70/10/10/5/5), output daily grams of muscle meat, raw meaty bone, liver and other organs, plus weekly totals."
     ],
     "requiresAuth": false,
