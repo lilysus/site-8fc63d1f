@@ -12,6 +12,7 @@
       "primary": true
     }
   ],
+  "closingNote": "Enter your dog's ideal weight and the calories from your bag, and the calculator above turns them into today's grams and cups in one press.",
   "sections": [
     {
       "id": "how-it-works",
@@ -154,7 +155,7 @@
         },
         {
           "title": "The factor is the vet's to confirm.",
-          "body": "0.8 is the multiplier veterinary nutritionists use for supervised weight loss: it feeds about 80% of the target weight's resting requirement, and it is meant to be confirmed by your vet, not chosen instead of them."
+          "body": "0.8 is the multiplier veterinary nutritionists use for supervised weight loss: it is meant to be confirmed by your vet, not chosen instead of them."
         }
       ]
     },
@@ -165,7 +166,7 @@
       "steps": [
         {
           "title": "Set the target weight.",
-          "body": "Enter your dog's current weight and press the weight-loss preset: it prefills the target-weight field at 80% of the current weight, and you can type the target your vet gave you straight into that field. Your vet may aim lower for a dog with more to lose."
+          "body": "Enter your dog's current weight and press the weight-loss preset: it prefills the target-weight field from the current weight, and you can type the target your vet gave you straight into that field. Your vet may aim lower for a dog with more to lose."
         },
         {
           "title": "Choose the vet-supervision weight-loss factor.",
@@ -173,7 +174,7 @@
         },
         {
           "title": "Read the bag's calories.",
-          "body": "Find kcal per cup (or kcal per kg) on the bag's feeding chart or guaranteed analysis and enter your own number. Weight-loss rations are small enough that a 10% calorie error moves the daily grams noticeably."
+          "body": "Find kcal per cup (or kcal per kg) on the bag's feeding chart or guaranteed analysis and enter your own number. Weight-loss rations are small enough that a small calorie error moves the daily grams noticeably."
         }
       ]
     },
@@ -355,7 +356,7 @@
       "items": [
         {
           "title": "How much should my overweight dog eat to lose weight safely?",
-          "body": "A vet-supervised reducing ration — in practice the target-weight RER × 0.8. For the 10 kg → 9 kg example above that is about 291 kcal a day, with treats kept inside the total, usually under 10% of it."
+          "body": "A vet-supervised reducing ration — in practice the target-weight RER × 0.8. For the 10 kg → 9 kg example above that is about 291 kcal a day, with treats kept inside that total."
         },
         {
           "title": "Is 0.8 × RER right for every overweight dog?",

@@ -78,14 +78,20 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </div>
         <div className="wrap">
           <ProseSections sections={content.sections ?? []} faq={content.faq} />
-          {cta ? (
-            <p className="closing">
+        </div>
+        {/* Closing-entry: the page's own closing block sits outside the shared
+            prose wrap, so the page ends with one short line and one action
+            that links back to the tool above. */}
+        {cta ? (
+          <section className="wrap closing" aria-label={cta.label}>
+            <p>{content.closingNote}</p>
+            <p>
               <a className="btn-primary" href={cta.href}>
                 {cta.label}
               </a>
             </p>
-          ) : null}
-        </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
