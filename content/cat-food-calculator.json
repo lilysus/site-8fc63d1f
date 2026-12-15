@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "Dog food calculator",
+      "label": "Cat food calculator home",
       "href": "/"
     }
   ],
@@ -18,12 +18,12 @@
   "sections": [
     {
       "id": "cat-rer-vs-dog",
-      "title": "A cat's resting-energy formula vs the dog formula",
-      "body": "Cats have their own resting-energy formula: RER = 70 × ideal weight in kg^0.67, and that feline form is what this cat food calculator applies — at a 4 kg cat it gives about 177 kcal of resting need. Neuter status alone swings the day's calories by 15-20%, so pick the right life stage in the calculator before you read the result. What moves a cat's number far more than the exponent is the life-stage multiplier — each stage takes its own multiple of that resting figure:",
+      "title": "How this cat food calculator computes resting calories",
+      "body": "This cat food calculator computes resting calories with the feline formula RER = 70 × ideal weight in kg^0.67 — at a 4 kg cat that is about 177 kcal of resting need. Neuter status alone swings the day's calories by 15-20%, so pick the right life stage in the calculator before you read the result. (For contrast, the dog tool's published 0.75 form gives about 198 kcal at the same 4 kg — the two published forms sit roughly 12% apart.) What moves a cat's number far more than the exponent is the life-stage multiplier — each stage takes its own multiple of that resting figure:",
       "items": [
         {
-          "title": "Against the dog form",
-          "body": "the dog calculator's 70 × kg^0.75 gives about 198 kcal at the same 4 kg — the two published forms sit roughly 12% apart, so a number carried over from the dog tool overfeeds a cat."
+          "title": "Why 0.67, not the dog exponent",
+          "body": "the dog calculator's published 70 × kg^0.75 form gives about 198 kcal at the same 4 kg — the two published forms sit roughly 12% apart, so a number carried over from the dog tool overfeeds a cat."
         },
         {
           "title": "Intact adult",
@@ -165,7 +165,7 @@
     {
       "id": "check-your-cat",
       "title": "Check your cat against the calculator above",
-      "body": "The sections above give you the two decisions that matter — an ideal weight and a life stage — and the cat food calculator at the top of this page turns them into daily grams and cups from your bag's calories. The result states its assumptions, so you can see what went into it; one click recalculates after you change the calorie density; and when the portions land, split them into 3-4 meals and weigh each one. If a number disagrees with your vet's plan, the [feeding guide](/how-much-to-feed-my-dog/) has the general formulas to check the work against."
+      "body": "The sections above give you the two decisions that matter — an ideal weight and a life stage — and the cat food calculator at the top of this page turns them into daily grams and cups from your bag's calories. The result states its assumptions, so you can see what went into it; one click recalculates after you change the calorie density; and when the portions land, split them into 3-4 meals and weigh each one. If a number disagrees with your vet's plan, the [feeding guide](/how-much-to-feed-my-dog/) — the dog-side guide — has the general formulas to check the work against."
     }
   ],
   "faq": [
