@@ -16,7 +16,7 @@
     {
       "id": "how-it-works",
       "title": "How the feeding math works",
-      "body": "The calculator starts from resting calories — RER = 70 × (ideal weight in kg)^0.75 — multiplies by a life-stage factor, then reads cups and grams off your bag's kcal-per-cup figure. The [daily feeding guide](/how-much-to-feed-my-dog/) walks each step out in full, then hands your numbers to the dog food calculator to check.",
+      "body": "The calculator starts from resting calories — RER = 70 × (ideal weight in kg)^0.75, the [calorie formula veterinary nutrition services publish](https://vet.osu.edu/vmc/companion/our-services/nutrition-support-service/basic-calorie-calculator) — multiplies by a life-stage factor, then reads cups and grams off your bag's kcal-per-cup figure. The [daily feeding guide](/how-much-to-feed-my-dog/) walks each step out in full, then hands your numbers to the dog food calculator to check.",
       "table": {
         "caption": "The four steps the calculator runs, in order",
         "columns": [
@@ -72,11 +72,11 @@
         },
         {
           "title": "Overweight dogs need a plan, not a number",
-          "body": "Dog obesity is a medical condition. Enter the ideal weight, yes. But a safe weight loss plan sets the pace and monitors muscle, and that supervision belongs to a vet."
+          "body": "Dog obesity is a [medical condition](https://petobesityprevention.org/). Enter the ideal weight, yes. But a safe weight loss plan sets the pace and monitors muscle, and that supervision belongs to a vet."
         },
         {
           "title": "It is an estimate, not veterinary advice",
-          "body": "No calculator sees your dog. The FDA requires pet food labels to state calorie content, and this tool reads that label. It does not examine your dog or diagnose anything."
+          "body": "No calculator sees your dog. The [FDA requires pet food labels](https://www.fda.gov/animal-veterinary/animal-foods-feeds/animal-food-labeling-and-pet-food-claims) to state calorie content, and this tool reads that label. It does not examine your dog or diagnose anything."
         },
         {
           "title": "Your inputs stay yours",
