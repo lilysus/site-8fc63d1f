@@ -239,7 +239,21 @@
     {
       "id": "feeding-by-age",
       "title": "How age changes the answer",
-      "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect. Each row of the table at the end of this section is the exact factor the calculator on this site applies to RER — the same RER-times-factor method behind the [university veterinary calorie calculator](https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service), which cautions that individual dogs can vary by as much as 50% from the calculated value. Age moves the total more than any input except the target weight: how much to feed my dog at eight months can be nearly twice the answer for a neutered senior of the same size, because the puppy line carries growth on top of maintenance.",
+      "body": "The life-stage multiplier is where age enters the math, and it moves the daily total more than most owners expect.",
+      "steps": [
+        {
+          "title": "Exact factors, one method",
+          "body": "Each row of the table at the end of this section is the exact factor the calculator on this site applies to RER — the same RER-times-factor method behind the [university veterinary calorie calculator](https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service)."
+        },
+        {
+          "title": "Dogs vary around the number",
+          "body": "That source cautions that individual dogs can vary by as much as 50% from the calculated value."
+        },
+        {
+          "title": "Age outweighs almost every other input",
+          "body": "Age moves the total more than any input except the target weight: how much to feed my dog at eight months can be nearly twice the answer for a neutered senior of the same size, because the puppy line carries growth on top of maintenance."
+        }
+      ],
       "table": {
         "caption": "Life-stage multipliers used by the dog food calculator",
         "columns": [
