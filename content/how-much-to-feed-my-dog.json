@@ -173,8 +173,8 @@
     },
     {
       "id": "grams-vs-cups",
-      "title": "Why weighing grams beats measuring cups",
-      "body": "A \"cup\" of kibble can weigh anywhere from about 80 to 120 g depending on kibble shape and how full you scoop — a swing of a third of the ration on a small dog. Grams do not swing: the same 70 g ration is 70 g whoever scoops it, which is why the [home calculator](/) leads in grams and shows cups as the conversion. A $10 kitchen scale on the counter does more for portion accuracy than any chart. This is also the quiet source of wrong answers to how much to feed my dog: a ration correct in calories, served in a heaping cup, drifts ten to twenty percent over before anything looks different."
+      "title": "The kitchen scale: turning calories into a measurable ration",
+      "body": "Take the 10 kg row of the quick table above: 630 kcal a day is about 1.8 cups of a 350 kcal-per-cup food, but on the scale the same day is one fixed figure — 158 g at the 400 kcal-per-cup food this page's tables assume. The cup is the part that moves: a level scoop of one kibble can weigh anywhere from about 80 to 120 g depending on kibble shape and how full you fill it, while 158 g is 158 g whoever scoops it, which is why the [home calculator](/) leads in grams and shows cups as the conversion. A $10 kitchen scale on the counter does more for portion accuracy than any chart. This is also the quiet source of wrong answers to how much to feed my dog: a ration correct in calories, served in a heaping cup, drifts ten to twenty percent over before anything looks different."
     },
     {
       "id": "quick-ref-mismatch",
@@ -316,8 +316,8 @@
     },
     {
       "id": "treat-quota",
-      "title": "How treats count against the daily quota",
-      "body": "Treats are part of the day's calories, not extra on top, and the cap is 10%: a dog on 630 kcal gets at most about 63 kcal of treats, and the food drops to about 567 to make room — 1.6 cups at a 350 kcal-per-cup food, instead of 1.8. Pick treats whose kcal per piece the label states, count the day's pieces, and shave the meals deliberately rather than discovering it at the next weigh-in. Watch the quota hardest when hands other than yours feed the dog: the most common way how much to feed my dog drifts over is not the math but an undercounted hand-out at the counter."
+      "title": "The 10% treat budget, worked in grams",
+      "body": "Treats are part of the day's calories, not extra on top, and the cap is 10%: a dog on 630 kcal gets at most about 63 kcal of treats, and the food drops to about 567 to make room — 1.6 cups at a 350 kcal-per-cup food, instead of 1.8, or about 142 g instead of 158 g at the 400 kcal-per-cup food the tables above assume. Pick treats whose kcal per piece the label states, count the day's pieces, and shave the meals deliberately rather than discovering it at the next weigh-in. Watch the quota hardest when hands other than yours feed the dog: the most common way how much to feed my dog drifts over is not the math but an undercounted hand-out at the counter. And the plan asks nothing else of you: it only needs re-running when one of its three inputs changes — a new target weight from the vet, a move into a new life stage, or a new bag with a different kcal per cup. Any of those is a moment to run the numbers again rather than eyeball it."
     },
     {
       "id": "underweight-signals",
@@ -355,44 +355,6 @@
       "id": "two-week-log",
       "title": "Log the weight for two weeks, then recalibrate",
       "body": "The first answer to how much to feed my dog is a starting point; the scale is the correction. Weigh on the same scale, same time of day, once a week — two or three weigh-ins give the trend, one gives nothing. Hold the ration steady while you watch: past about 1-2% of body weight a week is too fast either way, and the fix is a step of roughly 10% of daily calories, held another two weeks before judging again. Write the numbers down — it is also what your vet will ask for."
-    },
-    {
-      "id": "treats-and-adjustments",
-      "title": "Treats, and when to adjust the plan",
-      "body": "One rule keeps treats from quietly breaking the plan: they should stay under 10% of your dog's daily calories, with the calculated food making up the rest. If treat-giving is a regular habit, shave the meal amounts accordingly rather than adding treats on top of a full ration. Beyond that, the plan only needs adjusting when one of its three inputs changes — a new target weight from the vet, a move into a new life stage, or a new bag with a different kcal per cup. Any of those is a moment to run the numbers again rather than eyeball it.",
-      "table": {
-        "caption": "When the plan needs running again",
-        "columns": [
-          "Changed input",
-          "What to do"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "A regular treat habit",
-              "Keep treats under 10% of daily calories and shave the meal amounts rather than adding treats on top of a full ration"
-            ]
-          },
-          {
-            "cells": [
-              "A new target weight from the vet",
-              "Run the numbers again"
-            ]
-          },
-          {
-            "cells": [
-              "A move into a new life stage",
-              "Run the numbers again"
-            ]
-          },
-          {
-            "cells": [
-              "A new bag with a different kcal per cup",
-              "Run the numbers again"
-            ]
-          }
-        ]
-      }
     },
     {
       "id": "vet-check",

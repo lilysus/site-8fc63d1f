@@ -15,8 +15,8 @@
   "sections": [
     {
       "id": "why-not-adult",
-      "title": "Why puppies can't use the adult factor",
-      "body": "Puppies are growing: their calorie needs sit far above an adult of the same weight and change quickly month by month. Fed on the adult factor, a puppy stays underfed for months and development suffers; carried on the highest growth factor past 12 months, it is just as easy to overfeed. Puppies also have small stomachs, so the same total must be split into 3-4 meals. That is why this page's calculator asks for age in months and expected adult weight, steps the factor down as your puppy grows, and is separate from the homepage's adult calculator."
+      "title": "Month by month: why a puppy's number moves",
+      "body": "Take a 3-month-old puppy expected to reach 5 kg: at the ×3.0 tier it needs about 702 kcal a day, and the moment it turns 4 months the ×2.0 tier drops that to about 468 kcal — while an adult of the same weight would sit at about 374 kcal on ×1.6. A flat adult factor therefore underfeeds the young puppy by a third for months and then, if it is never stepped down, overfeeds the older one: the number moves because the tier moves, month by month, until the first birthday. Puppies also have small stomachs, so the same total must be split into 3-4 meals. That is why this page's calculator asks for age in months and expected adult weight, and steps the factor down as your puppy grows."
     },
     {
       "id": "age-table",
@@ -273,7 +273,7 @@
     },
     {
       "id": "use-tool",
-      "title": "Run your puppy's numbers in the calculator above",
+      "title": "Enter this month's age and expected adult weight above",
       "body": "The calculator takes the bag's energy in kcal per kilogram or kcal per cup, whichever the label prints, and converts it for you. The result states its assumptions and one click recalculates after you change the calorie density; recalculate with the new month's factor every time your puppy turns another month old."
     }
   ],
