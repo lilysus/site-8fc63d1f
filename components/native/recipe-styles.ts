@@ -112,7 +112,8 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
    ends on a short orphan line at the reading width. */
 main h1,main h2,main h3,.lede{text-wrap:balance;}
 main p,main li,main dd{text-wrap:pretty;}
-.section-flow p,.section-flow li,.faq-item dd,.contact-aside p,.terms-list p{max-width:685px;}
+.section-flow p,.section-flow li{max-width:560px;}
+.faq-item dd,.contact-aside p,.terms-list p{max-width:685px;}
 main p{max-width:685px;}
 .section{margin-top:44px;}
 /* One rhythm under every section's edge on every page: the heading sits the
@@ -142,6 +143,9 @@ main h2{font-size:26px;font-weight:600;line-height:1.25;margin:0 auto 14px;lette
 ol.steps{list-style:none;counter-reset:step;margin:0 0 12px;padding:0;display:grid;gap:10px;}
 .steps li{counter-increment:step;position:relative;background:var(--surface);border:1px solid rgba(33,54,43,.25);border-radius:var(--rk);padding:12px 14px 12px 50px;}
 .steps li::before{content:counter(step);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;}
+/* Each step scans: its bold phrase heads the card on its own line, the body
+   follows under it — no 36-word sentence opening inline. */
+.steps li strong{display:block;margin:0 0 2px;}
 .table-note{font-size:13px;color:rgba(33,54,43,.8);margin:8px 0 0;}
 .section-flow p{margin:0 0 12px;}
 .faq-list{display:grid;gap:10px;margin:0 auto;max-width:685px;}
@@ -162,7 +166,8 @@ ol.steps{list-style:none;counter-reset:step;margin:0 0 12px;padding:0;display:gr
 .section-fold[open] summary::before{content:"–";}
 .section-fold[open]{padding-bottom:2px;}
 .section-flow dd p,.section-flow li p{margin:0;}
-.section-flow p,.section-flow li,.faq-item details p,.contact-aside p,.terms-list p{max-width:685px;}
+.section-flow p,.section-flow li{max-width:560px;}
+.faq-item details p,.contact-aside p,.terms-list p{max-width:685px;}
 .table-box{overflow-x:auto;}
 table.plain{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;}
 table.plain th:first-child,table.plain td:first-child{white-space:nowrap;}
@@ -173,7 +178,7 @@ figure.plain img{width:100%;border-radius:12px;display:block;}
 figure.plain figcaption{font-size:13px;color:rgba(33,54,43,.8);padding-top:8px;}
 /* ---------- prose pages ---------- */
 .page-lead{padding:40px 32px 0;}
-.page-lead h1{font-size:40px;line-height:1.1;margin:0 auto 10px;letter-spacing:-0.01em;max-width:685px;}
+.page-lead h1{font-size:var(--text-display,clamp(2.0736rem,1.8236rem + 1.0255vw,2.7466rem));line-height:1.08;margin:0 auto 10px;letter-spacing:-0.01em;max-width:685px;}
 .page-lead .lede{font-size:18px;margin:0 auto;max-width:685px;}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;margin:20px 0 0;}
 .cta-row .btn-primary{width:auto;margin-top:0;min-height:44px;display:inline-flex;align-items:center;color:#fff;}

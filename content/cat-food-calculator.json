@@ -19,7 +19,7 @@
     {
       "id": "cat-rer-vs-dog",
       "title": "How this cat food calculator computes resting calories",
-      "body": "This cat food calculator computes resting calories with the published allometric formula RER = 70 × ideal weight in kg^0.75 — at a 4 kg cat that is about 198 kcal of resting need. Neuter status alone swings the day's calories by 15-20%, so pick the right life stage in the calculator before you read the result. What moves a cat's number far more than the resting figure is the life-stage multiplier — each stage takes its own multiple of that resting figure:",
+      "body": "This cat food calculator computes resting calories with the published allometric formula RER = 70 × ideal weight in kg^0.75 — at a 4 kg cat that is about 198 kcal of resting need. Neuter status alone moves the day's calories by about a sixth (about 1.4 × RER intact against 1.2 × neutered), so pick the right life stage in the calculator before you read the result. What moves a cat's number far more than the resting figure is the life-stage multiplier — each stage takes its own multiple of that resting figure:",
       "items": [
         {
           "title": "Why one published form serves cats and dogs",
@@ -81,7 +81,7 @@
         },
         {
           "title": "Wet food or freeze-dried treats on top",
-          "body": "Count those calories in the day's total — cat treats can easily reach 20% of daily calories, past the recommended 10% cap."
+          "body": "Count those calories in the day's total — the treats section below works out in grams what a daily treat habit adds."
         }
       ]
     },
@@ -387,7 +387,7 @@
         },
         {
           "title": "Copying a scoop across bags",
-          "body": "The same 'chicken formula' can differ by several hundred kcal/kg between brands, so re-enter the new bag's energy the day the new food becomes the whole ration."
+          "body": "The mistake hides in the weighing, not the entering: a cup cannot see a formula change, so weigh the portions in grams for the first week a new bag is open, and only fall back to the cup once you know its grams."
         }
       ]
     },
