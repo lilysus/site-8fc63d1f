@@ -16,7 +16,7 @@
     {
       "id": "why-not-adult",
       "title": "Month by month: why a puppy's number moves",
-      "body": "Take a 3-month-old puppy expected to reach 5 kg: at the ×3.0 tier it needs about 702 kcal a day — while an adult of the same weight would sit at about 374 kcal on ×1.6. A flat adult factor therefore underfeeds the young puppy by nearly half for months and then, if it is never stepped down, overfeeds the older one: the number moves because the tier moves, month by month, until the first birthday. Puppies also have small stomachs, so the same total must be split into 3-4 meals. That is why this page's calculator asks for age in months and expected adult weight, and steps the factor down as your puppy grows."
+      "body": "Take a 3-month-old puppy expected to reach 5 kg: at the growth factor its month carries it needs about 702 kcal a day, while an adult of the same weight sits at about 374. A flat adult factor therefore underfeeds the young puppy by nearly half for months and then, if it is never stepped down, overfeeds the older one: the number moves month by month, along the factors the table below sets out, until the first birthday. Puppies also have small stomachs, so the same total must be split into 3-4 meals. That is why this page's calculator asks for age in months and expected adult weight, and steps the factor down as your puppy grows."
     },
     {
       "id": "age-table",
@@ -244,7 +244,7 @@
     {
       "id": "puppy-faq",
       "title": "Puppy feeding FAQ",
-      "body": "How many meals a day does a puppy need? 3-4 meals on the youngest ×3.0 tier, then 2-3 meals until adulthood; puppies have small stomachs, so keep any single meal under a third of the day's total. How do I estimate expected adult weight? Look at breed averages, or have the breeder or vet estimate from the parents' size and the puppy's current weight on a growth curve; when unsure, estimate low and correct at each monthly weigh-in. When to switch to adult food? Small breeds at about 10-12 months; large breeds wait until 14-18 months, once skeletal growth has settled. Do treats count? Yes — subtract training treats from the day's total and keep them under 10% of daily calories."
+      "body": "How many meals a day does a puppy need? 3-4 meals at the youngest ages, then 2-3 meals until adulthood; puppies have small stomachs, so keep any single meal under a third of the day's total. How do I estimate expected adult weight? Look at breed averages, or have the breeder or vet estimate from the parents' size and the puppy's current weight on a growth curve; when unsure, estimate low and correct at each monthly weigh-in. When to switch to adult food? Small breeds at about 10-12 months; large breeds wait until 14-18 months, once skeletal growth has settled. Do treats count? Yes — subtract training treats from the day's total and keep them under 10% of daily calories."
     },
     {
       "id": "puppy-treats",
