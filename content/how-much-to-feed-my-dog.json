@@ -243,7 +243,7 @@
       "steps": [
         {
           "title": "Exact factors, one method",
-          "body": "Each row of the table at the end of this section is the exact factor the calculator on this site applies to RER — the same RER-times-factor method behind the [university veterinary calorie calculator](https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service)."
+          "body": "Every row of the table below is the calculator's exact factor for RER — the same RER-times-factor method behind the [university veterinary calorie calculator](https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service)."
         },
         {
           "title": "Dogs vary around the number",
@@ -251,7 +251,7 @@
         },
         {
           "title": "Age outweighs almost every other input",
-          "body": "Age moves the total more than any input except the target weight: how much to feed my dog at eight months can be nearly twice the answer for a neutered senior of the same size, because the puppy line carries growth on top of maintenance."
+          "body": "Age moves the total more than anything but the target weight: how much to feed my dog at eight months can be nearly twice a same-size neutered senior's answer, because the puppy line carries growth on top of maintenance."
         }
       ],
       "table": {
