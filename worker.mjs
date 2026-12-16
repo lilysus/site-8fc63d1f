@@ -110,6 +110,38 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Hashed stylesheet resilience (production only). A browser that cached a
+// page referencing a hashed CSS file can ask for that file after a new
+// deploy replaced it: the assets layer then answers 404 and the page renders
+// unstyled. The first 200 answer for a public hashed stylesheet is mirrored
+// into the edge Cache API (ctx.waitUntil, so delivery never waits on it),
+// and a production 404 for exactly such a path is answered from that mirror.
+// GET only, no query, no Authorization/Range, never preview, and the path
+// must match a hashed stylesheet name — everything else passes through
+// untouched. Cache availability never blocks asset delivery.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 // POST /api/_site/contact — stores a contact-form message in D1
 // (shipsite_contact_messages: id "msg_" + 16 hex, the page it was sent from,
 // the payload JSON with name, email and message, created_at).
@@ -220,7 +252,7 @@ function jsonResponse(obj, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname === "/api/_site/contact" && request.method === "POST") {
@@ -230,8 +262,14 @@ export default {
       return handleEvents(request, env);
     }
     const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    // The public asset response, with a production-only second chance for a
+    // public hashed stylesheet the deploy has moved past: retainedStyle
+    // restores the exact cached copy on a 404 and refreshes the cache on a
+    // 200, and is awaited here so the header pipeline below keeps applying
+    // to whatever response is finally served (security headers included).
+    const retained = await retainedStyle(request, response, env, ctx);
+    const headers = new Headers(retained.headers);
+    const cacheControl = cacheControlFor(new URL(request.url).pathname, retained.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
@@ -255,7 +293,7 @@ export default {
       const manifest = await loadCspManifest(env, request.url);
       // Unknown paths serve the exported 404 page, so its hashes are the
       // right ones for every 404 response regardless of the requested path.
-      const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
+      const routeKey = retained.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
@@ -265,7 +303,7 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    const status = permanentRedirectStatus(retained.status);
+    return new Response(retained.body, { status, statusText: status === retained.status ? retained.statusText : "Permanent Redirect", headers });
   },
 };
