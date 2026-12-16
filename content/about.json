@@ -187,20 +187,39 @@
       "id": "worked-example",
       "title": "A worked example, straight from this calculator",
       "body": "Entered into the calculator on this site: a 10 kg dog at the neutered-adult level, eating a food at 3,800 kcal per kg, one cup of the food weighing 100 g, fed twice a day. The result it produced:",
-      "items": [
-        {
-          "title": "Resting energy requirement",
-          "body": "RER = 70 × 10^0.75 ≈ 394 kcal per day."
-        },
-        {
-          "title": "Daily calories",
-          "body": "At the 1.6 multiplier, MER ≈ 630 kcal per day."
-        },
-        {
-          "title": "Daily portion and per-meal split",
-          "body": "About 166 grams of this food per day (1.7 cups at the 100-gram cup), or about 83 grams per meal across the two feeds."
-        }
-      ]
+      "table": {
+        "caption": "The result, line by line",
+        "columns": [
+          "Quantity",
+          "Value"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Resting energy requirement",
+              "RER = 70 × 10^0.75 ≈ 394 kcal per day"
+            ]
+          },
+          {
+            "cells": [
+              "Daily calories",
+              "At the 1.6 multiplier, MER ≈ 630 kcal per day"
+            ]
+          },
+          {
+            "cells": [
+              "Daily portion",
+              "About 166 grams of this food per day (1.7 cups at the 100-gram cup)"
+            ]
+          },
+          {
+            "cells": [
+              "Per-meal split",
+              "About 83 grams per meal across the two feeds"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-the-site-runs",

@@ -33,7 +33,7 @@ footer.site .smallprint{font-size:13px;color:rgba(33,54,43,.8);padding:0 0 28px;
 /* ---------- hero + tool ---------- */
 .hero{background:var(--field);}
 .hero .wrap{display:grid;grid-template-columns:1fr;gap:18px;padding-top:6px;align-items:start;}
-.hero-copy h1{font-size:42px;line-height:1.08;margin:4px 0 6px;letter-spacing:-0.01em;}
+.hero-copy h1{font-size:var(--text-display, clamp(2.0736rem, 1.8236rem + 1.0255vw, 2.7466rem));line-height:1.08;margin:4px 0 6px;letter-spacing:-0.01em;}
 .hero-copy .lede{font-size:18px;margin:0 0 12px;max-width:685px;}
 /* HeroTool: h1, then the tool itself, then the lead, notes and links — the
    tool is the page's subject on the first screen at every width. */

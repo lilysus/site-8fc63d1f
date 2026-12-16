@@ -1,7 +1,8 @@
-// Puppy food calculator: a full tool page — the puppy calculator sits in
-// the lead like on the homepage, then the approved prose (month table,
-// worked example, FAQ) renders verbatim below it. Same reading-page
-// system as /cat-food-calculator/.
+// Puppy food calculator: a full tool page — the puppy calculator sits
+// directly under the headline (tool-first, like /cat-food-calculator/),
+// then the approved prose (month table, worked example, FAQ) renders
+// verbatim below it. Not an article embedding the tool: this is the
+// tool's own page.
 import FeedingTool from "./FeedingTool";
 import { InlineText, ProseSections } from "./PageSections";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -14,10 +15,9 @@ export default function PuppyFoodCalculatorPage({ content, config }: NativeRoute
     <>
       <SiteHeader config={config} />
       <main id="main" tabIndex={-1}>
-        <article>
-          <div className="wrap page-lead">
-            <h1>{content.h1}</h1>
-          </div>
+        <div className="wrap page-lead">
+          <h1>{content.h1}</h1>
+        </div>
           <div className="wrap tool-band">
             <section className="tool-block" aria-label="Puppy food calculator">
               <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
@@ -45,8 +45,7 @@ export default function PuppyFoodCalculatorPage({ content, config }: NativeRoute
                 </div>
               </section>
             ) : null}
-          </div>
-        </article>
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

@@ -18,8 +18,8 @@ export const round = (value: number, digits = 0) => {
 /** RER (resting energy requirement) in kcal: 70 × kg^0.75 — the dog form. */
 export const rer = (kg: number) => 70 * kg ** 0.75;
 
-/** Feline RER: cats burn less per kilogram than dogs — 70 × kg^0.67. */
-export const catRer = (kg: number) => 70 * kg ** 0.67;
+/** Feline RER: the same published 70 × kg^0.75 allometric form the dog tool uses. */
+export const catRer = (kg: number) => 70 * kg ** 0.75;
 
 /** Puppy growth factors by age in months (fixed constants compiled in). */
 export function puppyGrowthFactor(ageMonths: number): number {
