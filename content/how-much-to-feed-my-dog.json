@@ -169,17 +169,72 @@
       "body": "Daily kcal ÷ your bag's kcal per cup = cups per day. A dog who needs 630 kcal a day eats 630 ÷ 350 ≈ 1.8 cups of a 350 kcal-per-cup food, and 630 ÷ 425 ≈ 1.5 cups of a 425 one — same dog, different cups. Enter your bag's number in the [home calculator](/) and it does this conversion, plus the grams, for you.",
       "anchors": [
         "worked-example"
-      ]
+      ],
+      "table": {
+        "caption": "630 kcal a day, in cups",
+        "columns": [
+          "Bag label",
+          "Cups for a 630 kcal day"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "350 kcal per cup",
+              "≈ 1.8 cups"
+            ]
+          },
+          {
+            "cells": [
+              "400 kcal per cup",
+              "≈ 1.6 cups"
+            ]
+          },
+          {
+            "cells": [
+              "425 kcal per cup",
+              "≈ 1.5 cups"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "grams-vs-cups",
       "title": "The kitchen scale: turning calories into a measurable ration",
-      "body": "Take the 10 kg row of the quick table above: 630 kcal a day is about 1.8 cups of a 350 kcal-per-cup food, but on the scale the same day is one fixed figure — 158 g at the 400 kcal-per-cup food this page's tables assume. The cup is the part that moves: a level scoop of one kibble can weigh anywhere from about 80 to 120 g depending on kibble shape and how full you fill it, while 158 g is 158 g whoever scoops it, which is why the [home calculator](/) leads in grams and shows cups as the conversion. A $10 kitchen scale on the counter does more for portion accuracy than any chart. This is also the quiet source of wrong answers to how much to feed my dog: a ration correct in calories, served in a heaping cup, drifts ten to twenty percent over before anything looks different."
+      "body": "Take the 10 kg row of the quick table above: 630 kcal a day is about 1.8 cups of a 350 kcal-per-cup food, but on the scale the same day is one fixed figure — 158 g at the 400 kcal-per-cup food this page's tables assume.",
+      "items": [
+        {
+          "title": "The cup is the part that moves",
+          "body": "A level scoop of one kibble can weigh anywhere from about 80 to 120 g depending on kibble shape and how full you fill it, while 158 g is 158 g whoever scoops it — which is why the [home calculator](/) leads in grams and shows cups as the conversion."
+        },
+        {
+          "title": "The drift",
+          "body": "A ration correct in calories, served in a heaping cup, drifts ten to twenty percent over before anything looks different — the quiet source of wrong answers to how much to feed my dog."
+        },
+        {
+          "title": "The one-tool fix",
+          "body": "A $10 kitchen scale on the counter does more for portion accuracy than any chart."
+        }
+      ]
     },
     {
       "id": "quick-ref-mismatch",
       "title": "When the quick table and the calculator disagree",
-      "body": "Check three things before distrusting either. The weight: match the dog's ideal weight, not today's. The bag: the table is fixed at 400 kcal per cup, the [home calculator](/) uses yours. The life stage: the table is a neutered adult, while the calculator carries the weight-loss (×0.8), intact (×1.8), active (×2.0) and working (×3.0) lines in the life-stage table below. The calculator's answer is the one built from your dog and your bag, so [let it win](/) and treat the table as the quick sanity check."
+      "body": "Check three things before distrusting either; the calculator's answer is the one built from your dog and your bag, so [let it win](/) and treat the table as the quick sanity check.",
+      "items": [
+        {
+          "title": "The weight",
+          "body": "Match the dog's ideal weight, not today's."
+        },
+        {
+          "title": "The bag",
+          "body": "The table is fixed at 400 kcal per cup, the [home calculator](/) uses yours."
+        },
+        {
+          "title": "The life stage",
+          "body": "The table is a neutered adult, while the calculator carries the weight-loss (×0.8), intact (×1.8), active (×2.0) and working (×3.0) lines in the life-stage table below."
+        }
+      ]
     },
     {
       "id": "feeding-by-age",
@@ -317,7 +372,21 @@
     {
       "id": "treat-quota",
       "title": "The 10% treat budget, worked in grams",
-      "body": "Treats are part of the day's calories, not extra on top, and the cap is 10%: a dog on 630 kcal gets at most about 63 kcal of treats, and the food drops to about 567 to make room — 1.6 cups at a 350 kcal-per-cup food, instead of 1.8, or about 142 g instead of 158 g at the 400 kcal-per-cup food the tables above assume. Pick treats whose kcal per piece the label states, count the day's pieces, and shave the meals deliberately rather than discovering it at the next weigh-in. Watch the quota hardest when hands other than yours feed the dog: the most common way how much to feed my dog drifts over is not the math but an undercounted hand-out at the counter. And the plan asks nothing else of you: it only needs re-running when one of its three inputs changes — a new target weight from the vet, a move into a new life stage, or a new bag with a different kcal per cup. Any of those is a moment to run the numbers again rather than eyeball it."
+      "body": "Treats are part of the day's calories, not extra on top, and the cap is 10%: a dog on 630 kcal gets at most about 63 kcal of treats, and the food drops to about 567 to make room — 1.6 cups at a 350 kcal-per-cup food instead of 1.8, or about 142 g instead of 158 g at the 400 kcal-per-cup food the tables above assume.",
+      "items": [
+        {
+          "title": "Pick countable treats",
+          "body": "Choose treats whose kcal per piece the label states, count the day's pieces, and shave the meals deliberately rather than discovering it at the next weigh-in."
+        },
+        {
+          "title": "Watch the quota hardest when hands other than yours feed the dog",
+          "body": "The most common way how much to feed my dog drifts over is not the math but an undercounted hand-out at the counter."
+        },
+        {
+          "title": "The plan asks nothing else of you",
+          "body": "It only needs re-running when one of its three inputs changes — a new target weight from the vet, a move into a new life stage, or a new bag with a different kcal per cup. Any of those is a moment to run the numbers again rather than eyeball it."
+        }
+      ]
     },
     {
       "id": "underweight-signals",

@@ -171,7 +171,25 @@
     {
       "id": "recalculate",
       "title": "Growth isn't linear: recalculate every month",
-      "body": "A puppy does not grow on the calculator's schedule, so treat the monthly factor as a plan to correct, not a promise. Weigh weekly — a kitchen scale for a small breed, the vet's floor scale for a large one — and expect the number to move in steps, not a smooth line: most puppies sprint through growth spurts of a few ravenous weeks, then stall. Teething, at roughly 3-5 months, is the common appetite dip; hold the calculated portion and let a day of half-eaten meals pass rather than switching foods. One event does change the number for good: desexing, usually between 6 and 12 months, cuts the energy need by roughly a fifth — after it, feed at the low end of the current tier and confirm on the scale. And whenever the vet's growth curve revises the expected adult weight, re-enter it, because RER sits inside every row of the table above."
+      "body": "A puppy does not grow on the calculator's schedule, so treat the monthly factor as a plan to correct, not a promise. Weigh weekly — a kitchen scale for a small breed, the vet's floor scale for a large one — and expect the number to move in steps, not a smooth line.",
+      "items": [
+        {
+          "title": "Growth spurts",
+          "body": "Most puppies sprint through a few ravenous weeks, then stall. Expect the portion to move in steps, not a smooth line."
+        },
+        {
+          "title": "Teething, at roughly 3-5 months",
+          "body": "The common appetite dip: hold the calculated portion and let a day of half-eaten meals pass rather than switching foods."
+        },
+        {
+          "title": "Desexing, usually between 6 and 12 months",
+          "body": "The one event that changes the number for good — it cuts the energy need by roughly a fifth. After it, feed at the low end of the current tier and confirm on the scale."
+        },
+        {
+          "title": "A revised expected adult weight",
+          "body": "Whenever the vet's growth curve revises it, re-enter it, because RER sits inside every row of the table above."
+        }
+      ]
     },
     {
       "id": "example",
@@ -231,7 +249,7 @@
     {
       "id": "puppy-treats",
       "title": "Treats during growth: training rewards that don't unbalance the diet",
-      "body": "Puppy months are training months, and training is paid in treats — which is exactly how a well-measured puppy ends up overfed. Keep the whole day's treat budget under 10% of daily calories, and the easiest way to hold that line is to train with the puppy's own kibble, portioned out of the day's ration before meals rather than on top of them. The cap matters more for a puppy than an adult, because a puppy food is engineered as a whole: calcium, phosphorus and DHA are balanced across everything the puppy eats, so a fifth of the day arriving as adult dog biscuits dilutes the mineral profile the skeleton is counting on even when total calories stay right. The worked example's 5 kg puppy at 702 kcal a day has about 70 kcal of treat budget — roughly seventeen pieces of its own kibble, paid one at a time, which is plenty for a training session.",
+      "body": "Puppy months are training months, and training is paid in treats — which is exactly how a well-measured puppy ends up overfed. Keep the whole day's treat budget under 10% of daily calories, and the easiest way to hold that line is to train with the puppy's own kibble, portioned out of the day's ration before meals rather than on top of them.",
       "table": {
         "caption": "The treat budget on the example puppy",
         "columns": [
@@ -264,7 +282,17 @@
             ]
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "title": "Why the cap matters more for a puppy",
+          "body": "A puppy food is engineered as a whole: calcium, phosphorus and DHA are balanced across everything the puppy eats, so a fifth of the day arriving as adult dog biscuits dilutes the mineral profile the skeleton is counting on even when total calories stay right."
+        },
+        {
+          "title": "The worked example",
+          "body": "The 5 kg puppy at 702 kcal a day has about 70 kcal of treat budget — roughly seventeen pieces of its own kibble, paid one at a time, which is plenty for a training session."
+        }
+      ]
     },
     {
       "id": "see-guide",

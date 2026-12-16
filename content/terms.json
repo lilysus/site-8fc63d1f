@@ -15,8 +15,12 @@
     {
       "id": "what-the-tool-does",
       "title": "What the tool does",
-      "body": "This site is a free feeding calculator. You enter your dog's or cat's ideal body weight, life stage and activity level, and it applies the standard formulas: resting energy requirement (RER = 70 × body weight in kg^0.75) multiplied by a maintenance or growth factor, then converted from the kcal per cup or kcal per kilogram on your pet food label into daily grams and cups, a per-meal split, and food for N days.",
+      "body": "This site is a free feeding calculator. It applies the standard formulas — resting energy requirement (RER = 70 × body weight in kg^0.75) multiplied by a maintenance or growth factor — then converts from the kcal per cup or kcal per kilogram on your pet food label into daily grams and cups, a per-meal split, and food for N days.",
       "items": [
+        {
+          "title": "You enter",
+          "body": "Your dog's or cat's ideal body weight, life stage and activity level."
+        },
         {
           "title": "Estimates, not prescriptions",
           "body": "The output is an estimate based on published formula factors. Real needs vary with breed, health, pregnancy and climate. Treat the numbers as a starting point and adjust to what your pet's body actually does."
@@ -39,8 +43,12 @@
     {
       "id": "no-warranty",
       "title": "No warranty and limitation of liability",
-      "body": "The site and its results are provided as is, without warranty of any kind. To the fullest extent permitted by law, the site's owner is not liable for any loss arising from use of the calculator, your pet's diet or health outcomes.",
+      "body": "The site and its results are provided as is, without warranty of any kind.",
       "items": [
+        {
+          "title": "Limitation of liability",
+          "body": "To the fullest extent permitted by law, the site's owner is not liable for any loss arising from use of the calculator, your pet's diet or health outcomes."
+        },
         {
           "title": "Changes",
           "body": "The site, its features and these terms may change at any time. Continued use after a change means you accept the changed terms."
