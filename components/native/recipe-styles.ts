@@ -3,7 +3,7 @@
 // chrome, the prose pages and the states the controls sheet draws. PageRenderer
 // links this into every page's <head>; nothing styles the page but this file.
 export const recipeStyles: string = `
-:root{--background:#FAF6ED;--surface:#FFFFFF;--text:#21362B;--accent:#2F6B4F;--secondary:#E4A73F;--field:#E4A73F;--rc:20px;--rp:16px;--rk:10px;}
+:root{--background:#FAF6ED;--surface:#FFFFFF;--text:#21362B;--accent:#2F6B4F;--secondary:#E4A73F;--field:#E4A73F;--rc:20px;--rp:16px;--rk:10px;--text-display:clamp(2.0736rem,1.8236rem + 1.0255vw,2.7466rem);--type-display:clamp(2.0736rem,1.8236rem + 1.0255vw,2.7466rem);}
 *{box-sizing:border-box;}
 html{font-family:'Hanken Grotesk','Segoe UI',sans-serif;color:var(--text);background:var(--background);}
 body{margin:0;font-size:17px;line-height:1.6;}
