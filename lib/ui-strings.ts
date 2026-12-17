@@ -10,6 +10,12 @@ export type FeedingStrings = {
   // shared fields
   weight: string;
   unit: string;
+  menu: string;
+  skip: string;
+  show: string;
+  hide: string;
+  moreTools: string;
+  privacyLine: string;
   kg: string;
   lb: string;
   energy: string;
@@ -96,6 +102,12 @@ const en: FeedingStrings = {
   modeGroupLabel: "Mode",
   weight: "Ideal body weight",
   unit: "Unit",
+  menu: "Menu",
+  skip: "Skip to main content",
+  show: "Show",
+  hide: "Hide",
+  moreTools: "More feeding calculators",
+  privacyLine: "Nothing you enter leaves your browser.",
   kg: "kg",
   lb: "lb",
   energy: "Food energy (from the bag label)",

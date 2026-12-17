@@ -45,8 +45,7 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
               </p>
             ) : null}
           </div>
-          <div className="wrap">
-            <ProseSections sections={content.sections ?? []} />
+          <ProseSections sections={content.sections ?? []} />
             {content.faq && content.faq.length > 0 ? (
               <section id="faq" className="section">
                 <div className="section-flow">
@@ -63,7 +62,6 @@ export default function AboutPage({ content, config }: NativeRouteProps) {
                 </div>
               </section>
             ) : null}
-          </div>
         </article>
       </main>
       <SiteFooter config={config} />

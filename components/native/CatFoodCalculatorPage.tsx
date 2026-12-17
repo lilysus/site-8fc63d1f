@@ -21,6 +21,7 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
     <>
       <SiteHeader config={config} />
       <main id="main" tabIndex={-1}>
+        <article>
         <div className="wrap page-lead">
           <h1>{content.h1}</h1>
         </div>
@@ -53,8 +54,7 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
             </p>
           ) : null}
         </div>
-        <div className="wrap">
-          <ProseSections sections={content.sections ?? []} />
+        <ProseSections sections={content.sections ?? []} />
           {content.faq && content.faq.length > 0 ? (
             <section id="faq" className="section">
               <h2>Cat feeding FAQ</h2>
@@ -72,7 +72,7 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
               </div>
             </section>
           ) : null}
-        </div>
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

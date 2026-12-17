@@ -30,9 +30,8 @@ export default function TermsPage({ content, config }: NativeRouteProps) {
             </p>
           ) : null}
         </div>
+        <ProseSections sections={sections} faq={content.faq} />
         <div className="wrap">
-          <ProseSections sections={sections} />
-          {content.faq?.length ? <ProseSections sections={[]} faq={content.faq} /> : null}
           <p className="closing quiet">
             <a href="/">Back to the dog food calculator</a>
           </p>

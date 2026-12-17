@@ -14,8 +14,8 @@ export default function CookiesPage({ content, config }: NativeRouteProps) {
           <h1>{content.h1}</h1>
           <p className="lede"><InlineText text={content.heroText} as="span" /></p>
         </div>
+        <ProseSections sections={content.sections ?? []} faq={content.faq} />
         <div className="wrap">
-          <ProseSections sections={content.sections ?? []} faq={content.faq} />
           <p className="closing quiet">
             <a href="/">Back to the dog food calculator</a>
           </p>

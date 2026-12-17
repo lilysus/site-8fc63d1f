@@ -63,6 +63,12 @@ export function PlainTable({ table }: { table: PageTable }) {
           ))}
         </tbody>
       </table>
+      {table.lastCheckedAt ? (
+        <p className="table-note">
+          Figures checked{" "}
+          <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time> against the sources listed with each row.
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -70,8 +76,12 @@ export function PlainTable({ table }: { table: PageTable }) {
 export function ProseSections({ sections, faq }: { sections: PageSection[]; faq?: { question: string; answer: string }[] }) {
   return (
     <>
-      {sections.map((s) => (
-        <section key={s.id} id={s.id} className="section">
+      {sections.map((s, i) => (
+        <section
+          key={s.id}
+          id={s.id}
+          className={i % 2 === 0 ? "section section-alt" : "section"}
+        >
           {s.anchors?.map((a) => (
             <span key={a} id={a} className="anchor-alias" />
           ))}

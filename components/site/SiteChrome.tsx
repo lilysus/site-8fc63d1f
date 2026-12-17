@@ -1,93 +1,123 @@
-// The site's shared chrome: the ochre bar with the brand mark and the nav, and
-// the footer with its groups and the smallprint. Every top-level page the site
-// publishes is reachable from one of them; the look is the approved comp's.
 "use client";
-
+// Site chrome. The contract this file must keep: SiteHeader/SiteFooter
+// signatures ({ config, currentPath? } / { config }), nav links carrying
+// aria-current, config.brandLogo, config.footerGroups, config.footerNote,
+// named links and buttons, and the skip link. The look is the site's own:
+// a plain bar on the sage ground, the nav in one group, a drawer menu on
+// phones (see app/globals.css).
 import { usePathname } from "next/navigation";
-import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
 
-export type ChromeProps = { config: SiteConfig; currentPath?: string };
+type NavItem = { label: string; href: string };
+type NavGroup = { title: string; links: NavItem[] };
+type ChromeConfig = {
+  brandName?: string | null;
+  brandLogo?: string | null;
+  nav?: NavItem[];
+  footerGroups?: NavGroup[];
+  footerNote?: string | null;
+};
 
-const FALLBACK_GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
+const FALLBACK_NAV: NavItem[] = [
+  { label: "Dog Food Calculator", href: "/" },
+  { label: "Puppy Food Calculator", href: "/puppy-food-calculator/" },
+  { label: "Cat Food Calculator", href: "/cat-food-calculator/" },
+  { label: "Feeding Guide", href: "/how-much-to-feed-my-dog/" },
+  { label: "About", href: "/about/" },
+];
+
+const FALLBACK_GROUPS: NavGroup[] = [
   {
-    title: "Calculator",
+    title: "Calculators",
     links: [
-      { label: "Dog food calculator", href: "/" },
-      { label: "Cat food calculator", href: "/cat-food-calculator/" },
+      { label: "Dog Food Calculator", href: "/" },
+      { label: "Puppy Food Calculator", href: "/puppy-food-calculator/" },
+      { label: "Cat Food Calculator", href: "/cat-food-calculator/" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { label: "Feeding Guide", href: "/how-much-to-feed-my-dog/" },
+      { label: "About", href: "/about/" },
       { label: "Contact", href: "/contact/" },
     ],
   },
   {
-    title: "Trust",
+    title: "Legal",
     links: [
-      { label: "Privacy policy", href: "/privacy/" },
-      { label: "Terms of use", href: "/terms/" },
-      { label: "Cookie policy", href: "/cookies/" },
+      { label: "Privacy Policy", href: "/privacy/" },
+      { label: "Terms of Use", href: "/terms/" },
+      { label: "Cookie Policy", href: "/cookies/" },
     ],
   },
 ];
 
-function BrandMark() {
+function isActive(href: string, path: string): boolean {
+  if (href === "/") return path === "/";
+  return path === href || `${path}/` === href;
+}
+
+function navLink(item: NavItem, path: string) {
   return (
-    <svg width="40" height="22" viewBox="0 0 64 34" aria-hidden="true">
-      <path d="M8 12h48a24 20 0 0 1-48 0Z" fill="#2F6B4F" />
-      <path d="M17 10a15 8 0 0 1 30 0Z" fill="#FAF6ED" />
-      <rect x="6" y="28" width="52" height="5" rx="2.5" fill="#2F6B4F" />
-    </svg>
+    <a
+      key={item.href}
+      href={item.href}
+      aria-current={isActive(item.href, path) ? "page" : undefined}
+    >
+      {item.label}
+    </a>
   );
 }
 
-export function SiteHeader({ config, currentPath }: ChromeProps) {
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: ChromeConfig;
+  currentPath?: string;
+}) {
   const pathname = usePathname();
-  const path = currentPath ?? pathname;
-  const nav = config.nav?.length
-    ? config.nav
-    : [
-        { label: "Home", href: "/" },
-        { label: "Contact", href: "/contact/" },
-      ];
+  const path = currentPath ?? pathname ?? "/";
+  const strings = uiStringsFor("en");
+  const nav = config.nav?.length ? config.nav : FALLBACK_NAV;
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to main content
+        {strings.skip}
       </a>
-      <header className="site">
-        <div className="wrap">
-          <nav className="bar" aria-label="Main">
-            <a className="brand" href="/">
-              {config.brandLogo ? (
-                <img className="brand-logo" src={config.brandLogo} alt="" />
-              ) : (
-                <BrandMark />
-              )}
-              {config.brandName}
-            </a>
-            <div className="links">
-              {nav.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  aria-current={item.href === path ? "page" : undefined}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
+      <header className="ss-header">
+        <div className="ss-header-row">
+          <a className="ss-brand" href="/" aria-label={`${config.brandName ?? "Dog Food Calculator"} — home`}>
+            {config.brandLogo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} />
+            ) : null}
+            <span className="brand-name">{config.brandName ?? "Dog Food Calculator"}</span>
+          </a>
+          <nav className="ss-header-nav" aria-label="Main">
+            {nav.map((item) => navLink(item, path))}
           </nav>
+          <details className="ss-header-menu">
+            <summary aria-label={strings.menu}>{strings.menu}</summary>
+            <nav className="ss-header-drawer" aria-label="All pages">
+              {nav.map((item) => navLink(item, path))}
+            </nav>
+          </details>
         </div>
       </header>
     </>
   );
 }
 
-export function SiteFooter({ config }: ChromeProps) {
+export function SiteFooter({ config }: { config: ChromeConfig }) {
   const groups = config.footerGroups?.length ? config.footerGroups : FALLBACK_GROUPS;
   return (
-    <footer className="site">
-      <div className="wrap">
-        <div className="cols">
+    <footer className="ss-footer">
+      <div className="ss-footer-inner">
+        <div className="ss-footer-columns">
           {groups.map((group) => (
-            <div key={group.title}>
+            <div key={group.title} className="ss-footer-group">
               <h2>{group.title}</h2>
               <ul>
                 {group.links.map((link) => (

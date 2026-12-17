@@ -271,24 +271,20 @@
 ],
   "nav": [
   {
-    "label": "Dog Food Calculator",
-    "href": "/"
-  },
-  {
-    "label": "About",
-    "href": "/about/"
+    "label": "Puppy Food Calculator",
+    "href": "/puppy-food-calculator/"
   },
   {
     "label": "Cat Food Calculator",
     "href": "/cat-food-calculator/"
   },
   {
-    "label": "Contact",
-    "href": "/contact/"
-  },
-  {
     "label": "Feeding Guide",
     "href": "/how-much-to-feed-my-dog/"
+  },
+  {
+    "label": "About",
+    "href": "/about/"
   }
 ],
   "navGroups": [

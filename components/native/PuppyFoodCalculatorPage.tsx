@@ -15,6 +15,7 @@ export default function PuppyFoodCalculatorPage({ content, config }: NativeRoute
     <>
       <SiteHeader config={config} />
       <main id="main" tabIndex={-1}>
+        <article>
         <div className="wrap page-lead">
           <h1>{content.h1}</h1>
         </div>
@@ -27,8 +28,7 @@ export default function PuppyFoodCalculatorPage({ content, config }: NativeRoute
             </p>
             {content.toolNote ? <p className="tool-note">{content.toolNote}</p> : null}
           </div>
-          <div className="wrap">
-            <ProseSections sections={content.sections ?? []} />
+          <ProseSections sections={content.sections ?? []} />
             {content.faq && content.faq.length > 0 ? (
               <section id="faq" className="section">
                 <div className="section-flow">
@@ -45,7 +45,7 @@ export default function PuppyFoodCalculatorPage({ content, config }: NativeRoute
                 </div>
               </section>
             ) : null}
-        </div>
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

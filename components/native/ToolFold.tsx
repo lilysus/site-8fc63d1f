@@ -8,11 +8,15 @@ export default function ToolFold({
   id,
   labelId,
   label,
+  showLabel = "Show",
+  hideLabel = "Hide",
   children,
 }: {
   id: string;
   labelId: string;
   label: string;
+  showLabel?: string;
+  hideLabel?: string;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -27,7 +31,7 @@ export default function ToolFold({
           aria-controls={id}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "Hide" : "Show"}
+          {open ? hideLabel : showLabel}
         </button>
       </div>
       <div id={id} hidden={!open}>

@@ -133,9 +133,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           </div>
         </div>
         {content.sections && content.sections.length > 1 ? (
-          <div className="wrap">
-            <ProseSections sections={content.sections.slice(1)} />
-          </div>
+          <ProseSections sections={content.sections.slice(1)} />
         ) : null}
         <div className="wrap">
           <p className="closing quiet">
