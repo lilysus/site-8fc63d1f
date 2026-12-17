@@ -8,32 +8,32 @@
     {
       "id": "data-categories",
       "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "This site processes the following categories of data: what a visitor types into a calculator (a weight, a life stage, an activity level, and the calorie figures read off a pet food label), which is computed entirely in the visitor's own browser and never sent to the site; anonymous, aggregate counts of page views and calculator runs, which carry no cookies, no account and no identifiers, and which are not recorded at all for browsers sending Do Not Track or Global Privacy Control; and, when a visitor uses the contact form, the message itself together with the reply address it is sent from."
     },
     {
       "id": "processors",
       "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
+      "body": "The calculators run entirely in the visitor's browser; the values entered are never transmitted to this site or to any third party. The pages themselves are served by the site's hosting provider (Cloudflare), which delivers them and may keep standard server logs for security and uptime. The aggregate counts described above are recorded by the site's own Worker and stored as bare totals. A contact message sent through the contact form is delivered to the site's own server and stored in the site's database so the operator can read and reply to it. No advertising network, no analytics service and no social platform receives anything from this site. No personal data beyond what is listed here is collected."
     },
     {
       "id": "retention",
       "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+      "body": "Values entered into a calculator are kept for the life of the page only: they are never written to the site's servers, so there is nothing on the site's side to retain or delete. Aggregate counts are kept as totals - which pages were viewed and which calculators ran - with no per-visit records and no identifiers attached. Contact messages are kept only as long as needed to read and answer them, and can be deleted on request."
     },
     {
       "id": "rights-contact",
       "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "body": "There is no account on this site and no profile to export, correct or delete, because the site stores none of the data a calculator uses. To ask what is held from a contact message you sent, to have it removed, or to raise any other privacy question, write to the operator through the [contact form](/contact/). Requests are answered within a reasonable time."
     },
     {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "body": "Dog Food Calculator is an independent project. It is not affiliated with, endorsed by or acting for any pet food manufacturer, retailer or veterinary organisation, and it takes no advertising or affiliate commissions. Brand and product names that appear on the site appear only as neutral, factual references - for example, the calorie density a visitor reads off a bag - and imply no relationship with their owners."
     },
     {
       "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Your inputs",
+      "body": "This site does not handle files at all. The calculators take typed numbers - a weight, a life stage and the calorie figures printed on the bag - and nothing else, so nothing is uploaded and nothing is stored. The whole calculation happens on the visitor's device; closing the tab leaves nothing behind. There is no sign-in, no upload and no account."
     }
   ],
   "schema": {

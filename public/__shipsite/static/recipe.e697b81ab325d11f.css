@@ -4,7 +4,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em}
  
 .ss-field-control{display:flex;gap:0;align-items:stretch}
 .ss-field-control input{flex:3;min-width:0;border:2px solid var(--line);border-radius:var(--radius-inner) 0 0 var(--radius-inner);border-right:none}
-.ss-field-control select{flex:0 0 110px;border:2px solid var(--line);border-radius:0 var(--radius-inner) var(--radius-inner) 0}
+.ss-field-control select{flex:0 0 140px;border:2px solid var(--line);border-radius:0 var(--radius-inner) var(--radius-inner) 0}
 .ss-field:not(.ss-field-control) input,select.ss-alone{flex:1;min-width:0;border:2px solid var(--line);border-radius:var(--radius-inner)}
 input,select{appearance:none;font:inherit;font-size:1.05rem;color:var(--text);background:#fff;padding:12px 14px;min-height:48px;box-sizing:border-box}
  

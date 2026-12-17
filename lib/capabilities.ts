@@ -75,7 +75,7 @@ export const capabilityContracts: CapabilityContract[] = [
       }
     ],
     "states": {
-      "idle": "empty fields, Calculate reads 'Calculate feeding amounts'",
+      "idle": "opens filled at the acceptance-sample values; Calculate reads 'Calculate feeding amounts' and is ready on arrival",
       "working": "instant, no wait state",
       "success": "result well fills: MER kcal, RER line, grams, cups, per-meal, N-day amount",
       "error": "inline message beside the empty or invalid field",
@@ -84,8 +84,8 @@ export const capabilityContracts: CapabilityContract[] = [
     "validation": [
       {
         "id": "weight-range",
-        "rule": "0.5 ≤ weight ≤ 120 after unit conversion",
-        "message": "Enter a weight between 0.5 and 120 kg (or its lb equivalent)."
+        "rule": "weight > 0 required; warns outside 1–90 kg (2–200 lb) after unit conversion, never blocks",
+        "message": "Enter an ideal weight above zero"
       }
     ],
     "limits": {
@@ -266,13 +266,13 @@ export const capabilityContracts: CapabilityContract[] = [
     "validation": [
       {
         "id": "cat-weight-range",
-        "rule": "1 ≤ weight ≤ 15 after unit conversion",
-        "message": "Enter a weight between 1 and 15 kg."
+        "rule": "weight > 0 required; warns outside 1–12 kg (2–26 lb) after unit conversion, never blocks",
+        "message": "Enter an ideal weight above zero"
       }
     ],
     "limits": {
       "maxInputBytes": 1024,
-      "notes": "pure client-side math; acceptance sample: 4 kg indoor → RER 177 → 213 kcal/day, 53 g at 4000 kcal/kg, 0.5 cups, 27 g per meal"
+      "notes": "pure client-side math; acceptance sample: 4 kg indoor → RER 177 → 213 kcal/day, 53 g at 4000 kcal/kg, 0.55 cups (96 g cup), 27 g per meal"
     },
     "telemetry": [
       "task-start",

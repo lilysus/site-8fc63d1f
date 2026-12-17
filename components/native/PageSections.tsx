@@ -2,7 +2,7 @@
 // tables and figures, in the content array's order. Frozen copy renders
 // verbatim; the only markup it carries is markdown-style links.
 import type { PageSection, PageImage, PageTable } from "../../lib/content";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 export function InlineText({ text, as = "p" }: { text: string; as?: "p" | "span" }) {
   const parts: ReactNode[] = [];
@@ -40,6 +40,18 @@ export function Figure({ image, className }: { image: PageImage; className?: str
 }
 
 export function PlainTable({ table }: { table: PageTable }) {
+  // The checked date states once beside the table; source links render only
+  // where the table's rows actually carry one, so the sentence never names
+  // sources that are not linked on the page.
+  const sources = [
+    ...new Set(
+      table.rows
+        .map((r) => r.sourceUrl)
+        .filter((u): u is string => Boolean(u))
+    ),
+  ];
+  const host = (u: string) =>
+    u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
   return (
     <div className="table-box">
       <table className="plain">
@@ -66,7 +78,15 @@ export function PlainTable({ table }: { table: PageTable }) {
       {table.lastCheckedAt ? (
         <p className="table-note">
           Figures checked{" "}
-          <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time> against the sources listed with each row.
+          <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+          {sources.length > 0
+            ? sources.map((u, i) => (
+                <Fragment key={u}>
+                  {i === 0 ? " against " : ", "}
+                  <a href={u}>{host(u)}</a>
+                </Fragment>
+              ))
+            : "."}
         </p>
       ) : null}
     </div>

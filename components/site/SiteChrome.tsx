@@ -8,25 +8,22 @@
 import { usePathname } from "next/navigation";
 import { uiStringsFor } from "../../lib/ui-strings";
 
-type NavItem = { label: string; href: string };
-type NavGroup = { title: string; links: NavItem[] };
 type ChromeConfig = {
   brandName?: string | null;
   brandLogo?: string | null;
-  nav?: NavItem[];
-  footerGroups?: NavGroup[];
+  nav?: { label: string; href: string }[];
+  footerGroups?: { title: string; links: { label: string; href: string }[] }[];
   footerNote?: string | null;
 };
 
-const FALLBACK_NAV: NavItem[] = [
-  { label: "Dog Food Calculator", href: "/" },
+const FALLBACK_NAV: { label: string; href: string }[] = [
   { label: "Puppy Food Calculator", href: "/puppy-food-calculator/" },
   { label: "Cat Food Calculator", href: "/cat-food-calculator/" },
   { label: "Feeding Guide", href: "/how-much-to-feed-my-dog/" },
   { label: "About", href: "/about/" },
 ];
 
-const FALLBACK_GROUPS: NavGroup[] = [
+const FALLBACK_GROUPS: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Calculators",
     links: [
@@ -58,7 +55,7 @@ function isActive(href: string, path: string): boolean {
   return path === href || `${path}/` === href;
 }
 
-function navLink(item: NavItem, path: string) {
+function navLink(item: { label: string; href: string }, path: string) {
   return (
     <a
       key={item.href}

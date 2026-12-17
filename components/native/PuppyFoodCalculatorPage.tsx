@@ -21,7 +21,7 @@ export default function PuppyFoodCalculatorPage({ content, config }: NativeRoute
         </div>
           <div className="wrap tool-band">
             <section className="tool-block" aria-label="Puppy food calculator">
-              <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
+              <FeedingTool strings={strings} variant="puppy" id="puppy-tool" />
             </section>
             <p className="lede">
               <InlineText text={content.heroText} as="span" />

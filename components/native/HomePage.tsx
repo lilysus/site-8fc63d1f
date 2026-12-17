@@ -1,8 +1,8 @@
 // The home page: the approved first screen — one compact h1 as the tool's
-// title, then the tool card itself filling the screen, then the short answer
-// below the tool; the approved sections follow, banded full-bleed.
+// title, the bag-label card with the life-stage ticks filling the screen, the
+// lede under the tool; the approved sections follow, ending in the accent
+// closing band back at the tool.
 import FeedingTool from "./FeedingTool";
-import ToolFold from "./ToolFold";
 import { InlineText, ProseSections } from "./PageSections";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import FunnelVisit from "./FunnelVisit";
@@ -17,42 +17,18 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <FunnelVisit />
       <main id="main" tabIndex={-1}>
-        <section className="hero">
+        <section className="hero" id="calculator">
           <h1>{content.h1}</h1>
-          <div className="hero-tool">
-            <FeedingTool strings={strings} mode="adult" id="tool" />
-          </div>
+          <FeedingTool strings={strings} variant="home" id="tool" />
           <p className="hero-intro">
             <InlineText text={content.heroText} as="span" />
           </p>
         </section>
-        {/* Page-length: the sibling calculators fold behind one disclosure so
-            the home's first screen stays the dog tool; every tool stays
-            pressable by opening the fold. Raw ratios are no longer on this
-            route's declared tools, so the fold carries puppy and cat only. */}
-        <div className="wrap tool-band">
-          <ToolFold
-            id="more-tools"
-            labelId="other-tools"
-            label={strings.moreTools}
-            showLabel={strings.show}
-            hideLabel={strings.hide}
-          >
-            <section className="tool-block" aria-label={strings.toolPuppy}>
-              <h2>{strings.toolPuppy}</h2>
-              <FeedingTool strings={strings} mode="puppy" id="puppy-tool" />
-            </section>
-            <section className="tool-block" aria-label={strings.toolCat}>
-              <h2>{strings.toolCat}</h2>
-              <FeedingTool strings={strings} mode="cat" id="cat-tool" />
-            </section>
-          </ToolFold>
-        </div>
         <ProseSections sections={content.sections ?? []} faq={content.faq} />
         {/* Closing: the page's one action, back at the tool at the top. */}
         {cta ? (
           <section className="closing" aria-label={cta.label}>
-            <a className="btn-primary" href={cta.href}>
+            <a className="btn-primary" href="#calculator">
               {cta.label}
             </a>
           </section>

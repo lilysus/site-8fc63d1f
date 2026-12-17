@@ -27,7 +27,7 @@ export default function CatFoodCalculatorPage({ content, config }: NativeRoutePr
         </div>
         <div className="wrap tool-band">
           <section id="calculator" className="tool-block" aria-label="Cat food calculator">
-            <FeedingTool strings={strings} mode="cat" id="cat-tool" />
+            <FeedingTool strings={strings} variant="cat" id="cat-tool" />
           </section>
           <p className="lede">
             <InlineText text={content.heroText} as="span" />

@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "Runs in your browser",
-          "body": "Nothing you type is uploaded; the whole calculation happens on your device, which is why the page works without an account."
+          "body": "Nothing you enter into a calculator is uploaded; the whole calculation happens on your device, which is why the page works without an account."
         },
         {
           "title": "Built-in puppy growth table",
@@ -27,7 +27,7 @@
     {
       "id": "what-it-does-not-do",
       "title": "What this site does not do",
-      "body": "It does not sell food, take commissions from brands, rank products or replace a veterinarian. It gives no medical advice, and it does not store your data or ask you to sign in.",
+      "body": "It does not sell food, take commissions from brands, rank products or replace a veterinarian. It gives no medical advice, it does not store what you enter into the calculators, and it does not ask you to sign in.",
       "items": [
         {
           "title": "No brand ties",

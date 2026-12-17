@@ -179,7 +179,7 @@ main a:not([class]) {
   display: flex;
   align-items: center;
   gap: 20px;
-  max-width: 1120px;
+  max-width: 1040px;
   margin-inline: auto;
   padding: 12px 24px;
   min-height: 64px;
@@ -292,11 +292,23 @@ main a:not([class]) {
   .ss-header-menu {
     display: block;
   }
+  /* one row on phones: brand left, menu right */
+  .ss-header-row {
+    padding: 10px 20px;
+    gap: 12px;
+  }
+  .ss-brand {
+    font-size: 1.02rem;
+    gap: 8px;
+  }
+  .ss-header-menu summary {
+    padding: 10px 12px;
+  }
 }
 
 /* ===== Footer ===== */
 .ss-footer-inner {
-  max-width: 1120px;
+  max-width: 1040px;
   margin-inline: auto;
   padding: 40px 24px 28px;
   display: flex;
@@ -342,7 +354,7 @@ main a:not([class]) {
 
 /* ===== Wrap / leads / CTAs ===== */
 .wrap {
-  max-width: 1120px;
+  max-width: 1040px;
   margin-inline: auto;
   padding-inline: 24px;
 }
@@ -445,8 +457,33 @@ main a:not([class]) {
   color: var(--text-muted);
 }
 .tool-fold {
-  max-width: 880px;
+  max-width: 992px;
   margin-inline: auto;
+}
+/* "kcal per cup" needs more room than recipe's old 110px basis gives it */
+.ss-field-control select {
+  flex: 0 0 140px;
+}
+/* Phone header stays one row: brand left, menu right (recipe's wrap rule loses to this specificity) */
+@media (max-width: 899px) {
+  .ss-header .ss-header-row {
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding-inline: 16px;
+  }
+  .ss-header .ss-brand {
+    min-width: 0;
+  }
+  .ss-header .brand-name {
+    white-space: nowrap;
+  }
+  .ss-header .ss-header-menu {
+    position: relative;
+  }
+  .ss-header .ss-header-menu[open] .ss-header-drawer {
+    box-shadow: 0 10px 24px rgba(29, 92, 79, 0.18);
+    z-index: 30;
+  }
 }
 .tool-fold-head {
   display: flex;
@@ -557,7 +594,7 @@ main a:not([class]) {
   background: var(--surface);
 }
 .ss-header-row {
-  max-width: var(--wrap-max, 1120px);
+  max-width: 1040px;
   margin: 0 auto;
   padding: 12px 24px;
   display: flex;
@@ -666,7 +703,7 @@ main a:not([class]) {
   background: var(--surface-alt);
 }
 .ss-footer-inner {
-  max-width: var(--wrap-max, 1120px);
+  max-width: 1040px;
   margin: 0 auto;
   padding: 48px 24px 32px;
 }
@@ -1000,7 +1037,7 @@ textarea:hover {
   padding: 56px 24px;
 }
 .section > * {
-  max-width: 880px;
+  max-width: 992px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -1018,7 +1055,7 @@ textarea:hover {
   gap: 14px;
 }
 .section-flow p {
-  max-width: 72ch;
+  max-width: 85ch;
   text-wrap: pretty;
 }
 .section-fold summary {
@@ -1290,3 +1327,266 @@ figcaption {
     scroll-behavior: auto;
   }
 }
+
+/* ===== Approved-drawing pass: result well, one-screen loop, closing band, phone header ===== */
+
+/* The result lands in the deep-pine well (design direction, 2026-12-17). */
+.tool-card .readout {
+  background: var(--accent, #1D5C4F);
+  color: #F7F6F1;
+  border-radius: var(--radius-inner, 12px);
+  padding: 20px 20px 16px;
+  animation: well-in 200ms ease-out both;
+}
+.tool-card .readout .big { color: #F7F6F1; font-variant-numeric: tabular-nums; }
+.tool-card .readout .chain span { color: #CBD9D3; }
+.tool-card .readout .alt-unit { color: #CBD9D3; }
+.tool-card .readout .bar-label { color: #CBD9D3; }
+.tool-card .readout .supply,
+.tool-card .readout .disclaimer,
+.tool-card .readout .hint-line,
+.tool-card .readout .treats-line { color: #CBD9D3; }
+.tool-card .readout .portion-bar { background: rgba(247, 246, 241, 0.14); }
+.tool-card .readout .portion-bar span {
+  background: #F7F6F1;
+  color: #1D5C4F;
+  border-color: rgba(247, 246, 241, 0.35);
+}
+.tool-card .readout .meal-list li { color: #F7F6F1; }
+.tool-card .readout .unit-toggle {
+  background: transparent;
+  color: #F7F6F1;
+  border: 2px solid rgba(247, 246, 241, 0.55);
+}
+.tool-card .readout .unit-toggle:hover { background: rgba(247, 246, 241, 0.12); }
+.tool-card .readout .unit-toggle[aria-pressed="true"] { background: #F7F6F1; color: #1D5C4F; }
+.tool-card .readout .download-plan { background: #F7F6F1; color: #1D5C4F; }
+.tool-card .readout .download-plan:hover { background: #FFFFFF; }
+@keyframes well-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-card .readout { animation: none; }
+}
+
+/* One-screen loop at desktop: form left, the well right, both inside the card. */
+@media (min-width: 1080px) {
+  .tool-card[data-state="result"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    gap: 26px;
+    align-items: start;
+  }
+  .tool-card[data-state="result"] > form { grid-column: 1; }
+  .tool-card[data-state="result"] > .readout { grid-column: 2; }
+  .tool-card[data-state="result"] > .tool-guide-link,
+  .tool-card[data-state="result"] > .error-line { grid-column: 1 / -1; }
+}
+
+/* The closing band carries the accent; the page's one action inverts on it. */
+.closing { background: var(--accent, #1D5C4F); }
+.closing .btn-primary { background: #F7F6F1; color: #1D5C4F; }
+.closing .btn-primary:hover { background: #FFFFFF; }
+
+/* The primary's not-ready state: same shape and hue, lowered contrast; the
+   press still answers (the form points at the empty weight field). */
+.btn-primary[aria-disabled="true"] {
+  background: #9DB6AE;
+  color: #26332F;
+}
+.btn-primary[aria-disabled="true"]:hover { background: #8FACA3; }
+
+/* Phone header stays one row: the brand shrinks, the menu sits beside it. */
+.ss-header-row { flex-wrap: nowrap; align-items: center; }
+.ss-header .ss-brand { min-width: 0; }
+.ss-header .brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 479px) {
+  .ss-header-row { gap: 12px; padding-inline: 16px; }
+  .ss-header .brand-name { font-size: 15px; }
+  .ss-header details > summary { padding: 10px 12px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .ss-header .brand-name { font-size: 13.5px; }
+}
+
+/* ===== The feeding instrument (ss-tool) =====
+   The site's classes for the calculators. The kit (frame.css) frames .ss-tool;
+   the recipe (loaded after this sheet) owns the input, tick and primary bases.
+   Rules here that must beat the recipe carry two classes or more. */
+
+/* Fields: label above its control, hint under it — one cell per field. */
+.ss-fields[data-columns] > .ss-field,
+.ss-fields:not([data-columns]) > .ss-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  grid-row: auto;
+}
+.ss-fields[data-columns] > .ss-field { align-self: stretch; }
+.ss-fields:not([data-columns]) { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .ss-fields:not([data-columns]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ss-fields:not([data-columns]) > .ss-field { grid-column: span 1; }
+}
+.ss-fields-more { margin-top: 14px; }
+.ss-field-label { font-weight: 600; font-size: 0.98rem; color: var(--text); }
+.ss-field-hint { margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--text-muted); }
+
+/* Life-stage ticks: real radios, the label is the tick. */
+.ss-tool .ss-modes { display: flex; inline-size: 100%; }
+.ss-modes .ss-mode {
+  flex: 1 1 0;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+.ss-modes .ss-mode-input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ss-modes .ss-mode:has(.ss-mode-input:checked) { background: var(--accent); color: var(--on-accent); }
+.ss-modes .ss-mode:has(.ss-mode-input:checked):hover { background: var(--accent-deep); }
+.ss-modes .ss-mode:has(.ss-mode-input:checked):active { background: var(--accent-pressed); }
+.ss-modes .ss-mode:has(.ss-mode-input:focus-visible) {
+  outline: 3px solid var(--accent-pressed);
+  outline-offset: 2px;
+}
+@media (max-width: 719px) {
+  .ss-modes .ss-mode { padding: 12px 6px; font-size: 0.95rem; }
+}
+
+/* Actions: the primary under the inputs, one hint line under it. */
+.ss-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-top: 18px; }
+.ss-actions .ss-primary { inline-size: 100%; }
+.ss-ready-hint { margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--text-muted); text-align: center; min-block-size: 1.2em; }
+.ss-warn { margin: 12px 0 0; font-size: 0.9rem; line-height: 1.45; color: #8a4a12; }
+
+/* More options: one closed fold, its summary a quiet control. */
+.ss-tool-more > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.ss-tool-more > summary::-webkit-details-marker { display: none; }
+.ss-tool-more > summary::after {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(0, -2px);
+}
+.ss-tool-more[open] > summary::after { transform: rotate(-135deg) translate(0, -2px); }
+.ss-tool-more > summary:hover { color: var(--text); }
+
+/* Result: the deep-pine well, painted only once there is a plan. Before it
+   the readout is an empty, unstyled div; on error only the error line shows. */
+.ss-tool > .ss-readout:empty { display: none; }
+.ss-tool[data-state="result"] .ss-readout {
+  margin-top: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-inner);
+  padding: 26px 24px 22px;
+  animation: well-in 0.28s ease-out;
+}
+@keyframes well-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.ss-result { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.ss-plan-label {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(247, 246, 241, 0.82);
+}
+.ss-plan-kcal { margin: 0; font-size: 1rem; color: rgba(247, 246, 241, 0.92); }
+.ss-plan-kcal strong {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  margin-right: 6px;
+}
+.ss-plan-rer { margin: 0; font-size: 0.9rem; color: rgba(247, 246, 241, 0.8); font-variant-numeric: tabular-nums; }
+.ss-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 16px 0 0;
+  background: rgba(247, 246, 241, 0.1);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+@media (max-width: 479px) { .ss-figures { grid-template-columns: minmax(0, 1fr); } }
+.ss-figure { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ss-figure dt { font-size: 0.85rem; color: rgba(247, 246, 241, 0.8); }
+.ss-figure dd { margin: 0; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* The per-meal scale bar: equal segments, one per meal, drawn from the count. */
+.ss-portions { display: flex; gap: 3px; margin: 16px 0 0; }
+.ss-portion {
+  flex: 1 1 0;
+  min-width: 0;
+  background: rgba(247, 246, 241, 0.14);
+  border-radius: 6px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ss-portion-name { font-size: 13px; line-height: 1.2; color: rgba(247, 246, 241, 0.85); text-align: center; }
+.ss-portion-g { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.ss-plan-note { margin: 12px 0 0; font-size: 0.88rem; line-height: 1.45; color: rgba(247, 246, 241, 0.88); }
+.ss-plan-note.ss-plan-privacy { font-size: 13px; color: rgba(247, 246, 241, 0.72); }
+.ss-csv {
+  appearance: none;
+  margin: 16px 0 0;
+  inline-size: 100%;
+  min-block-size: 46px;
+  background: transparent;
+  border: 2px solid rgba(247, 246, 241, 0.7);
+  border-radius: var(--radius-inner);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ss-csv:hover { background: rgba(247, 246, 241, 0.14); }
+.ss-csv:active { background: rgba(247, 246, 241, 0.24); }
+.ss-readout :is(button, a, input, select, summary):focus-visible { outline-color: var(--on-accent); }
+
+/* The desktop loop: form left, well right, the whole tool one screen tall. */
+@media (min-width: 1080px) {
+  .ss-tool[data-state="result"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    column-gap: 26px;
+    align-items: start;
+  }
+  .ss-tool[data-state="result"] > form { grid-column: 1; grid-row: 1; }
+  .ss-tool[data-state="result"] > .ss-readout { grid-column: 2; grid-row: 1; margin-top: 0; }
+}
+
+/* The tool fills the hero's measure without shrinking below the fields. */
+.hero > .ss-tool { inline-size: min(100%, 880px); margin-inline: auto; }

@@ -187,8 +187,8 @@
   {
     "path": "/privacy/",
     "contentKey": "privacy",
-    "title": "Privacy Policy",
-    "description": "How Dog Food Calculator handles your data: nothing you enter is uploaded, no accounts, no tracking profiles.",
+    "title": "Privacy Policy — Dog Food Calculator",
+    "description": "Privacy Policy for Dog Food Calculator: data practices, commitments, and how to reach the operator.",
     "index": false,
     "canonical": "/privacy/",
     "navLabel": "Privacy",
