@@ -19,11 +19,11 @@
     {
       "id": "cat-rer-vs-dog",
       "title": "How this cat food calculator computes resting calories",
-      "body": "This cat food calculator computes resting calories with the published allometric formula RER = 70 × ideal weight in kg^0.75 — at a 4 kg cat that is about 198 kcal of resting need. Neuter status alone moves the day's calories by about a sixth (about 1.4 × RER intact against 1.2 × neutered), so pick the right life stage in the calculator before you read the result. What moves a cat's number far more than the resting figure is the life-stage multiplier — each stage takes its own multiple of that resting figure:",
+      "body": "How much to feed a cat starts from resting calories, and a cat food calculator by weight computes them with the feline form of the published allometric formula: RER = 70 × ideal weight in kg^0.67 — at a 4 kg cat that is about 177 kcal of resting need. Neuter status alone moves the day's calories by about a sixth (about 1.4 × RER intact against 1.2 × neutered), so pick the right life stage in the calculator before you read the result. What moves a cat's number far more than the resting figure is the life-stage multiplier — each stage takes its own multiple of that resting figure:",
       "items": [
         {
-          "title": "Why one published form serves cats and dogs",
-          "body": "70 × kg^0.75 is the published allometric resting-energy form used for both species, so this cat tool and the dog calculator agree at the same weight — a 4 kg cat rests at about 198 kcal, and what separates a cat's result from a dog's is the life-stage multiplier applied on top."
+          "title": "Why a cat's number differs from a dog's",
+          "body": "Dogs take the heavier-exponent form 70 × kg^0.75, cats take 70 × kg^0.67 — at the same 4 kg a dog rests at about 198 kcal, a cat at about 177, and each species' life-stage multiplier then moves its day from there."
         }
       ],
       "table": {
@@ -95,30 +95,30 @@
           "body": "Read the metabolizable energy (ME) on the bag or can, convert it to kcal per 100 g, divide the day's total kcal by it and multiply by 100 for grams."
         },
         {
-          "title": "Wet and dry together",
-          "body": "Just make the two add up to the day's target; no need to guess a ratio. It is the same arithmetic the cat food calculator runs when you enter canned food — the grams move, the day's calorie total does not."
+          "title": "The day in cans, straight off the can's label",
+          "body": "Wet vs dry cat food calories make the can the easier unit: the worked example below lands on a 213 kcal day, and a 5.5 oz can labelled 95 kcal serves it at about 2¼ cans (213 ÷ 95 ≈ 2.2); a denser 156 kcal can is about 1⅓. Spread the cans over the day's meals and the total stays at the calculator's number."
         }
       ],
       "table": {
-        "caption": "The same 220 kcal day, in grams",
+        "caption": "The same 213 kcal day, in grams",
         "columns": [
           "Food",
           "kcal per 100 g",
-          "Grams for 220 kcal"
+          "Grams for 213 kcal"
         ],
         "rows": [
           {
             "cells": [
               "Dry food",
               "≈ 380",
-              "≈ 58 g"
+              "≈ 56 g"
             ]
           },
           {
             "cells": [
               "Wet food",
               "≈ 80",
-              "≈ 275 g — close to three standard cans"
+              "≈ 266 g — about three 3-oz cans"
             ]
           }
         ]
@@ -165,7 +165,7 @@
     {
       "id": "senior-feeding",
       "title": "Senior cats: adjusting portions once metabolism slows",
-      "body": "From about 11 years on, most cats are less active and take the 0.9 factor — but senior is not a synonym for eat less. The senior stage is also where the cat food calculator's factor is least certain: bloodwork, not arithmetic, settles the final number.",
+      "body": "From about 11 years on, most cats are less active and take the 0.9 factor — but senior is not a synonym for eat less, and the senior cat feeding amount this page prints is a starting line to check against the scale, not a verdict. The senior stage is also where the cat food calculator's factor is least certain: bloodwork, not arithmetic, settles the final number.",
       "table": {
         "caption": "What age moves, and what it must not",
         "columns": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "kcal-to-cups-grams",
-      "title": "From kcal to cups and grams: the conversion you actually use",
+      "title": "Reading a cat food label: kcal/kg into grams and cups",
       "body": "Cat food labels print metabolizable energy (ME) in kcal per kilogram of food, and often also per cup or per can — but the guaranteed analysis printed beside it is not energy. Two numbers sit on the same label and answer different questions; only one of them feeds the scoop:",
       "items": [
         {
@@ -293,7 +293,7 @@
     {
       "id": "sample-result",
       "title": "Worked example: how much a 4 kg neutered adult cat eats a day",
-      "body": "The calculator runs the published form: RER = 70 × 4^0.75 ≈ 198 kcal. A neutered indoor adult takes 1.2: 198 × 1.2 ≈ 238 kcal/day. On a 380 kcal/100 g dry food that is about 63 g a day; at about 110 g per cup, a little over half a cup. Split it into 3-4 meals (cats naturally eat small and often): 16-20 g at breakfast, lunch and dinner and the last few grams before bed. This is the starting point: weigh every 2-4 weeks, cut 5-10 kcal if weight climbs, and add some back if loss runs past 1-2% of body weight a week.",
+      "body": "The calculator runs the published feline form: RER = 70 × 4^0.67 ≈ 177 kcal. A neutered indoor adult takes 1.2: 177 × 1.2 ≈ 213 kcal/day. On a 380 kcal/100 g dry food that is about 56 g a day; at about 110 g per cup, about half a cup. Split it into 3-4 meals (cats naturally eat small and often): 14-19 g at breakfast, lunch and dinner and the last few grams before bed. This is the starting point: weigh every 2-4 weeks, cut 5-10 kcal if weight climbs, and add some back if loss runs past 1-2% of body weight a week.",
       "table": {
         "caption": "The 4 kg neutered indoor cat, line by line",
         "columns": [
@@ -304,25 +304,25 @@
           {
             "cells": [
               "RER",
-              "70 × 4^0.75 ≈ 198 kcal"
+              "70 × 4^0.67 ≈ 177 kcal"
             ]
           },
           {
             "cells": [
               "× 1.2 neutered indoor",
-              "≈ 238 kcal/day"
+              "≈ 213 kcal/day"
             ]
           },
           {
             "cells": [
               "On a 380 kcal/100 g dry food",
-              "≈ 63 g a day — a little over half a cup at ≈ 110 g per cup"
+              "≈ 56 g a day — about half a cup at ≈ 110 g per cup"
             ]
           },
           {
             "cells": [
               "Split into 3-4 meals",
-              "16-20 g at breakfast, lunch and dinner and the last few grams before bed"
+              "14-19 g at breakfast, lunch and dinner and the last few grams before bed"
             ]
           },
           {
@@ -442,7 +442,7 @@
     {
       "id": "limitations",
       "title": "What the cat calculator cannot do",
-      "body": "The numbers here are estimates, not prescriptions. The calculator applies the page's own feline formula (RER = 70 × kg^0.75) with published life-stage multipliers. Treat the result as a starting point to confirm with your vet, and read the [feeding guide](/how-much-to-feed-my-dog/) for the general formulas behind the arithmetic. That is the honest edge of any cat food calculator: it prices the food you enter for the cat you describe, and your hands, the weigh-ins and the vet confirm the description.",
+      "body": "The numbers here are estimates, not prescriptions. The calculator applies the page's own feline formula (RER = 70 × kg^0.67) with published life-stage multipliers. Treat the result as a starting point to confirm with your vet, and read the [feeding guide](/how-much-to-feed-my-dog/) for the general formulas behind the arithmetic. That is the honest edge of any cat food calculator: it prices the food you enter for the cat you describe, and your hands, the weigh-ins and the vet confirm the description.",
       "items": [
         {
           "title": "It cannot see the cat",
