@@ -1,71 +1,39 @@
 {
-  "lastUpdated": "2026-12-13",
-  "title": "Terms of Use | Dog Food Calculator",
-  "description": "Terms for using the Dog Food Calculator: what the resting energy requirement and maintenance formulas estimate, and what this free feeding tool does not replace.",
-  "h1": "Terms of use",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Back to the calculator",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Use",
+  "description": "The terms that govern your use of Dog Food Calculator and the limits of its feeding estimates.",
+  "h1": "Terms of Use",
+  "heroText": "By using this site you agree to the terms below. They are short because the site does little that needs regulating.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-the-tool-does",
-      "title": "What the tool does",
-      "body": "This site is a free feeding calculator. It applies the standard formulas — resting energy requirement (RER = 70 × body weight in kg^0.75) multiplied by a maintenance or growth factor — then converts from the kcal per cup or kcal per kilogram on your pet food label into daily grams and cups, a per-meal split, and food for N days.",
+      "id": "service",
+      "title": "The service",
+      "body": "Dog Food Calculator provides free feeding estimates for dogs, puppies and cats, computed in your browser from the values you enter.",
       "items": [
         {
-          "title": "You enter",
-          "body": "Your dog's or cat's ideal body weight, life stage and activity level."
+          "title": "Estimates, not instructions",
+          "body": "Results are estimates for healthy animals and are not veterinary advice. You remain responsible for your pet's diet and health; consult a veterinarian for medical decisions."
         },
         {
-          "title": "Estimates, not prescriptions",
-          "body": "The output is an estimate based on published formula factors. Real needs vary with breed, health, pregnancy and climate. Treat the numbers as a starting point and adjust to what your pet's body actually does."
-        },
-        {
-          "title": "Not veterinary advice",
-          "body": "Nothing on this site is veterinary advice, diagnosis or a treatment plan. For a pet who is underweight, overweight, sick or on a prescribed weight loss plan, ask your veterinarian before changing how much you feed."
-        },
-        {
-          "title": "You stay responsible",
-          "body": "You decide what to feed your pet and check your own pet food label for accuracy. We are not liable for decisions made from the calculator's estimates."
+          "title": "No warranty",
+          "body": "The site is provided as is, without warranty of any kind. The owner is not liable for decisions made based on a calculator result."
         }
       ]
     },
     {
       "id": "acceptable-use",
-      "title": "Using the site",
-      "body": "The calculator is free for personal use. Please do not misuse the site: no attempts to disrupt it, no automated abuse of the contact form, and no copying the site's pages wholesale into another product."
-    },
-    {
-      "id": "no-warranty",
-      "title": "No warranty and limitation of liability",
-      "body": "The site and its results are provided as is, without warranty of any kind.",
+      "title": "Acceptable use",
+      "body": "Use the site as it is offered: no attempts to disrupt the service, scrape it abusively, or misrepresent the site as your own. The site is independent and not affiliated with any pet food brand; brand names appear only to describe feeding facts.",
       "items": [
         {
-          "title": "Limitation of liability",
-          "body": "To the fullest extent permitted by law, the site's owner is not liable for any loss arising from use of the calculator, your pet's diet or health outcomes."
-        },
-        {
-          "title": "Changes",
-          "body": "The site, its features and these terms may change at any time. Continued use after a change means you accept the changed terms."
+          "title": "Content rights",
+          "body": "The site's text and code belong to its owner. You may link to it freely; do not republish it wholesale."
         }
       ]
-    },
-    {
-      "id": "contact-and-law",
-      "title": "Questions and governing law",
-      "body": "Questions about these terms can be sent through the form on the contact page. These terms are governed by the laws applicable at the site owner's place of residence, and nothing in them takes away rights you have under consumer law that cannot be waived."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://site.example/terms/",
-    "dateModified": "2026-12-13"
+    "@type": "WebPage"
   }
 }

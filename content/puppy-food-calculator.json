@@ -1,308 +1,77 @@
 {
-  "title": "Puppy Food Calculator — Feeding by Age in Months",
-  "description": "Free puppy food calculator: enter age in months and expected adult weight to get daily calories, grams and cups per meal, with a growth factor for every month. No sign-up.",
-  "lastUpdated": "2026-12-13",
-  "h1": "Puppy food calculator",
-  "heroText": "Enter your puppy's age in months and expected adult weight, and the calculator applies the right growth factor for that month of growth — daily calories, grams and cups per meal, no sign-up.",
+  "title": "Puppy Food Calculator – Feeding by Age & Weight",
+  "description": "Free puppy food calculator. Enter your puppy's age and expected adult weight to get daily calories, grams and cups per meal from your food bag's label.",
+  "h1": "Puppy Food Calculator",
+  "heroText": "Puppies eat by age, not by a fixed chart. Enter your puppy's age in months and its expected adult weight, add the calorie line from your food bag, and the calculator returns daily kcal, grams and cups, split into meals. Free, no sign-up.",
   "ctas": [
     {
-      "label": "Calculate my puppy's daily portions",
-      "href": "#puppy-tool",
+      "label": "Calculate puppy portions",
+      "href": "/puppy-food-calculator/",
       "primary": true
+    },
+    {
+      "label": "Back to the dog calculator",
+      "href": "/",
+      "primary": false
     }
   ],
-  "toolNote": "Use the puppy food calculator on this page: enter age in months, expected adult weight and the food's bag calories to get daily kcal, grams and cups, split into meals.",
   "sections": [
     {
-      "id": "why-not-adult",
-      "title": "Month by month: why a puppy's number moves",
-      "body": "Take a 3-month-old puppy expected to reach 5 kg: at the growth factor its month carries it needs about 702 kcal a day, while an adult of the same weight sits at about 374. A flat adult factor therefore underfeeds the young puppy by nearly half for months and then, if it is never stepped down, overfeeds the older one: the number moves month by month, along the factors the table below sets out, until the first birthday. Puppies also have small stomachs, so the same total must be split into 3-4 meals. That is why this page's calculator asks for age in months and expected adult weight, and steps the factor down as your puppy grows."
-    },
-    {
-      "id": "age-table",
-      "title": "Feeding by month of age: 2-12 months",
-      "body": "One formula drives every row: daily calories ≈ RER × month factor, where RER = 70 × expected adult weight in kg^0.75. The calculator on this page applies three tiers of that factor — ×3.0 under 4 months, ×2.0 from 4 to 12 months, then the adult tier ×1.6 after the first birthday — and the table below returns exactly its numbers, worked through for a puppy with an expected adult weight of 20 kg (RER ≈ 662 kcal) on a 380 kcal/100 g food. The factor is a starting point; body condition and the growth curve are the real test: weigh weekly — ribs should be feelable but not visible, and visible ribs mean you are feeding too much, so step the tier down a month early.",
-      "table": {
-        "caption": "Puppy feeding by month of age — the calculator's own factors, worked at a 20 kg expected adult weight (RER ≈ 662 kcal)",
-        "columns": [
-          "Age",
-          "Meals per day",
-          "Factor (× RER)",
-          "Daily kcal at 20 kg",
-          "Grams at 20 kg"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "2 months",
-              "4",
-              "×3.0",
-              "≈1986 kcal",
-              "≈523 g"
-            ]
-          },
-          {
-            "cells": [
-              "3 months",
-              "4",
-              "×3.0",
-              "≈1986 kcal",
-              "≈523 g"
-            ]
-          },
-          {
-            "cells": [
-              "4 months",
-              "3",
-              "×2.0",
-              "≈1324 kcal",
-              "≈348 g"
-            ]
-          },
-          {
-            "cells": [
-              "6 months",
-              "3",
-              "×2.0",
-              "≈1324 kcal",
-              "≈348 g"
-            ]
-          },
-          {
-            "cells": [
-              "9 months",
-              "2-3",
-              "×2.0",
-              "≈1324 kcal",
-              "≈348 g"
-            ]
-          },
-          {
-            "cells": [
-              "12 months",
-              "2",
-              "×2.0",
-              "≈1324 kcal",
-              "≈348 g"
-            ]
-          },
-          {
-            "cells": [
-              "After 12 months",
-              "2",
-              "adult tier ×1.6 (intact ×1.8)",
-              "≈1059 kcal",
-              "≈279 g"
-            ]
-          }
-        ]
+      "id": "calculator",
+      "title": "Puppy food calculator",
+      "body": "One screen answers it: how much should my puppy eat today? The calculator reads your puppy's age, picks the right growth factor from its built-in month table, and converts the calories from your bag into grams and cups per meal. The model is the same energy math explained in [Omni Calculator's dog food guide](https://www.omnicalculator.com/other/dog-food).",
+      "image": {
+        "src": "/images/faq-puppy.png",
+        "alt": "A bowl of dry puppy kibble on a table",
+        "credit": "MART PRODUCTION via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/bowl-of-dog-food-8434633/"
       }
     },
     {
-      "id": "size-diff",
-      "title": "Small-breed vs large-breed puppies",
-      "body": "Small-breed puppies (expected adult ≤10 kg) grow fast and run high metabolisms, maturing at about 10-12 months; the ×2.0 tier stays right up to that point, but with small stomachs keep any single meal under a third of the day's total — 4 meals is steadier — and guard against low blood sugar. Large-breed puppies (expected adult ≥25 kg) must grow slowly: growing too fast while the skeleton develops raises the risk of hip problems, so start from the lean end of the calculator's portion — ribs feelable but not visible, never sharp — choose a large-breed puppy food (controlled calcium-to-phosphorus ratio) and stay on it until 14-18 months before switching to adult food. Medium breeds sit in between; use the table's values.",
-      "table": {
-        "caption": "Feeding by expected adult size",
-        "columns": [
-          "Expected adult size",
-          "How to feed it"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Small breed (≤ 10 kg)",
-              "Fast growth, high metabolism, mature at about 10–12 months: ×2.0 tier to that point, 4 meals with any single meal under a third of the day's total, guarding against low blood sugar"
-            ]
-          },
-          {
-            "cells": [
-              "Medium breed",
-              "Sits in between — use the month table's values"
-            ]
-          },
-          {
-            "cells": [
-              "Large breed (≥ 25 kg)",
-              "Grow slowly — fast growth raises hip risk: lean end of the portion (ribs feelable, never sharp), a large-breed food with a controlled calcium-to-phosphorus ratio, adult food at 14–18 months"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "puppy-label",
-      "title": "Reading a puppy food label: why puppy formulas run hotter",
-      "body": "Puppy formulas run hotter than adult food on purpose: growth diets typically print 4,000-4,500 kcal per kilogram against the 3,500-3,800 of adult maintenance, because every calorie has to fund bone, muscle and brain on a small stomach. Check the nutritional adequacy statement on the bag: it should name growth, or all life stages — a statement for adult maintenance alone is not a puppy food, whatever the front of the bag says. For a large-breed puppy the statement should go further and name large size, meaning the calcium-to-phosphorus ratio is held in the narrow window a large-breed skeleton needs, and DHA should appear in any puppy diet for brain and eye development. Hotter energy also means smaller grams than you would serve of an adult food at the same calories — enter the puppy bag's own kcal per kilogram in the calculator rather than reusing an adult food's number.",
-      "table": {
-        "caption": "Reading a puppy bag's label",
-        "columns": [
-          "What to look for",
-          "What it means"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Energy density",
-              "Growth diets typically print 4,000–4,500 kcal per kg against the 3,500–3,800 of adult maintenance"
-            ]
-          },
-          {
-            "cells": [
-              "Nutritional adequacy statement",
-              "Should name growth or all life stages — a statement for adult maintenance alone is not a puppy food"
-            ]
-          },
-          {
-            "cells": [
-              "Large-breed statement",
-              "Names large size: the calcium-to-phosphorus ratio is held in the narrow window a large-breed skeleton needs"
-            ]
-          },
-          {
-            "cells": [
-              "DHA",
-              "Should appear in any puppy diet, for brain and eye development"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "recalculate",
-      "title": "Growth isn't linear: recalculate every month",
-      "body": "A puppy does not grow on the calculator's schedule, so treat the monthly factor as a plan to correct, not a promise. Weigh weekly — a kitchen scale for a small breed, the vet's floor scale for a large one — and expect the number to move in steps, not a smooth line.",
+      "id": "puppy-factors",
+      "title": "What changes a puppy's portion",
+      "body": "Four inputs move the answer, and none of them is guesswork.",
       "items": [
         {
-          "title": "Growth spurts",
-          "body": "Most puppies sprint through a few ravenous weeks, then stall. Expect the portion to move in steps, not a smooth line."
+          "title": "Age drives the factor",
+          "body": "The month table inside the calculator sets a growth factor for each age, because young puppies need far more calories per kilogram than nearly grown ones."
         },
         {
-          "title": "Teething, at roughly 3-5 months",
-          "body": "The common appetite dip: hold the calculated portion and let a day of half-eaten meals pass rather than switching foods."
+          "title": "Expected adult weight",
+          "body": "A puppy heading for 30 kg eats differently at twelve weeks than one heading for 5 kg. Your estimate scales the growth factor to your puppy's own curve."
         },
         {
-          "title": "Desexing, usually between 6 and 12 months",
-          "body": "The one event that changes the number for good — it cuts the energy need by roughly a fifth. After it, feed at the low end of the current tier and confirm on the scale."
+          "title": "Growth is not a straight line",
+          "body": "The factor follows a month-by-month curve, so one flat puppy multiplier would underfeed a newborn and overfeed a teenager. That is why age matters more than weight alone."
         },
         {
-          "title": "A revised expected adult weight",
-          "body": "Whenever the vet's growth curve revises it, re-enter it, because RER sits inside every row of the table above."
+          "title": "Recalculate every month",
+          "body": "Puppies change fast. Re-run the calculator as your puppy grows and after any food switch, so the grams you scoop keep up with the dog you have."
         }
       ]
     },
     {
-      "id": "example",
-      "title": "Worked example: a 5 kg puppy at 3 months, by hand",
-      "body": "Say your puppy is 3 months old and expected to reach 5 kg as an adult. Resting energy: RER = 70 × 5^0.75 ≈ 70 × 3.34 ≈ 234 kcal. At 3 months the calculator's factor is ×3.0: 234 × 3.0 ≈ 702 kcal a day. On a 380 kcal/100 g puppy food that is about 185 g a day (702 ÷ 3.8); at about 110 g per cup, roughly 1.7 cups; split into 4 meals of about 46 g each. The factor steps down as your puppy grows, and the table below carries the ×2.0 and adult-tier totals for this same puppy. The meal rhythm does not change, only the total: weigh every 2-4 weeks and fine-tune on body condition, ribs feelable but not visible.",
-      "table": {
-        "caption": "Worked example — 3-month puppy, 5 kg expected adult, 380 kcal/100 g (≈110 g per cup)",
-        "columns": [
-          "Quantity",
-          "Value"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "RER at 5 kg expected adult",
-              "70 × 5^0.75 ≈ 234 kcal/day"
-            ]
-          },
-          {
-            "cells": [
-              "3 months, ×3.0 tier",
-              "≈ 702 kcal ≈ 185 g ≈ 1.7 cups a day"
-            ]
-          },
-          {
-            "cells": [
-              "Meal split (4 meals)",
-              "≈ 46 g each"
-            ]
-          },
-          {
-            "cells": [
-              "From 4 months, ×2.0 tier",
-              "≈ 468 kcal ≈ 123 g a day"
-            ]
-          },
-          {
-            "cells": [
-              "After the first birthday, ×1.6 tier",
-              "≈ 374 kcal ≈ 99 g a day"
-            ]
-          },
-          {
-            "cells": [
-              "Check-in rhythm",
-              "Weigh every 2–4 weeks; ribs feelable but not visible"
-            ]
-          }
-        ]
-      }
+      "id": "sources",
+      "title": "Where the numbers come from",
+      "body": "The calculator uses the same veterinary energy model as the main dog food calculator: a resting energy requirement from body weight, multiplied by a growth factor for your puppy's age and expected adult size. This RER and MER approach is the standard one explained in [Omni Calculator's dog food guide](https://www.omnicalculator.com/other/dog-food). An independent site run by its owner, described on the [about page](/about/); problems go through the [contact page](/contact/) form."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many meals a day should a puppy eat?",
+      "answer": "Small, frequent meals suit a young stomach: three to four meals a day up to about four months old, then two to three as your puppy grows. The calculator's per-meal split divides the daily amount across the meals you actually keep."
     },
     {
-      "id": "puppy-faq",
-      "title": "Puppy feeding FAQ",
-      "body": "How many meals a day does a puppy need? 3-4 meals at the youngest ages, then 2-3 meals until adulthood; puppies have small stomachs, so keep any single meal under a third of the day's total. How do I estimate expected adult weight? Look at breed averages, or have the breeder or vet estimate from the parents' size and the puppy's current weight on a growth curve; when unsure, estimate low and correct at each monthly weigh-in. When to switch to adult food? Small breeds at about 10-12 months; large breeds wait until 14-18 months, once skeletal growth has settled. Do treats count? Yes — subtract training treats from the day's total and keep them under 10% of daily calories."
+      "question": "When do I switch from puppy to adult food?",
+      "answer": "Small breeds usually move over around twelve months; large and giant breeds grow for longer and often stay on puppy food to eighteen months or more. When you switch, recalculate on the adult calculator, because the calorie line on the new bag will differ."
     },
     {
-      "id": "puppy-treats",
-      "title": "Treats during growth: training rewards that don't unbalance the diet",
-      "body": "Puppy months are training months, and training is paid in treats — which is exactly how a well-measured puppy ends up overfed. Keep the whole day's treat budget under 10% of daily calories, and the easiest way to hold that line is to train with the puppy's own kibble, portioned out of the day's ration before meals rather than on top of them.",
-      "table": {
-        "caption": "The treat budget on the example puppy",
-        "columns": [
-          "Rule",
-          "On the 5 kg puppy at 702 kcal a day"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Cap",
-              "Under 10% of daily calories — about 70 kcal"
-            ]
-          },
-          {
-            "cells": [
-              "Easiest currency",
-              "Its own kibble, portioned out of the day's ration before meals rather than on top of them"
-            ]
-          },
-          {
-            "cells": [
-              "Roughly",
-              "About seventeen pieces of its own kibble, paid one at a time"
-            ]
-          },
-          {
-            "cells": [
-              "Why the cap bites harder",
-              "A puppy food's calcium, phosphorus and DHA are balanced across everything it eats — a fifth of the day as adult biscuits dilutes the mineral profile the skeleton is counting on"
-            ]
-          }
-        ]
-      },
-      "items": [
-        {
-          "title": "Why the cap matters more for a puppy",
-          "body": "A puppy food is engineered as a whole: calcium, phosphorus and DHA are balanced across everything the puppy eats, so a fifth of the day arriving as adult dog biscuits dilutes the mineral profile the skeleton is counting on even when total calories stay right."
-        },
-        {
-          "title": "The worked example",
-          "body": "The 5 kg puppy at 702 kcal a day has about 70 kcal of treat budget — roughly seventeen pieces of its own kibble, paid one at a time, which is plenty for a training session."
-        }
-      ]
+      "question": "Why does expected adult weight matter?",
+      "answer": "Because the growth factor scales to how big your puppy is going to be, not how big it is now. Two twelve-week-old puppies the same size can need different portions if one is a beagle and the other a Great Dane in the making."
     },
     {
-      "id": "see-guide",
-      "title": "The general formulas live in the feeding guide",
-      "body": "This page covers what is different about puppies: month-by-month factors, how large and small breeds grow differently, and recalculating every month. The general formulas — resting energy, why grams beat measuring cups, how to switch foods — apply to every dog and are maintained in one place, the feeding guide: [See the feeding guide](/how-much-to-feed-my-dog/). Come back to the calculator on this page for your puppy's own numbers."
-    },
-    {
-      "id": "use-tool",
-      "title": "Enter this month's age and expected adult weight above",
-      "body": "The calculator takes the bag's energy in kcal per kilogram or kcal per cup, whichever the label prints, and converts it for you. The result states its assumptions and one click recalculates after you change the calorie density; recalculate with the new month's factor every time your puppy turns another month old."
+      "question": "My puppy always seems hungry. Should I feed more?",
+      "answer": "Check the body condition score before adding food: ribs you can just feel, a visible waist. Puppies beg by nature. If your puppy stays lean on the plan and still seems ravenous, ask your vet to rule out anything medical."
     }
   ],
   "schema": {
@@ -313,8 +82,6 @@
         "name": "Puppy Food Calculator",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
-        "dateModified": "2026-12-13",
-        "description": "Free browser-based calculator that applies a month-by-month puppy growth factor to resting calories and returns daily grams and cups per meal from the food label.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -324,6 +91,43 @@
           "@type": "Organization",
           "name": "Dog Food Calculator"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many meals a day should a puppy eat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Small, frequent meals suit a young stomach: three to four meals a day up to about four months old, then two to three as your puppy grows. The calculator's per-meal split divides the daily amount across the meals you actually keep."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When do I switch from puppy to adult food?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Small breeds usually move over around twelve months; large and giant breeds grow for longer and often stay on puppy food to eighteen months or more. When you switch, recalculate on the adult calculator, because the calorie line on the new bag will differ."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does expected adult weight matter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the growth factor scales to how big your puppy is going to be, not how big it is now. Two twelve-week-old puppies the same size can need different portions if one is a beagle and the other a Great Dane in the making."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My puppy always seems hungry. Should I feed more?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the body condition score before adding food: ribs you can just feel, a visible waist. Puppies beg by nature. If your puppy stays lean on the plan and still seems ravenous, ask your vet to rule out anything medical."
+            }
+          }
+        ]
       }
     ]
   }

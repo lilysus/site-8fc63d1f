@@ -1,25 +1,39 @@
 {
-  "title": "Cookie Policy — Dog Food Calculator",
-  "description": "Cookie Policy for Dog Food Calculator: data practices, commitments, and how to reach the operator.",
+  "title": "Cookie Policy | Dog Food Calculator",
+  "description": "How Dog Food Calculator uses cookies and browser storage, and how to control them in your browser. No advertising or tracking cookies are set.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Dog Food Calculator. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "This site runs its calculators in your browser and stores as little as possible. This page explains what is kept on your device, what is not, and how to clear it.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "The calculators remember the inputs you type — your dog's weight, the food's kcal per cup — using your browser's local storage, so the page can refill them on your next visit. This stays on your device: it is not sent to us, and it is not a tracking cookie. The site sets no advertising or analytics cookies of its own."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "If the site serves advertising or embeds content from another provider in the future, that provider may set its own cookies under its own policy. Any such change will be described on this page before it happens. Hosting and page delivery may keep standard server logs for security and uptime."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you clear cookies and site data, or block them entirely — look in the browser's privacy settings for \"clear browsing data\" or \"site data\". Clearing this site's storage only resets the remembered calculator inputs; the tools work the same without it. For how the site handles anything else it receives, see the [Privacy Policy](/privacy/), and you can write to us through the [contact form](/contact/) if something here is unclear."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-07"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Dog Food Calculator"
+    }
   }
 }

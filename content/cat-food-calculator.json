@@ -1,482 +1,245 @@
 {
-  "title": "Cat Food Calculator — Daily Portions in Cups & Grams",
-  "description": "Free cat food calculator: estimate your cat's daily calorie needs and portion sizes in grams and cups for kitten, adult, senior or weight loss. No sign-up.",
+  "title": "Cat Food Calculator – Daily Calories, Grams and Cups",
+  "description": "Free cat food calculator: enter your cat's ideal weight, life stage and activity to get daily calories, grams and cups per day and per meal. Runs in your browser.",
   "h1": "Cat Food Calculator",
-  "heroText": "Enter your cat's ideal body weight, life stage and whether it lives mostly indoors or out, and the calculator gives you a daily calorie target and a feeding amount in grams and cups — split by however many meals a day you feed. The math runs entirely in your browser: free, no sign-up, and nothing about your cat leaves your device.",
+  "heroText": "Enter your cat's ideal weight in pounds or kilograms, pick a life stage and say whether your cat lives indoors or outdoors. The calculator gives you the daily calories your cat needs and turns them into grams and cups based on the kcal per cup on your food label, split across the meals you feed each day.",
   "ctas": [
     {
-      "label": "Calculate your cat's daily portion",
-      "href": "#cat-tool",
+      "label": "Calculate my cat's portions",
+      "href": "/cat-food-calculator/",
       "primary": true
     },
     {
-      "label": "Cat food calculator home",
-      "href": "/"
+      "label": "See the dog feeding guide",
+      "href": "/how-much-to-feed-my-dog/",
+      "primary": false
     }
   ],
-  "toolNote": "Embedded cat food calculator: calculates daily kcal and cups from your cat's weight, life stage and activity level.",
   "sections": [
     {
-      "id": "cat-rer-vs-dog",
-      "title": "How this cat food calculator computes resting calories",
-      "body": "This cat food calculator computes resting calories with the published allometric formula RER = 70 × ideal weight in kg^0.75 — at a 4 kg cat that is about 198 kcal of resting need. Neuter status alone moves the day's calories by about a sixth (about 1.4 × RER intact against 1.2 × neutered), so pick the right life stage in the calculator before you read the result. What moves a cat's number far more than the resting figure is the life-stage multiplier — each stage takes its own multiple of that resting figure:",
+      "id": "calculator",
+      "title": "What the calculator uses",
+      "body": "The tool works from the same energy formulas vets use: it first computes a resting energy requirement from your cat's ideal weight, then multiplies by a factor for life stage and activity. Nothing you enter is uploaded; the calculation runs in your browser. Feeding a dog too? The [dog feeding guide](/how-much-to-feed-my-dog/) covers portions and schedules.",
       "items": [
         {
-          "title": "Why one published form serves cats and dogs",
-          "body": "70 × kg^0.75 is the published allometric resting-energy form used for both species, so this cat tool and the dog calculator agree at the same weight — a 4 kg cat rests at about 198 kcal, and what separates a cat's result from a dog's is the life-stage multiplier applied on top."
+          "title": "Ideal weight, not current weight",
+          "body": "Portions are based on the weight your cat should be, not what the scale says today. For an overweight cat that means the numbers aim at a leaner target from day one."
+        },
+        {
+          "title": "Your food label decides grams and cups",
+          "body": "Read the kcal per cup or kcal per kilogram from your bag or can and type it in. Two foods with different calorie density produce different portions for the same cat."
+        },
+        {
+          "title": "Per meal, and food for N days",
+          "body": "The result splits the daily amount across your feeding schedule and estimates how long a bag lasts, so you know what a week of feeding costs in food."
         }
       ],
       "table": {
-        "caption": "Life-stage multipliers applied on top of RER",
+        "caption": "What a result lists, for the cat and food you enter",
         "columns": [
-          "Life stage",
-          "Factor × RER"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Intact adult",
-              "about 1.4 × RER"
-            ]
-          },
-          {
-            "cells": [
-              "Neutered adult",
-              "about 1.2 × RER — the most common house-cat case"
-            ]
-          },
-          {
-            "cells": [
-              "Senior",
-              "about 0.9 × RER"
-            ]
-          },
-          {
-            "cells": [
-              "Needs to lose weight",
-              "fed at ideal weight × 0.8, not at current weight"
-            ]
-          },
-          {
-            "cells": [
-              "Growing kitten",
-              "about 2.5 × RER, stepping down to the adult tier after 3 months"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "activity-factors",
-      "title": "Activity factors: neutered indoor cats vs active cats",
-      "body": "At the same weight, an indoor cat that sleeps by the radiator all day and an outdoor-access cat that roams and hunts do not burn the same. Because the factor multiplies everything downstream, it is the input the cat food calculator is most sensitive to: one step apart is roughly a fifth of the day's calories either way.",
-      "items": [
-        {
-          "title": "Indoor",
-          "body": "Low end of the factor."
-        },
-        {
-          "title": "Outdoor-access or very active",
-          "body": "High end of the factor."
-        },
-        {
-          "title": "Wet food or freeze-dried treats on top",
-          "body": "Count those calories in the day's total — the treats section below works out in grams what a daily treat habit adds."
-        }
-      ]
-    },
-    {
-      "id": "wet-cans-per-day",
-      "title": "Wet and canned food: the kcal conversion, and cans per day",
-      "body": "Dry food runs about 350-400 kcal per 100 g, wet food about 70-100 kcal per 100 g — the same weight of wet food carries roughly a quarter of the calories, so a 'cups' number cannot be copied across formats.",
-      "items": [
-        {
-          "title": "The conversion is one step",
-          "body": "Read the metabolizable energy (ME) on the bag or can, convert it to kcal per 100 g, divide the day's total kcal by it and multiply by 100 for grams."
-        },
-        {
-          "title": "Wet and dry together",
-          "body": "Just make the two add up to the day's target; no need to guess a ratio. It is the same arithmetic the cat food calculator runs when you enter canned food — the grams move, the day's calorie total does not."
-        }
-      ],
-      "table": {
-        "caption": "The same 220 kcal day, in grams",
-        "columns": [
-          "Food",
-          "kcal per 100 g",
-          "Grams for 220 kcal"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Dry food",
-              "≈ 380",
-              "≈ 58 g"
-            ]
-          },
-          {
-            "cells": [
-              "Wet food",
-              "≈ 80",
-              "≈ 275 g — close to three standard cans"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "kittens",
-      "title": "Kittens: the first-year feeding plan",
-      "body": "A kitten burns roughly twice as many calories per kilogram as an adult, and its stomach holds very little — hence 4 meals a day and a food built for growth: kitten diets run about 4,200-4,800 kcal per kg, against the 3,500-4,000 of adult maintenance formulas.",
-      "table": {
-        "caption": "The first year, stage by stage",
-        "columns": [
-          "Stage",
-          "What to do"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Up to about 4 months",
-              "Feed to appetite at measured meals"
-            ]
-          },
-          {
-            "cells": [
-              "From 4 months",
-              "Switch to the adult tier of portions and keep weighing every 2 weeks"
-            ]
-          },
-          {
-            "cells": [
-              "10-12 months",
-              "Move to adult food for most cats — a slow-maturing large breed such as a Maine Coon stays on kitten food closer to 15 months"
-            ]
-          },
-          {
-            "cells": [
-              "The swap itself",
-              "A calorie step down: kitten food at 4,500 kcal/kg serves visibly smaller grams than an indoor adult formula at 3,600 — re-enter the new bag's energy in the calculator on the day you change"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "senior-feeding",
-      "title": "Senior cats: adjusting portions once metabolism slows",
-      "body": "From about 11 years on, most cats are less active and take the 0.9 factor — but senior is not a synonym for eat less. The senior stage is also where the cat food calculator's factor is least certain: bloodwork, not arithmetic, settles the final number.",
-      "table": {
-        "caption": "What age moves, and what it must not",
-        "columns": [
-          "Signal",
-          "What it means"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Protein need",
-              "Stays at adult levels or higher — the cut goes into total calories, never into protein quality"
-            ]
-          },
-          {
-            "cells": [
-              "A senior who loses weight quickly",
-              "Is losing muscle, not fat"
-            ]
-          },
-          {
-            "cells": [
-              "Appetite from both ends",
-              "Dental pain and kidney disease suppress it, an overactive thyroid raises it — a hyperthyroid cat can eat more and still shrink"
-            ]
-          },
-          {
-            "cells": [
-              "Weight drifting either way at unchanged portions",
-              "A vet visit, not a portion change"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "kcal-to-cups-grams",
-      "title": "From kcal to cups and grams: the conversion you actually use",
-      "body": "Cat food labels print metabolizable energy (ME) in kcal per kilogram of food, and often also per cup or per can — but the guaranteed analysis printed beside it is not energy. Two numbers sit on the same label and answer different questions; only one of them feeds the scoop:",
-      "items": [
-        {
-          "title": "The guaranteed analysis is not energy",
-          "body": "32% protein and 12% fat are recipe facts, not calories, and two foods with near-identical percentages can differ by several hundred kcal/kg once fibre and ash differ."
-        },
-        {
-          "title": "Work the label number before you feed",
-          "body": "4,020 kcal/kg with roughly 110 g of kibble to the cup is about 442 kcal per cup, so a 'one cup a day' habit is nearly twice a small cat's whole day."
-        },
-        {
-          "title": "The spread across formulas is wide",
-          "body": "kitten diets run about 4,200-4,800 kcal/kg, light or indoor formulas about 3,300-3,700 — so the same scoop changes meaning with every new bag. Enter the kcal per kilogram in the calculator above each time you open one."
-        }
-      ],
-      "table": {
-        "caption": "One label, two questions",
-        "columns": [
-          "Label line",
-          "What it answers"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Metabolizable energy (ME) in kcal per kilogram",
-              "What feeds the scoop — enter it in the calculator above"
-            ]
-          },
-          {
-            "cells": [
-              "ME per cup or per can",
-              "The same energy in kitchen units"
-            ]
-          },
-          {
-            "cells": [
-              "Guaranteed analysis (32% protein, 12% fat)",
-              "Recipe facts, not calories"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "hydration",
-      "title": "Water, wet food and urinary health",
-      "body": "Cats carry a desert ancestor's weak thirst drive: they drink far less per kilogram than dogs do, which makes the moisture in food matter.",
-      "items": [
-        {
-          "title": "Wet food carries the water",
-          "body": "Wet food is about 75-80% water; dry kibble about 10%. A cat fed only dry food will drink more from the bowl, but feline water-balance studies still find a cat on wet food ends the day better hydrated overall."
-        },
-        {
-          "title": "Dehydration feeds FLUTD",
-          "body": "Chronic mild dehydration is a known contributor to feline lower urinary tract disease (FLUTD), the crystal-and-blockage risk that lands mostly on male cats."
-        },
-        {
-          "title": "Help the water along",
-          "body": "A wide, shallow bowl away from the food, several of them, or a fountain — many cats prefer moving water."
-        },
-        {
-          "title": "Calories stay untouched",
-          "body": "Swapping part of the day's ration from dry to wet changes grams, not energy: the wet-food conversion above keeps the day's total at the calculator's number."
-        }
-      ],
-      "table": {
-        "caption": "Where the water is",
-        "columns": [
-          "Food",
-          "Water content"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Wet food",
-              "About 75-80% water"
-            ]
-          },
-          {
-            "cells": [
-              "Dry kibble",
-              "About 10%"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "sample-result",
-      "title": "Worked example: how much a 4 kg neutered adult cat eats a day",
-      "body": "The calculator runs the published form: RER = 70 × 4^0.75 ≈ 198 kcal. A neutered indoor adult takes 1.2: 198 × 1.2 ≈ 238 kcal/day. On a 380 kcal/100 g dry food that is about 63 g a day; at about 110 g per cup, a little over half a cup. Split it into 3-4 meals (cats naturally eat small and often): 16-20 g at breakfast, lunch and dinner and the last few grams before bed. This is the starting point: weigh every 2-4 weeks, cut 5-10 kcal if weight climbs, and add some back if loss runs past 1-2% of body weight a week.",
-      "table": {
-        "caption": "The 4 kg neutered indoor cat, line by line",
-        "columns": [
-          "Step",
+          "Result",
           "Value"
         ],
         "rows": [
           {
             "cells": [
-              "RER",
-              "70 × 4^0.75 ≈ 198 kcal"
-            ]
+              "Daily calories",
+              "the maintenance total in kcal"
+            ],
+            "status": "working",
+            "recordKey": "cat-output-kcal",
+            "observedAt": "2026-12-17"
           },
           {
             "cells": [
-              "× 1.2 neutered indoor",
-              "≈ 238 kcal/day"
-            ]
+              "Daily amount",
+              "grams and cups from your label's calorie density"
+            ],
+            "status": "working",
+            "recordKey": "cat-output-grams",
+            "observedAt": "2026-12-17"
           },
           {
             "cells": [
-              "On a 380 kcal/100 g dry food",
-              "≈ 63 g a day — a little over half a cup at ≈ 110 g per cup"
-            ]
-          },
-          {
-            "cells": [
-              "Split into 3-4 meals",
-              "16-20 g at breakfast, lunch and dinner and the last few grams before bed"
-            ]
-          },
-          {
-            "cells": [
-              "Then",
-              "Weigh every 2-4 weeks; cut 5-10 kcal if weight climbs; add some back if loss runs past 1-2% of body weight a week"
-            ]
+              "Per meal",
+              "the share of the daily amount for each meal you feed"
+            ],
+            "status": "working",
+            "recordKey": "cat-output-meal",
+            "observedAt": "2026-12-17"
           }
-        ]
-      }
-    },
-    {
-      "id": "overweight-pace",
-      "title": "An overweight cat's reduction pace and check points",
-      "body": "Feed to the ideal weight, never the current one, and let the pace discipline itself. Take side-view and top-view photos at the start, and confirm the target with your vet once the cat food calculator gives you the numbers.",
-      "table": {
-        "caption": "Pace and check points",
-        "columns": [
-          "Rule",
-          "Number"
         ],
-        "rows": [
-          {
-            "cells": [
-              "Target from the body condition score, not the scale",
-              "Each BCS point is worth roughly 10% of body weight — a cat scoring 6 at 5 kg has an ideal weight near 4.5 kg"
-            ]
-          },
-          {
-            "cells": [
-              "Where the drop is bigger",
-              "First target at 0.9 times current weight, re-weigh every 2-4 weeks before lowering it again"
-            ]
-          },
-          {
-            "cells": [
-              "Loss past 1-2% of body weight a week",
-              "Add some calories back"
-            ]
-          },
-          {
-            "cells": [
-              "Weight still climbs after a cut of 5-10 kcal a day",
-              "Cut again and observe"
-            ]
-          }
-        ]
+        "lastCheckedAt": "2026-12-17"
       }
     },
     {
-      "id": "portion-mistakes",
-      "title": "Common feeding mistakes, and how to correct them",
-      "body": "The mistakes repeat because each one feels kind in the moment — every fix is the same move, putting a number where a habit was, which is why the cat food calculator answers in grams: grams survive a busy week where cups and memory do not.",
+      "id": "cat-factors",
+      "title": "Cat feeding factors by life stage",
+      "body": "The factor the calculator multiplies by depends on your cat's life stage and how much it moves. These are the ranges the tool applies; pick the closest match.",
       "items": [
         {
-          "title": "Free-feeding — the bowl down all day",
-          "body": "Drifts over the calorie line because nothing is measured and boredom eating stays invisible; correct it by splitting the daily grams into 3-4 weighed portions at the times your cat already visits the bowl."
+          "title": "Kittens",
+          "body": "Growing kittens need roughly 2 to 2.5 times resting energy so growth, play and development are all covered."
         },
         {
-          "title": "Treats",
-          "body": "They can easily reach 20% of daily calories against a 10% cap, so count them into the day's total and shave the meals rather than adding on top."
+          "title": "Spayed or neutered adults",
+          "body": "Most pet cats: a factor of about 1.2. Neutering lowers energy needs, which is why indoor neutered cats gain weight on unchanged portions."
         },
         {
-          "title": "Copying a scoop across bags",
-          "body": "The mistake hides in the weighing, not the entering: a cup cannot see a formula change, so weigh the portions in grams for the first week a new bag is open, and only fall back to the cup once you know its grams."
-        }
-      ]
-    },
-    {
-      "id": "switching-foods",
-      "title": "Switching cat foods without a hunger strike",
-      "body": "Cats learn what food is by smell early in life, and most meet a new brand with suspicion — a cat that refuses a new food twice will often refuse the bowl outright. Change over a week, then mind two cautions:",
-      "items": [
-        {
-          "title": "Never introduce a new food while a cat is ill or just home from the vet",
-          "body": "a cat that feels sick while eating a food can bond that smell to the sickness and starve itself rather than touch it again."
+          "title": "Intact, active or outdoor cats",
+          "body": "About 1.4 to 1.6. A cat that patrols outside or plays hard burns more than a sofa cat."
         },
         {
-          "title": "The swap is a calorie change",
-          "body": "even the same 'chicken formula' can move from 3,600 to 4,100 kcal/kg between brands, so re-enter the new bag's energy in the calculator the day the new food becomes the whole ration."
+          "title": "Weight loss plan",
+          "body": "About 0.8 to 1.0, aiming below maintenance energy requirement so fat is lost slowly and muscle is kept. Have your vet confirm the target weight before you start."
         }
       ],
       "table": {
-        "caption": "The week-long changeover",
+        "caption": "Typical factors the calculator applies",
         "columns": [
-          "Days",
-          "New food in the bowl"
+          "Cat",
+          "Factor (× resting needs)"
         ],
         "rows": [
           {
             "cells": [
-              "Days 1-2",
-              "Roughly 25% new food, the rest the old food"
-            ]
+              "Kitten, growing",
+              "2.0–2.5"
+            ],
+            "status": "working",
+            "recordKey": "cat-factor-kitten",
+            "observedAt": "2026-12-17"
           },
           {
             "cells": [
-              "Days 3-4",
-              "Half new food, half old"
-            ]
+              "Adult, spayed or neutered, indoor",
+              "1.2"
+            ],
+            "status": "working",
+            "recordKey": "cat-factor-neutered",
+            "observedAt": "2026-12-17"
           },
           {
             "cells": [
-              "Days 5-6",
-              "Three-quarters new food"
-            ]
+              "Adult, intact or outdoor",
+              "1.4–1.6"
+            ],
+            "status": "working",
+            "recordKey": "cat-factor-intact",
+            "observedAt": "2026-12-17"
           },
           {
             "cells": [
-              "Day 7",
-              "All new. A sensitive stomach or a prescription diet earns an even slower curve"
-            ]
+              "Weight loss plan",
+              "0.8–1.0"
+            ],
+            "status": "working",
+            "recordKey": "cat-factor-weightloss",
+            "observedAt": "2026-12-17"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-17"
       }
     },
     {
-      "id": "limitations",
-      "title": "What the cat calculator cannot do",
-      "body": "The numbers here are estimates, not prescriptions. The calculator applies the page's own feline formula (RER = 70 × kg^0.75) with published life-stage multipliers. Treat the result as a starting point to confirm with your vet, and read the [feeding guide](/how-much-to-feed-my-dog/) for the general formulas behind the arithmetic. That is the honest edge of any cat food calculator: it prices the food you enter for the cat you describe, and your hands, the weigh-ins and the vet confirm the description.",
+      "id": "sources",
+      "title": "Where the formulas come from",
+      "body": "The resting and maintenance energy requirement formulas this tool uses are the ones widely published for pet feeding, and the factor ranges follow the same sources. Compare the method with what these calculators do and you will find the same steps. This site is free and runs without an account, and the [home page](/) carries the dog version of the same tool.",
       "items": [
         {
-          "title": "It cannot see the cat",
-          "body": "No body condition score, muscle condition, pregnancy or lactation, or a medical condition that changes energy needs — kidney disease, hyperthyroidism and diabetes all do."
+          "title": "DogFoodAdvisor",
+          "body": "Its calculator walks through resting needs, an activity factor and label calories — the same chain this tool runs, applied to dogs. Read its method on [DogFoodAdvisor's calculator page](https://www.dogfoodadvisor.com/dog-feeding-tips/dog-food-calculator/) (read 2026-12-06)."
         },
         {
-          "title": "It trusts the calorie entry to match the bag",
-          "body": "Use either unit a label prints, kcal per kilogram or kcal per cup, and re-enter it whenever the food changes."
+          "title": "OmniCalculator",
+          "body": "Its cat and dog tool likewise shows total daily calories and a feeding amount from body weight. Read its method on [OmniCalculator's dog food page](https://www.omnicalculator.com/other/dog-food) (read 2026-12-06)."
         }
       ]
-    },
-    {
-      "id": "check-your-cat",
-      "title": "Check your cat against the calculator above",
-      "body": "The sections above give you the two decisions that matter — an ideal weight and a life stage — and the cat food calculator at the top of this page turns them into daily grams and cups from your bag's calories. The result states its assumptions, so you can see what went into it; one click recalculates after you change the calorie density; and when the portions land, split them into 3-4 meals and weigh each one. If a number disagrees with your vet's plan, the [feeding guide](/how-much-to-feed-my-dog/) — the dog-side guide — has the general formulas to check the work against."
     }
   ],
   "faq": [
     {
-      "question": "How many meals a day should a cat eat?",
-      "answer": "Adults do well on 3-4 meals — small portions, more often, match a cat's natural rhythm; free-feeding tends to overfeed, and a cat losing weight must be measured."
+      "question": "How do I convert the result if my label lists kcal per kilogram instead of kcal per cup?",
+      "answer": "Type the kcal per kilogram value in and the calculator returns grams directly; cups are then derived from the calorie density. If your label shows both, the kcal per cup route gives cups straight away, which is handiest for dry food."
     },
     {
-      "question": "Can a cat eat dog food?",
-      "answer": "No. Cats are strict carnivores and need taurine and other nutrients dog food lacks; feeding dog food long-term causes illness."
+      "question": "Do these numbers work for a puppy?",
+      "answer": "No. Puppies burn far more per pound than adult cats, and a large breed puppy needs a growth-specific schedule so its bones develop at the right pace. Use the [puppy food calculator](/puppy-food-calculator/), which works from age and expected adult weight."
     },
     {
-      "question": "Is it normal for a cat to eat little?",
-      "answer": "Once a food change and environmental stress are ruled out, 24-48 hours without eating is a danger sign in cats (overweight cats risk fatty liver disease) — see a vet promptly."
+      "question": "Do treats count against the daily calories?",
+      "answer": "Yes. Keep treats near 10% of daily calories and take them off the meal amounts, or the plan quietly overfeeds. The calculator's figures assume the daily total is what your cat actually eats."
     },
     {
-      "question": "Should a senior cat eat less?",
-      "answer": "Most seniors are less active and take the 0.9 factor, but a cat losing muscle actually needs more protein — feed to the calculator's result and have your vet assess body condition."
+      "question": "My cat is overweight. Where do I start?",
+      "answer": "Enter your cat's ideal weight and choose the weight loss setting. Weigh your cat every two weeks; if loss is faster than about 1–2% of body weight per week, ask your vet to adjust the plan."
+    },
+    {
+      "question": "Something in a result looks wrong. What should I do?",
+      "answer": "Check the weight, life stage and the kcal per cup you entered first — most surprises come from a typo. If it still looks off, write through the form on the [contact page](/contact/) with your inputs and the result you expected."
     }
   ],
-  "lastUpdated": "2026-12-14"
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cat Food Calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Computes daily calories, grams and cups per meal for cats from ideal weight, life stage and activity level.",
+        "url": "https://site.example/cat-food-calculator/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I convert the result if my label lists kcal per kilogram instead of kcal per cup?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Type the kcal per kilogram value in and the calculator returns grams directly; cups are then derived from the calorie density. If your label shows both, the kcal per cup route gives cups straight away, which is handiest for dry food."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do these numbers work for a puppy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Puppies burn far more per pound than adult cats, and a large breed puppy needs a growth-specific schedule so its bones develop at the right pace. Use the [puppy food calculator](/puppy-food-calculator/), which works from age and expected adult weight."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do treats count against the daily calories?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Keep treats near 10% of daily calories and take them off the meal amounts, or the plan quietly overfeeds. The calculator's figures assume the daily total is what your cat actually eats."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My cat is overweight. Where do I start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter your cat's ideal weight and choose the weight loss setting. Weigh your cat every two weeks; if loss is faster than about 1–2% of body weight per week, ask your vet to adjust the plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Something in a result looks wrong. What should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the weight, life stage and the kcal per cup you entered first — most surprises come from a typo. If it still looks off, write through the form on the contact page with your inputs and the result you expected."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

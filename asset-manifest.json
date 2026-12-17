@@ -1,19 +1,26 @@
 {
   "available": [
     "/images/contact-owner.png",
-    "/images/entities/rer-10kg.svg",
-    "/images/entities/rer-20kg.svg",
-    "/images/entities/rer-30kg.svg",
-    "/images/entities/rer-40kg.svg",
-    "/images/entities/rer-5kg.svg",
     "/images/faq-puppy.png",
     "/images/hero-dog-bowl.png",
     "/images/how-it-works-scale.png",
     "/images/limitations-vet.png",
-    "/images/spare-dog-breakfast.jpg",
-    "/images/spare-dogs-kibble.jpg",
-    "/images/spare-kitchen-scale.jpg",
-    "/images/vision-manifest.json"
+    "/images/vision-manifest.json",
+    "/images/entities/example-5kg.svg",
+    "/images/entities/example-10kg.svg",
+    "/images/entities/example-25kg.svg",
+    "/images/entities/cat-output-kcal.svg",
+    "/images/entities/cat-output-grams.svg",
+    "/images/entities/cat-output-meal.svg",
+    "/images/entities/cat-factor-kitten.svg",
+    "/images/entities/cat-factor-neutered.svg",
+    "/images/entities/cat-factor-intact.svg",
+    "/images/entities/cat-factor-weightloss.svg",
+    "/images/entities/adult-5kg.svg",
+    "/images/entities/adult-10kg.svg",
+    "/images/entities/adult-20kg.svg",
+    "/images/entities/adult-30kg.svg",
+    "/images/entities/adult-40kg.svg"
   ],
   "missing": []
 }

@@ -1,57 +1,40 @@
 {
-  "lastUpdated": "2026-12-07",
-  "title": "Privacy Policy | Dog Food Calculator",
-  "description": "How the Dog Food Calculator handles your dog's weight, activity level and food label numbers: the math runs in your browser and the results stay there.",
-  "h1": "Privacy policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Back to the calculator",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Privacy Policy",
+  "description": "How Dog Food Calculator handles your data: nothing you enter is uploaded, no accounts, no tracking profiles.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is built to need as little of your data as possible. The calculators run entirely in your browser.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "Short answer: nothing about your dog leaves your browser. The calculator takes your dog's ideal body weight, activity level and the kcal per cup or kcal per kilogram printed on your pet food label, and it computes everything on your device.",
+      "title": "What is collected",
+      "body": "Nothing you type into a calculator leaves your device: weight, life stage and label values are never sent to a server or stored. The contact form stores only the message you send, so the owner can read and answer it.",
       "items": [
         {
-          "title": "Your inputs stay local",
-          "body": "Ideal weight, life stage and label values are entered into the page and used by code running in your own browser. They are not transmitted to a server, not stored by us, and not shared with anyone."
-        },
-        {
-          "title": "No accounts, no sign-up",
-          "body": "The site has no login and no member database, so there is no profile to create and nothing to delete later."
-        },
-        {
-          "title": "Contact messages",
-          "body": "If you write to us through the form on the contact page, we receive what you typed: your message and, if you give it, your email address so we can reply. We use it only to answer you."
+          "title": "Server logs",
+          "body": "Like any website, the hosting layer may keep short-lived technical logs (IP address, request time) for security and abuse prevention."
         }
       ]
     },
     {
-      "id": "third-parties",
-      "title": "Third parties",
-      "body": "We keep the site lean, so the list is short.",
+      "id": "cookies",
+      "title": "Cookies and third parties",
+      "body": "This site sets no advertising or tracking cookies. The separate cookie policy lists anything that changes.",
       "items": [
         {
-          "title": "Site infrastructure",
-          "body": "The pages are served and the contact form is stored by standard web hosting services. They process technical request data (IP address, browser type) as needed to deliver the page."
+          "title": "No accounts, no profiles",
+          "body": "There is no sign-in, so no account data exists to leak or sell."
         }
       ]
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name. To see what the site is and how its calculator works, read [about this dog food calculator](/about/)."
+      "id": "contact",
+      "title": "Questions",
+      "body": "Privacy questions go through the form on the contact page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "url": "https://site.example/privacy/"
+    "@type": "WebPage"
   }
 }

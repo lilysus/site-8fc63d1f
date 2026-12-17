@@ -1,0 +1,148 @@
+{
+ "collection": "dog-food-kcal",
+ "observedAt": "2026-12-17T04:56:42.552Z",
+ "recordCount": 14,
+ "records": [
+  {
+   "name": "Puppy - 0 to 4 months",
+   "fields": {
+    "mer-factor": "3.0",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "category": "puppy maturity/activity classification"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Puppy - 4 months to adult",
+   "fields": {
+    "mer-factor": "2.0",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "category": "puppy maturity/activity classification"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Dog - inactive or obese prone",
+   "fields": {
+    "mer-factor": "1.2",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "description": "Overweight dog which needs to lose weight or inactive and/or obese prone",
+    "activity-definition": "An inactive dog is one that rarely runs around a backyard"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Dog (neutered/spayed) - average activity",
+   "fields": {
+    "mer-factor": "1.6",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "description": "Neutered or spayed dog with normal activity"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Dog (intact) - average activity",
+   "fields": {
+    "mer-factor": "1.8",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "description": "Intact dog with normal activity"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Dog - weight loss needed",
+   "fields": {
+    "mer-factor": "1.0",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "description": "Overweight dog which needs to lose weight"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Dog - weight gain needed",
+   "fields": {
+    "mer-factor": "1.7",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "description": "Underweight dog which needs to gain some mass"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Working dog - light work",
+   "fields": {
+    "mer-factor": "2.0",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "category": "working dog workload level"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Working dog - moderate work",
+   "fields": {
+    "mer-factor": "3.0",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "category": "working dog workload level"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Working dog - heavy work",
+   "fields": {
+    "mer-factor": "5.0",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "category": "working dog workload level"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Senior dog",
+   "fields": {
+    "mer-factor": "1.1",
+    "rer-formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "mer-formula": "MER [cal/day] = RER x factor",
+    "description": "Senior dog life stage category"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Resting energy requirement (RER)",
+   "fields": {
+    "definition": "Amount of energy needed by an animal's body to perform the most basic functions while resting",
+    "formula": "RER [cal/day] = 70 x (weight [kg])^0.75",
+    "includes-functions": "Metabolism; digestion; heart beating; respiration; neural functions; brain activity",
+    "excludes": "Calories burned to support physical activity"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Maintenance energy requirements (MER)",
+   "fields": {
+    "definition": "Total daily energy needs",
+    "formula": "MER [cal/day] = RER x factor",
+    "factor-dependence": "Factor is a multiplying number dependent on the dog's type and its activity",
+    "categories": "11 dog type categories from puppy 0-4 months (factor 3.0) to senior dog (factor 1.1)"
+   },
+   "sourceUrl": "https://www.omnicalculator.com/biology/dog-food"
+  },
+  {
+   "name": "Metabolizable energy (ME)",
+   "fields": {
+    "definition": "The number of calories in a given amount of dog food",
+    "formula": "ME (kcal/day) = 110 x (body weight in kilograms)^0.75 to maintain a typical adult dog",
+    "reporting-units": "Calories per cup (kcal/cup) or calories per kilogram (kcal/kilogram)",
+    "basis": "Study published by the Waltham Centre for Pet Nutrition in Leicestershire, England"
+   },
+   "sourceUrl": "https://www.dogfoodadvisor.com/dog-feeding-tips/dog-food-calculator/"
+  }
+ ]
+}

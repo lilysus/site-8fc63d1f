@@ -1,11 +1,11 @@
 {
   "name": "Dog Food Calculator",
   "short_name": "Dog Food Calculator",
-  "description": "Free dog food calculator: enter your dog's ideal weight, life stage and your food's calories per cup to get daily calories, grams, cups and per-meal amounts instantly.",
+  "description": "Free calculator for how much to feed your dog: enter weight, age and activity to get daily calories, grams, cups and per-meal amounts in one screen.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#faf6ed",
-  "theme_color": "#faf6ed",
+  "background_color": "#e9eae2",
+  "theme_color": "#e9eae2",
   "icons": [
     {
       "src": "/favicon.svg",
